@@ -8,22 +8,32 @@
 
 /* Begin PBXBuildFile section */
 		D33ECAAE25E08C6C004FDDEE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D33ECAAD25E08C6C004FDDEE /* AppDelegate.swift */; };
-		D33ECAB025E08C6C004FDDEE /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D33ECAAF25E08C6C004FDDEE /* SceneDelegate.swift */; };
 		D33ECAB225E08C6C004FDDEE /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D33ECAB125E08C6C004FDDEE /* ViewController.swift */; };
 		D33ECAB525E08C6C004FDDEE /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D33ECAB325E08C6C004FDDEE /* Main.storyboard */; };
 		D33ECAB725E08C6F004FDDEE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D33ECAB625E08C6F004FDDEE /* Assets.xcassets */; };
 		D33ECABA25E08C6F004FDDEE /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D33ECAB825E08C6F004FDDEE /* LaunchScreen.storyboard */; };
+		D33ECAC425E08D63004FDDEE /* CharacterView.xib in Resources */ = {isa = PBXBuildFile; fileRef = D33ECAC325E08D63004FDDEE /* CharacterView.xib */; };
+		D33ECAC725E08E03004FDDEE /* RoundedCornerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D33ECAC625E08E03004FDDEE /* RoundedCornerView.swift */; };
+		D33ECACC25E0911D004FDDEE /* CharacterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D33ECACB25E0911D004FDDEE /* CharacterView.swift */; };
+		D33ECACF25E0929C004FDDEE /* Art.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D33ECACE25E0929C004FDDEE /* Art.xcassets */; };
+		D395C22E25E1E4E000ED97EB /* MonsterDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = D395C22D25E1E4E000ED97EB /* MonsterDatabase.swift */; };
+		D395C23125E1E65D00ED97EB /* monster_stats.json in Resources */ = {isa = PBXBuildFile; fileRef = D395C23025E1E65D00ED97EB /* monster_stats.json */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		D33ECAAA25E08C6C004FDDEE /* GHTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GHTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D33ECAAD25E08C6C004FDDEE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		D33ECAAF25E08C6C004FDDEE /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		D33ECAB125E08C6C004FDDEE /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
 		D33ECAB425E08C6C004FDDEE /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		D33ECAB625E08C6F004FDDEE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D33ECAB925E08C6F004FDDEE /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		D33ECABB25E08C6F004FDDEE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D33ECAC325E08D63004FDDEE /* CharacterView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CharacterView.xib; sourceTree = "<group>"; };
+		D33ECAC625E08E03004FDDEE /* RoundedCornerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundedCornerView.swift; sourceTree = "<group>"; };
+		D33ECACB25E0911D004FDDEE /* CharacterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterView.swift; sourceTree = "<group>"; };
+		D33ECACE25E0929C004FDDEE /* Art.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Art.xcassets; sourceTree = "<group>"; };
+		D395C22D25E1E4E000ED97EB /* MonsterDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonsterDatabase.swift; sourceTree = "<group>"; };
+		D395C23025E1E65D00ED97EB /* monster_stats.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = monster_stats.json; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -56,13 +66,18 @@
 		D33ECAAC25E08C6C004FDDEE /* GHTracker */ = {
 			isa = PBXGroup;
 			children = (
+				D395C23025E1E65D00ED97EB /* monster_stats.json */,
 				D33ECAAD25E08C6C004FDDEE /* AppDelegate.swift */,
-				D33ECAAF25E08C6C004FDDEE /* SceneDelegate.swift */,
 				D33ECAB125E08C6C004FDDEE /* ViewController.swift */,
 				D33ECAB325E08C6C004FDDEE /* Main.storyboard */,
 				D33ECAB625E08C6F004FDDEE /* Assets.xcassets */,
 				D33ECAB825E08C6F004FDDEE /* LaunchScreen.storyboard */,
 				D33ECABB25E08C6F004FDDEE /* Info.plist */,
+				D33ECAC325E08D63004FDDEE /* CharacterView.xib */,
+				D33ECAC625E08E03004FDDEE /* RoundedCornerView.swift */,
+				D33ECACB25E0911D004FDDEE /* CharacterView.swift */,
+				D33ECACE25E0929C004FDDEE /* Art.xcassets */,
+				D395C22D25E1E4E000ED97EB /* MonsterDatabase.swift */,
 			);
 			path = GHTracker;
 			sourceTree = "<group>";
@@ -126,7 +141,10 @@
 			files = (
 				D33ECABA25E08C6F004FDDEE /* LaunchScreen.storyboard in Resources */,
 				D33ECAB725E08C6F004FDDEE /* Assets.xcassets in Resources */,
+				D33ECAC425E08D63004FDDEE /* CharacterView.xib in Resources */,
 				D33ECAB525E08C6C004FDDEE /* Main.storyboard in Resources */,
+				D395C23125E1E65D00ED97EB /* monster_stats.json in Resources */,
+				D33ECACF25E0929C004FDDEE /* Art.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -137,9 +155,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D395C22E25E1E4E000ED97EB /* MonsterDatabase.swift in Sources */,
 				D33ECAB225E08C6C004FDDEE /* ViewController.swift in Sources */,
 				D33ECAAE25E08C6C004FDDEE /* AppDelegate.swift in Sources */,
-				D33ECAB025E08C6C004FDDEE /* SceneDelegate.swift in Sources */,
+				D33ECACC25E0911D004FDDEE /* CharacterView.swift in Sources */,
+				D33ECAC725E08E03004FDDEE /* RoundedCornerView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -289,6 +309,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = BSE77454YY;
 				INFOPLIST_FILE = GHTracker/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.3;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -296,7 +317,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.orionedwards.GHTracker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 2;
 			};
 			name = Debug;
 		};
@@ -308,6 +329,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = BSE77454YY;
 				INFOPLIST_FILE = GHTracker/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.3;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -315,7 +337,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.orionedwards.GHTracker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 2;
 			};
 			name = Release;
 		};
