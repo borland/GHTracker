@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 50;
+	objectVersion = 52;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -18,6 +18,7 @@
 		D33ECACF25E0929C004FDDEE /* Art.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D33ECACE25E0929C004FDDEE /* Art.xcassets */; };
 		D395C22E25E1E4E000ED97EB /* MonsterDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = D395C22D25E1E4E000ED97EB /* MonsterDatabase.swift */; };
 		D395C23125E1E65D00ED97EB /* monster_stats.json in Resources */ = {isa = PBXBuildFile; fileRef = D395C23025E1E65D00ED97EB /* monster_stats.json */; };
+		D3F0322125EB17A5002479D5 /* MiniRxSwift in Frameworks */ = {isa = PBXBuildFile; productRef = D3F0322025EB17A5002479D5 /* MiniRxSwift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -41,6 +42,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D3F0322125EB17A5002479D5 /* MiniRxSwift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -98,6 +100,9 @@
 			dependencies = (
 			);
 			name = GHTracker;
+			packageProductDependencies = (
+				D3F0322025EB17A5002479D5 /* MiniRxSwift */,
+			);
 			productName = GHTracker;
 			productReference = D33ECAAA25E08C6C004FDDEE /* GHTracker.app */;
 			productType = "com.apple.product-type.application";
@@ -125,6 +130,9 @@
 				Base,
 			);
 			mainGroup = D33ECAA125E08C6C004FDDEE;
+			packageReferences = (
+				D3F0321F25EB17A5002479D5 /* XCRemoteSwiftPackageReference "MiniRxSwift" */,
+			);
 			productRefGroup = D33ECAAB25E08C6C004FDDEE /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -363,6 +371,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D3F0321F25EB17A5002479D5 /* XCRemoteSwiftPackageReference "MiniRxSwift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/borland/MiniRxSwift.git";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D3F0322025EB17A5002479D5 /* MiniRxSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D3F0321F25EB17A5002479D5 /* XCRemoteSwiftPackageReference "MiniRxSwift" */;
+			productName = MiniRxSwift;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = D33ECAA225E08C6C004FDDEE /* Project object */;
 }

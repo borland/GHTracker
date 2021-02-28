@@ -23,13 +23,13 @@
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="eF7-mS-EBT">
                                     <size key="itemSize" width="240" height="400"/>
-                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="headerReferenceSize" width="50" height="50"/>
                                     <size key="footerReferenceSize" width="0.0" height="0.0"/>
                                     <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
                                 </collectionViewFlowLayout>
                                 <cells>
                                     <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="CharacterCell" id="pcd-W0-7sq" customClass="CharacterCell" customModule="GHTracker" customModuleProvider="target">
-                                        <rect key="frame" x="0.0" y="0.0" width="240" height="400"/>
+                                        <rect key="frame" x="0.0" y="50" width="240" height="400"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="SU1-Bi-IJ8">
                                             <rect key="frame" x="0.0" y="0.0" width="240" height="400"/>
@@ -99,7 +99,7 @@
                                                                     <fontDescription key="fontDescription" style="UICTFontTextStyleTitle1"/>
                                                                     <state key="normal" title="+"/>
                                                                     <connections>
-                                                                        <action selector="_plusHealth:" destination="pcd-W0-7sq" eventType="touchUpInside" id="YM7-xK-u2V"/>
+                                                                        <action selector="plusHealth:" destination="pcd-W0-7sq" eventType="touchUpInside" id="Owd-P1-dRZ"/>
                                                                     </connections>
                                                                 </button>
                                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="9 / 9" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="7RQ-OA-xUM">
@@ -145,12 +145,44 @@
                                         </collectionViewCellContentView>
                                         <size key="customSize" width="240" height="400"/>
                                         <connections>
-                                            <outlet property="_characterNameLabel" destination="Y5n-3M-jQv" id="DrO-DU-Jkt"/>
+                                            <outlet property="_characterNumberLabel" destination="Y5n-3M-jQv" id="MI3-ht-hPp"/>
                                             <outlet property="_healthLabel" destination="7RQ-OA-xUM" id="5nw-I2-nTX"/>
                                             <outlet property="_portraitView" destination="XGk-S4-7me" id="BIn-Xd-Z8w"/>
                                         </connections>
                                     </collectionViewCell>
                                 </cells>
+                                <collectionReusableView key="sectionHeaderView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" reuseIdentifier="SectionHeader" id="hYc-oW-XJA" customClass="SectionHeader" customModule="GHTracker" customModuleProvider="target">
+                                    <rect key="frame" x="0.0" y="0.0" width="768" height="50"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="eJz-Av-f0b">
+                                            <rect key="frame" x="8" y="8" width="41.5" height="34"/>
+                                            <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gnw-4Y-d8A">
+                                            <rect key="frame" x="692" y="8" width="68" height="34"/>
+                                            <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                            <state key="normal" title="End Turn"/>
+                                            <connections>
+                                                <action selector="doEndOfTurn:" destination="hYc-oW-XJA" eventType="touchUpInside" id="2Gm-XA-SaJ"/>
+                                            </connections>
+                                        </button>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstAttribute="bottomMargin" secondItem="gnw-4Y-d8A" secondAttribute="bottom" id="BGp-D2-mcC"/>
+                                        <constraint firstAttribute="bottomMargin" secondItem="eJz-Av-f0b" secondAttribute="bottom" id="ES1-jz-IKK"/>
+                                        <constraint firstItem="gnw-4Y-d8A" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="eJz-Av-f0b" secondAttribute="trailing" constant="8" id="VbZ-pG-5ak"/>
+                                        <constraint firstItem="eJz-Av-f0b" firstAttribute="leading" secondItem="hYc-oW-XJA" secondAttribute="leadingMargin" id="Vr6-q9-Oys"/>
+                                        <constraint firstItem="eJz-Av-f0b" firstAttribute="top" secondItem="hYc-oW-XJA" secondAttribute="topMargin" id="gI5-Dw-y1w"/>
+                                        <constraint firstItem="gnw-4Y-d8A" firstAttribute="trailing" secondItem="hYc-oW-XJA" secondAttribute="trailingMargin" id="haR-JK-Gef"/>
+                                        <constraint firstItem="gnw-4Y-d8A" firstAttribute="top" secondItem="hYc-oW-XJA" secondAttribute="topMargin" id="vqS-BA-Yez"/>
+                                    </constraints>
+                                    <connections>
+                                        <outlet property="sectionHeaderlabel" destination="eJz-Av-f0b" id="aSg-bR-Px2"/>
+                                    </connections>
+                                </collectionReusableView>
                                 <connections>
                                     <outlet property="dataSource" destination="BYZ-38-t0r" id="cmX-ff-beg"/>
                                     <outlet property="delegate" destination="BYZ-38-t0r" id="SLO-uk-fUQ"/>
@@ -160,8 +192,8 @@
                                 <rect key="frame" x="0.0" y="0.0" width="768" height="50"/>
                                 <items>
                                     <navigationItem title="GH Tracker" id="zpR-i1-i0U">
-                                        <barButtonItem key="leftBarButtonItem" title="Item" id="JlO-Kv-thC"/>
-                                        <barButtonItem key="rightBarButtonItem" title="Item" id="bti-C3-fOY"/>
+                                        <barButtonItem key="leftBarButtonItem" title="Undo" id="JlO-Kv-thC"/>
+                                        <barButtonItem key="rightBarButtonItem" title="Item" image="rectangle.and.pencil.and.ellipsis.rtl" catalog="system" width="179" id="bti-C3-fOY"/>
                                     </navigationItem>
                                 </items>
                             </navigationBar>
@@ -194,6 +226,7 @@
     </designables>
     <resources>
         <image name="VermlingScout" width="214" height="300"/>
+        <image name="rectangle.and.pencil.and.ellipsis.rtl" catalog="system" width="128" height="92"/>
         <systemColor name="labelColor">
             <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

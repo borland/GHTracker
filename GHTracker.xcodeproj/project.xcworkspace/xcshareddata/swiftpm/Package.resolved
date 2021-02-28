@@ -1,0 +1,16 @@
+{
+  "object": {
+    "pins": [
+      {
+        "package": "MiniRxSwift",
+        "repositoryURL": "https://github.com/borland/MiniRxSwift.git",
+        "state": {
+          "branch": "main",
+          "revision": "8d676985067f45b1aa2dc164999013f03a057e39",
+          "version": null
+        }
+      }
+    ]
+  },
+  "version": 1
+}
