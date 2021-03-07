@@ -192,7 +192,16 @@
                                 <rect key="frame" x="0.0" y="0.0" width="768" height="50"/>
                                 <items>
                                     <navigationItem title="GH Tracker" id="zpR-i1-i0U">
-                                        <barButtonItem key="leftBarButtonItem" title="Undo" id="JlO-Kv-thC"/>
+                                        <leftBarButtonItems>
+                                            <barButtonItem title="Undo" id="JlO-Kv-thC"/>
+                                            <barButtonItem title="Add..." id="qas-C0-M8P">
+                                                <connections>
+                                                    <segue destination="XcD-cX-E5S" kind="popoverPresentation" popoverAnchorBarButtonItem="qas-C0-M8P" id="Z9m-Cn-VcC">
+                                                        <popoverArrowDirection key="popoverArrowDirection" up="YES" down="YES" left="YES" right="YES"/>
+                                                    </segue>
+                                                </connections>
+                                            </barButtonItem>
+                                        </leftBarButtonItems>
                                         <barButtonItem key="rightBarButtonItem" title="Item" image="rectangle.and.pencil.and.ellipsis.rtl" catalog="system" width="179" id="bti-C3-fOY"/>
                                     </navigationItem>
                                 </items>
@@ -217,6 +226,148 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="132.8125" y="104.8828125"/>
+        </scene>
+        <!--Add Character Table View Controller-->
+        <scene sceneID="3sS-u4-vNt">
+            <objects>
+                <tableViewController id="Fge-eC-vYE" customClass="AddCharacterTableViewController" customModule="GHTracker" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" id="zGu-k9-s3F">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="493"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="AddCharacterCell" id="Qcr-IQ-OPZ" customClass="AddCharacterCell" customModule="GHTracker" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="28" width="320" height="54.5"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Qcr-IQ-OPZ" id="VJg-hC-pfd">
+                                    <rect key="frame" x="0.0" y="0.0" width="320" height="54.5"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="55C-dc-pZy" customClass="RoundedCornerImageView" customModule="GHTracker" customModuleProvider="target">
+                                            <rect key="frame" x="16" y="11" width="32" height="32.5"/>
+                                            <constraints>
+                                                <constraint firstAttribute="width" constant="32" id="MYV-QY-v2k"/>
+                                                <constraint firstAttribute="height" constant="32" id="Spn-Or-e8I"/>
+                                            </constraints>
+                                            <userDefinedRuntimeAttributes>
+                                                <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                    <real key="value" value="16"/>
+                                                </userDefinedRuntimeAttribute>
+                                            </userDefinedRuntimeAttributes>
+                                        </imageView>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Y1a-bD-sdF">
+                                            <rect key="frame" x="56" y="11" width="264" height="32.5"/>
+                                            <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstItem="55C-dc-pZy" firstAttribute="leading" secondItem="VJg-hC-pfd" secondAttribute="leadingMargin" id="16Q-Eh-bq9"/>
+                                        <constraint firstItem="55C-dc-pZy" firstAttribute="top" secondItem="VJg-hC-pfd" secondAttribute="topMargin" id="82T-38-YhL"/>
+                                        <constraint firstAttribute="trailingMargin" secondItem="Y1a-bD-sdF" secondAttribute="trailing" constant="-16" id="9ZO-6P-ccN"/>
+                                        <constraint firstAttribute="bottomMargin" secondItem="55C-dc-pZy" secondAttribute="bottom" id="HA8-Ai-Pnr"/>
+                                        <constraint firstItem="Y1a-bD-sdF" firstAttribute="top" secondItem="VJg-hC-pfd" secondAttribute="topMargin" id="Qmh-HD-FkK"/>
+                                        <constraint firstAttribute="bottomMargin" secondItem="Y1a-bD-sdF" secondAttribute="bottom" id="X88-NV-Ws0"/>
+                                        <constraint firstItem="Y1a-bD-sdF" firstAttribute="leading" secondItem="55C-dc-pZy" secondAttribute="trailing" constant="8" symbolic="YES" id="czy-QS-YA6"/>
+                                    </constraints>
+                                </tableViewCellContentView>
+                                <connections>
+                                    <outlet property="_imageView" destination="55C-dc-pZy" id="LZW-X1-lwC"/>
+                                    <outlet property="_label" destination="Y1a-bD-sdF" id="OnD-V6-2TF"/>
+                                    <segue destination="A2u-DO-hrs" kind="show" id="h5o-dV-9il"/>
+                                </connections>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="Fge-eC-vYE" id="hIQ-J6-tJa"/>
+                            <outlet property="delegate" destination="Fge-eC-vYE" id="wLx-b3-Dml"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" id="AUZ-VN-9Nf"/>
+                    <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="QMe-WC-QY3" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1732.03125" y="118.94531249999999"/>
+        </scene>
+        <!--Add Character Rank And Number View Controller-->
+        <scene sceneID="9PN-8u-ciK">
+            <objects>
+                <tableViewController id="A2u-DO-hrs" customClass="AddCharacterRankAndNumberViewController" customModule="GHTracker" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" id="GyW-Jv-z6S">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="493"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="vmD-3s-UPw">
+                                <rect key="frame" x="0.0" y="28" width="320" height="43.5"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="vmD-3s-UPw" id="DiD-5m-0Co">
+                                    <rect key="frame" x="0.0" y="0.0" width="320" height="43.5"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                </tableViewCellContentView>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="A2u-DO-hrs" id="Swu-Hm-llH"/>
+                            <outlet property="delegate" destination="A2u-DO-hrs" id="GfR-jA-7iG"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" id="dVc-DM-kBs"/>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="TWl-pd-boY" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2470" y="119"/>
+        </scene>
+        <!--Add Character Results Table Controller-->
+        <scene sceneID="d8Q-6a-pba">
+            <objects>
+                <tableViewController storyboardIdentifier="AddCharacterResultsTableController" id="run-ZQ-sEj" customClass="AddCharacterResultsTableController" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" id="W4B-hx-Rgq">
+                        <rect key="frame" x="0.0" y="0.0" width="768" height="1024"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="P42-fy-t3s">
+                                <rect key="frame" x="0.0" y="28" width="768" height="43.5"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="P42-fy-t3s" id="F9q-VC-wXU">
+                                    <rect key="frame" x="0.0" y="0.0" width="768" height="43.5"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                </tableViewCellContentView>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="run-ZQ-sEj" id="Jwe-os-buV"/>
+                            <outlet property="delegate" destination="run-ZQ-sEj" id="F06-X5-xeK"/>
+                        </connections>
+                    </tableView>
+                    <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="0DA-m8-739" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1732" y="768"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="Qd9-dZ-u6i">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" modalPresentationStyle="formSheet" id="XcD-cX-E5S" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <value key="contentSizeForViewInPopover" type="size" width="600" height="600"/>
+                    <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="FYL-Ba-1eT">
+                        <rect key="frame" x="0.0" y="13" width="600" height="50"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="Fge-eC-vYE" kind="relationship" relationship="rootViewController" id="9gb-CH-ErD"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="hMR-gt-rxl" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="966.40625" y="118.94531249999999"/>
         </scene>
     </scenes>
     <designables>

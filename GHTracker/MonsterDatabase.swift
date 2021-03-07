@@ -38,6 +38,7 @@ struct MonsterDb: Decodable {
     }
 
     struct Monster : Decodable {
+        let count: Int
         let level: [MonsterLevelStats]
     }
     

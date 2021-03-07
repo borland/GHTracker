@@ -32,6 +32,10 @@ class ActiveCharacter {
 //    var currentHealth: Int
 }
 
+enum CharacterType {
+    case monster, boss
+}
+
 enum CharacterRank {
     case normal, elite
 }
@@ -149,7 +153,14 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         
         return cell
     }
-
+    
+    // MARK: - Navigation
+    
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if let targetNav = segue.destination as? UINavigationController, let target = targetNav.children.first as? AddCharacterTableViewController {
+            target.monsterDb = self.monsterDb
+        }
+    }
 }
 
 class SectionHeader: UICollectionReusableView {
