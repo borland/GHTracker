@@ -104,8 +104,9 @@ class AddCharacterTableViewController : UITableViewController, UISearchControlle
         if let senderCell = sender as? AddCharacterCell,
             let targetVc = segue.destination as? AddCharacterRankAndNumberViewController {
             
-            targetVc.characterName = senderCell.name
-            targetVc.characterType = senderCell.type
+            targetVc.monsterDb = monsterDb
+            targetVc.characterName = senderCell.name!
+            targetVc.characterType = senderCell.type!
         }
     }
 }
@@ -124,18 +125,52 @@ class AddCharacterResultsTableController : UITableViewController {
 }
 
 class AddCharacterRankAndNumberViewController : UITableViewController {
-    
+        
     // assigned by caller in prepareForSegue
-    var characterType: CharacterType? = nil
-    var characterName: String? = nil
+    var monsterDb: MonsterDb!
+    var characterType: CharacterType = .monster
+    var characterName: String = ""
+    
+    var numbers: [Int] = [] // TODO we could avoid showing the numbers of things that already exist
     
     override func viewDidLoad() {
-        navigationItem.title = characterName
+        navigationItem.title = "Add \(characterName)"
+        
+        switch characterType {
+        case .monster:
+            guard let n = monsterDb.monsters[characterName]?.count else { fatalError() }
+            numbers = Array(1...n)
+        case .boss:
+            numbers = [1]
+        }
+    }
+    
+    @IBAction func addCharacters(_ sender: Any) {
+        dismiss(animated: true, completion: nil)
+    }
+    
+    override func numberOfSections(in tableView: UITableView) -> Int {
+        1
+    }
+    
+    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        numbers.count
+    }
+    
+    override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        guard let cell = tableView.dequeueReusableCell(withIdentifier: "AddCharacterRankAndNumberCell") as? AddCharacterRankAndNumberCell else {
+            fatalError("Wrong cell type")
+        }
+        
+        cell._characterNumberLabel.text = "\(numbers[indexPath.row])"
+        
+        return cell
     }
 }
 
 class AddCharacterRankAndNumberCell : UITableViewCell {
-    
+    @IBOutlet weak var _characterNumberLabel: UILabel!
+    @IBOutlet weak var _characterRankSelector: UISegmentedControl!
 }
 
 

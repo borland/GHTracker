@@ -300,13 +300,67 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <prototypes>
-                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="vmD-3s-UPw">
-                                <rect key="frame" x="0.0" y="28" width="320" height="43.5"/>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="AddCharacterRankAndNumberCell" id="vmD-3s-UPw" customClass="AddCharacterRankAndNumberCell" customModule="GHTracker" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="28" width="320" height="52.5"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="vmD-3s-UPw" id="DiD-5m-0Co">
-                                    <rect key="frame" x="0.0" y="0.0" width="320" height="43.5"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="320" height="52.5"/>
                                     <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cvg-TH-3nI" customClass="RoundedCornerImageView" customModule="GHTracker" customModuleProvider="target">
+                                            <rect key="frame" x="16" y="11" width="30" height="30.5"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="8" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TGI-KJ-UwC">
+                                                    <rect key="frame" x="8" y="8" width="14" height="14.5"/>
+                                                    <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                            <constraints>
+                                                <constraint firstItem="TGI-KJ-UwC" firstAttribute="top" secondItem="cvg-TH-3nI" secondAttribute="top" constant="8" id="8Ym-tW-Jkh"/>
+                                                <constraint firstAttribute="width" constant="30" id="DFe-EJ-wjm"/>
+                                                <constraint firstAttribute="bottom" secondItem="TGI-KJ-UwC" secondAttribute="bottom" constant="8" id="Kmx-EF-CbL"/>
+                                                <constraint firstAttribute="height" constant="30" id="LMG-xG-7eB"/>
+                                                <constraint firstItem="TGI-KJ-UwC" firstAttribute="leading" secondItem="cvg-TH-3nI" secondAttribute="leading" constant="8" id="Sfv-LQ-QUD"/>
+                                                <constraint firstAttribute="trailing" secondItem="TGI-KJ-UwC" secondAttribute="trailing" constant="8" id="w9C-BH-Tzl"/>
+                                            </constraints>
+                                            <userDefinedRuntimeAttributes>
+                                                <userDefinedRuntimeAttribute type="number" keyPath="borderWidth">
+                                                    <real key="value" value="2"/>
+                                                </userDefinedRuntimeAttribute>
+                                                <userDefinedRuntimeAttribute type="color" keyPath="borderColor">
+                                                    <color key="value" systemColor="labelColor"/>
+                                                </userDefinedRuntimeAttribute>
+                                                <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                    <real key="value" value="14"/>
+                                                </userDefinedRuntimeAttribute>
+                                            </userDefinedRuntimeAttributes>
+                                        </view>
+                                        <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="Y90-Xx-cKA">
+                                            <rect key="frame" x="62" y="8" width="242" height="37.5"/>
+                                            <segments>
+                                                <segment title="-"/>
+                                                <segment title="Normal"/>
+                                                <segment title="Elite"/>
+                                            </segments>
+                                        </segmentedControl>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstItem="cvg-TH-3nI" firstAttribute="top" secondItem="DiD-5m-0Co" secondAttribute="topMargin" id="Hgg-wy-OCJ"/>
+                                        <constraint firstAttribute="bottom" secondItem="Y90-Xx-cKA" secondAttribute="bottom" constant="8" id="TuP-rl-QJ6"/>
+                                        <constraint firstItem="cvg-TH-3nI" firstAttribute="leading" secondItem="DiD-5m-0Co" secondAttribute="leadingMargin" id="mJo-xn-YjB"/>
+                                        <constraint firstItem="Y90-Xx-cKA" firstAttribute="top" secondItem="DiD-5m-0Co" secondAttribute="top" constant="8" id="qTF-wS-CJZ"/>
+                                        <constraint firstAttribute="trailingMargin" secondItem="Y90-Xx-cKA" secondAttribute="trailing" id="rXc-Fs-Y3r"/>
+                                        <constraint firstAttribute="bottomMargin" secondItem="cvg-TH-3nI" secondAttribute="bottom" id="rr9-vz-Sf5"/>
+                                        <constraint firstItem="Y90-Xx-cKA" firstAttribute="leading" secondItem="cvg-TH-3nI" secondAttribute="trailing" constant="16" id="wUN-AO-dcC"/>
+                                    </constraints>
                                 </tableViewCellContentView>
+                                <connections>
+                                    <outlet property="_characterNumberLabel" destination="TGI-KJ-UwC" id="xrq-hP-uTp"/>
+                                    <outlet property="_characterRankSelector" destination="Y90-Xx-cKA" id="cIO-Q7-icF"/>
+                                </connections>
                             </tableViewCell>
                         </prototypes>
                         <connections>
@@ -314,11 +368,17 @@
                             <outlet property="delegate" destination="A2u-DO-hrs" id="GfR-jA-7iG"/>
                         </connections>
                     </tableView>
-                    <navigationItem key="navigationItem" id="dVc-DM-kBs"/>
+                    <navigationItem key="navigationItem" id="dVc-DM-kBs">
+                        <barButtonItem key="rightBarButtonItem" title="Add" id="SGE-fW-beo">
+                            <connections>
+                                <action selector="addCharacters:" destination="A2u-DO-hrs" id="N7R-V5-N8v"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="TWl-pd-boY" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2470" y="119"/>
+            <point key="canvasLocation" x="2469.53125" y="118.94531249999999"/>
         </scene>
         <!--Add Character Results Table Controller-->
         <scene sceneID="d8Q-6a-pba">
