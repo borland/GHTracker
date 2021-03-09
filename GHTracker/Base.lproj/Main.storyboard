@@ -29,23 +29,22 @@
                                 </collectionViewFlowLayout>
                                 <cells>
                                     <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="CharacterCell" id="pcd-W0-7sq" customClass="CharacterCell" customModule="GHTracker" customModuleProvider="target">
-                                        <rect key="frame" x="0.0" y="50" width="240" height="400"/>
+                                        <rect key="frame" x="0.0" y="50" width="200" height="400"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="SU1-Bi-IJ8">
-                                            <rect key="frame" x="0.0" y="0.0" width="240" height="400"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="200" height="400"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="2bj-xG-Xux">
-                                                    <rect key="frame" x="0.0" y="0.0" width="240" height="400"/>
+                                                    <rect key="frame" x="0.0" y="0.0" width="200" height="400"/>
                                                     <subviews>
                                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="XGk-S4-7me" userLabel="CharacterPortrait" customClass="RoundedCornerImageView" customModule="GHTracker" customModuleProvider="target">
-                                                            <rect key="frame" x="8" y="8" width="224" height="280"/>
+                                                            <rect key="frame" x="8" y="8" width="184" height="230"/>
                                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" secondItem="XGk-S4-7me" secondAttribute="height" multiplier="4:5" id="UZC-UM-4Yh"/>
                                                             </constraints>
                                                             <userDefinedRuntimeAttributes>
-                                                                <userDefinedRuntimeAttribute type="image" keyPath="image" value="VermlingScout"/>
                                                                 <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
                                                                     <real key="value" value="74"/>
                                                                 </userDefinedRuntimeAttribute>
@@ -84,7 +83,7 @@
                                                             </userDefinedRuntimeAttributes>
                                                         </view>
                                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="132-SO-baO" userLabel="HealthAndStatus">
-                                                            <rect key="frame" x="8" y="296" width="224" height="96"/>
+                                                            <rect key="frame" x="8" y="246" width="184" height="146"/>
                                                             <subviews>
                                                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BR7-C0-gFR">
                                                                     <rect key="frame" x="0.0" y="0.0" width="30" height="46"/>
@@ -95,7 +94,7 @@
                                                                     </connections>
                                                                 </button>
                                                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0yc-4h-BZe">
-                                                                    <rect key="frame" x="194" y="8" width="30" height="46"/>
+                                                                    <rect key="frame" x="154" y="8" width="30" height="46"/>
                                                                     <fontDescription key="fontDescription" style="UICTFontTextStyleTitle1"/>
                                                                     <state key="normal" title="+"/>
                                                                     <connections>
@@ -103,7 +102,7 @@
                                                                     </connections>
                                                                 </button>
                                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="9 / 9" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="7RQ-OA-xUM">
-                                                                    <rect key="frame" x="38" y="0.0" width="148" height="46"/>
+                                                                    <rect key="frame" x="38" y="0.0" width="108" height="46"/>
                                                                     <fontDescription key="fontDescription" style="UICTFontTextStyleTitle1"/>
                                                                     <nil key="textColor"/>
                                                                     <nil key="highlightedColor"/>
@@ -143,8 +142,9 @@
                                                 <constraint firstAttribute="trailing" secondItem="2bj-xG-Xux" secondAttribute="trailing" id="qEX-Hw-gLJ"/>
                                             </constraints>
                                         </collectionViewCellContentView>
-                                        <size key="customSize" width="240" height="400"/>
+                                        <size key="customSize" width="200" height="400"/>
                                         <connections>
+                                            <outlet property="_characterNumberBackground" destination="ZwT-qc-8QU" id="qNC-G7-UNf"/>
                                             <outlet property="_characterNumberLabel" destination="Y5n-3M-jQv" id="MI3-ht-hPp"/>
                                             <outlet property="_healthLabel" destination="7RQ-OA-xUM" id="5nw-I2-nTX"/>
                                             <outlet property="_portraitView" destination="XGk-S4-7me" id="BIn-Xd-Z8w"/>
@@ -295,7 +295,7 @@
         <scene sceneID="9PN-8u-ciK">
             <objects>
                 <tableViewController id="A2u-DO-hrs" customClass="AddCharacterRankAndNumberViewController" customModule="GHTracker" customModuleProvider="target" sceneMemberID="viewController">
-                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" id="GyW-Jv-z6S">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" allowsSelection="NO" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" id="GyW-Jv-z6S">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="493"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -310,7 +310,7 @@
                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cvg-TH-3nI" customClass="RoundedCornerImageView" customModule="GHTracker" customModuleProvider="target">
                                             <rect key="frame" x="16" y="11" width="30" height="30.5"/>
                                             <subviews>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="8" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TGI-KJ-UwC">
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="8" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TGI-KJ-UwC">
                                                     <rect key="frame" x="8" y="8" width="14" height="14.5"/>
                                                     <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
                                                     <nil key="textColor"/>
@@ -320,7 +320,7 @@
                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                             <constraints>
                                                 <constraint firstItem="TGI-KJ-UwC" firstAttribute="top" secondItem="cvg-TH-3nI" secondAttribute="top" constant="8" id="8Ym-tW-Jkh"/>
-                                                <constraint firstAttribute="width" constant="30" id="DFe-EJ-wjm"/>
+                                                <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="30" id="DFe-EJ-wjm"/>
                                                 <constraint firstAttribute="bottom" secondItem="TGI-KJ-UwC" secondAttribute="bottom" constant="8" id="Kmx-EF-CbL"/>
                                                 <constraint firstAttribute="height" constant="30" id="LMG-xG-7eB"/>
                                                 <constraint firstItem="TGI-KJ-UwC" firstAttribute="leading" secondItem="cvg-TH-3nI" secondAttribute="leading" constant="8" id="Sfv-LQ-QUD"/>
@@ -345,6 +345,9 @@
                                                 <segment title="Normal"/>
                                                 <segment title="Elite"/>
                                             </segments>
+                                            <connections>
+                                                <action selector="characterRankDidChange:" destination="vmD-3s-UPw" eventType="valueChanged" id="9CI-xw-EnT"/>
+                                            </connections>
                                         </segmentedControl>
                                     </subviews>
                                     <constraints>
@@ -430,13 +433,7 @@
             <point key="canvasLocation" x="966.40625" y="118.94531249999999"/>
         </scene>
     </scenes>
-    <designables>
-        <designable name="XGk-S4-7me">
-            <size key="intrinsicContentSize" width="214" height="300"/>
-        </designable>
-    </designables>
     <resources>
-        <image name="VermlingScout" width="214" height="300"/>
         <image name="rectangle.and.pencil.and.ellipsis.rtl" catalog="system" width="128" height="92"/>
         <systemColor name="labelColor">
             <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>

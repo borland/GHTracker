@@ -12,7 +12,7 @@ import UIKit
 // https://github.com/mwinckler/GloomhavenMonsterStats
 
 // parse from monster_stats.json
-struct MonsterDb: Decodable {
+class MonsterDb: Decodable {
     static func load() throws -> MonsterDb {
         guard let filePath = Bundle.main.path(forResource: "monster_stats", ofType: "json") else {
             throw FileNotFoundError()
@@ -42,8 +42,8 @@ struct MonsterDb: Decodable {
         let level: [MonsterLevelStats]
     }
     
-    enum MonsterAttribute : Decodable {
-        // normal monstors
+    enum MonsterAttribute : Decodable, Equatable {
+        // normal monsters
         case muddle
         case wound
         case poison

@@ -8,117 +8,92 @@
 import UIKit
 import MiniRxSwift
 
-class ActiveCharacter {
+// the game engine doesn't care about grouping things, but we group them in the UI because it looks nice
+class CharacterGroup {
     let name: String
-    let characterNumber: Int
-    let rank: CharacterRank
-    let template: CharacterTemplate
     
-    init(name: String, characterNumber: Int, rank: CharacterRank, template: CharacterTemplate) {
+    var characters: [CharacterState] = []
+    
+    init(name: String) {
         self.name = name
-        self.characterNumber = characterNumber
-        self.rank = rank
-        self.template = template
-    }
-        
-//    let name: String
-//    let level: Int
-//    let baseHealth: Int
-//    let move: Int
-//    let attack: Int
-//    let range: Int
-//    let attributes: [MonsterDb.MonsterAttribute]
-//
-//    var currentHealth: Int
-}
-
-enum CharacterType {
-    case monster, boss
-}
-
-enum CharacterRank {
-    case normal, elite
-}
-
-enum CharacterTemplate {
-    case monster(MonsterDb.Monster)
-    case boss(MonsterDb.Boss)
-}
-
-// can be either a monster or a boss
-class ActiveCharacterSet {
-    let name: String
-    let template: CharacterTemplate // when adding new characters to the set, we take stats and info from the template
-    
-    var characters: [ActiveCharacter] = []
-    
-    init(name: String, template: CharacterTemplate) {
-        self.name = name
-        self.template = template
-    }
-    
-    func add(characterNumber: Int, rank: CharacterRank) {
-        let insertionIndex = characters.map{ $0.characterNumber }.firstIndex(where: { $0 > characterNumber }) ?? characters.endIndex
-        
-        let newChar = ActiveCharacter(name: name, characterNumber: characterNumber, rank: rank, template: template)
-        
-        characters.insert(newChar, at: insertionIndex)
     }
 }
 
-class ViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate {
+protocol AddCharacterDelegate : class {
+    func addCharacters(name: String, _ args: [(characterNumber: Int, rank: CharacterRank)])
+}
+
+class ViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate, AddCharacterDelegate {
     
     let monsterDb = try! MonsterDb.load()
     
     @IBOutlet weak var _collectionView: UICollectionView!
     
-    var activeCharacters: [ActiveCharacterSet] = []
+    var gameState: GameState? = nil
+    var activeGroups: [CharacterGroup] = []
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
         if let flowLayout = _collectionView?.collectionViewLayout as? UICollectionViewFlowLayout {
-            let sz = CGSize(width: 200, height: 300)
+            let sz = CGSize(width: 120, height: 300)
             flowLayout.estimatedItemSize = sz
             flowLayout.itemSize = sz
         }
         
-        let lbSet = ActiveCharacterSet(name: "Living Bones", template: .monster(monsterDb.monsters["Living Bones"]!))
-        lbSet.add(characterNumber: 2, rank: .normal)
-        lbSet.add(characterNumber: 4, rank: .normal)
-        lbSet.add(characterNumber: 5, rank: .elite)
+        let env = GameEnvironment(monsterDb: monsterDb, gameLevel: 0, gamePlayerCount: 4)
+        let state =
+            GameState(environment: env)
+            .apply(.addCharacters(name: "Living Bones", [(characterNumber: 2, rank: .normal), (characterNumber: 5, rank: .elite)]))
+            
+//            .apply(.addCharacter(name: "Bandit Guard", characterNumber: 1, rank: .elite))
+//            
+//            .apply(.addCharacters(name: "Bandit Archer", [
+//                (characterNumber: 1, rank: .normal),
+//                (characterNumber: 3, rank: .elite),
+//                (characterNumber: 5, rank: .elite),
+//                (characterNumber: 6, rank: .elite)
+//            ]))
+//            
+            .apply(.addCharacter(name: "Inox Shaman", characterNumber: 4, rank: .elite))
         
-        let bgSet = ActiveCharacterSet(name: "Bandit Guard", template: .monster(monsterDb.monsters["Bandit Guard"]!))
-        bgSet.add(characterNumber: 1, rank: .elite)
-        
-        let baSet = ActiveCharacterSet(name: "Bandit Archer", template: .monster(monsterDb.monsters["Bandit Archer"]!))
-        baSet.add(characterNumber: 1, rank: .normal)
-        baSet.add(characterNumber: 2, rank: .normal)
-        baSet.add(characterNumber: 3, rank: .elite)
-        baSet.add(characterNumber: 4, rank: .elite)
-        baSet.add(characterNumber: 5, rank: .elite)
-        baSet.add(characterNumber: 6, rank: .elite)
-        
-        let isSet = ActiveCharacterSet(name: "Inox Shaman", template: .monster(monsterDb.monsters["Inox Shaman"]!))
-        isSet.add(characterNumber: 4, rank: .elite)
-        
-        let igSet = ActiveCharacterSet(name: "Inox Guard", template: .monster(monsterDb.monsters["Inox Guard"]!))
-        igSet.add(characterNumber: 1, rank: .normal)
-        igSet.add(characterNumber: 2, rank: .normal)
-        igSet.add(characterNumber: 3, rank: .normal)
-        igSet.add(characterNumber: 4, rank: .normal)
-        igSet.add(characterNumber: 5, rank: .normal)
-        igSet.add(characterNumber: 6, rank: .normal)
-        igSet.add(characterNumber: 7, rank: .normal)
-        igSet.add(characterNumber: 8, rank: .normal)
-        igSet.add(characterNumber: 9, rank: .normal)
-        
-        activeCharacters = [
-            isSet, igSet, lbSet, bgSet, baSet
-        ]
+        gameState = state
+        updateUi(gameState: state)
     }
     
-    private func doEndOfTurn(characterSet: ActiveCharacterSet) {
+    func addCharacters(name: String, _ args: [(characterNumber: Int, rank: CharacterRank)]) {
+        guard let prevState = gameState else { return }
+        
+        let state = prevState.apply(.addCharacters(name: name, args))
+        updateUi(gameState: state)
+        self.gameState = state
+    }
+    
+    // diffs what we have in the UI against the gamestate, and adds/removes collection view cells as needed
+    func updateUi(gameState: GameState) {
+        // currently just crappily does reloadData
+        var groups = [CharacterGroup]()
+        
+        for char in gameState.characters {
+            let group: CharacterGroup
+            if let s = groups.first(where: { $0.name == char.name }) {
+                group = s
+            } else {
+                group = CharacterGroup(name: char.name)
+                groups.append(group)
+            }
+            
+            group.characters.append(char)
+        }
+        
+        groups.sort { (a, b) in a.name < b.name }
+        
+        activeGroups = groups
+        
+        _collectionView.reloadData()
+    }
+    
+    private func doEndOfTurn(characterSet: CharacterGroup) {
         // TODO remove all the modifiers that wear off e.g. Immobilize
     }
     
@@ -128,17 +103,17 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         guard let sectionHeader = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withReuseIdentifier: "SectionHeader", for: indexPath) as? SectionHeader else {
             return UICollectionReusableView()
         }
-        let acs = activeCharacters[indexPath.section]
+        let acs = activeGroups[indexPath.section]
         sectionHeader.attach(characterSet: acs, subscriber: doEndOfTurn)
         return sectionHeader
     }
     
     func numberOfSections(in collectionView: UICollectionView) -> Int {
-        activeCharacters.count
+        activeGroups.count
     }
     
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        activeCharacters[section].characters.count
+        activeGroups[section].characters.count
     }
         
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
@@ -146,7 +121,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
             fatalError("wrong type for CharacterCell")
         }
         
-        let acs = activeCharacters[indexPath.section]
+        let acs = activeGroups[indexPath.section]
         let c = acs.characters[indexPath.row]
         
         cell.attach(character: c)
@@ -159,14 +134,15 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if let targetNav = segue.destination as? UINavigationController, let target = targetNav.children.first as? AddCharacterTableViewController {
             target.monsterDb = self.monsterDb
+            target.delegate = self
         }
     }
 }
 
 class SectionHeader: UICollectionReusableView {
-    private var characterSet: ActiveCharacterSet? = nil
+    private var characterSet: CharacterGroup? = nil
     private let currentEndOfTurnSubscriber = SerialDisposable()
-    private let endOfTurn = PublishSubject<ActiveCharacterSet>()
+    private let endOfTurn = PublishSubject<CharacterGroup>()
     
     @IBOutlet private weak var sectionHeaderlabel: UILabel!
     @IBAction private func doEndOfTurn(_ sender: Any) {
@@ -175,7 +151,7 @@ class SectionHeader: UICollectionReusableView {
         }
     }
     
-    func attach(characterSet: ActiveCharacterSet, subscriber: @escaping (ActiveCharacterSet) -> ()) {
+    func attach(characterSet: CharacterGroup, subscriber: @escaping (CharacterGroup) -> ()) {
         self.characterSet = characterSet
         currentEndOfTurnSubscriber.disposable = self.endOfTurn.subscribe(onNext: subscriber)
         
@@ -186,6 +162,7 @@ class SectionHeader: UICollectionReusableView {
 class CharacterCell : UICollectionViewCell {
     @IBOutlet private weak var _portraitView: RoundedCornerImageView!
     @IBOutlet private weak var _characterNumberLabel: UILabel!
+    @IBOutlet private weak var _characterNumberBackground: RoundedCornerView!
     @IBOutlet private weak var _healthLabel: UILabel!
     
     @IBAction private func minusHealth(_ sender: Any) {
@@ -194,14 +171,20 @@ class CharacterCell : UICollectionViewCell {
     @IBAction private func plusHealth(_ sender: Any) {
     }
     
-    private var character: ActiveCharacter? = nil
+    private var character: CharacterState? = nil
     
     // Note: Images in the asset catalog must match the monster name e.g. "Bandit Guard"
-    func attach(character: ActiveCharacter) {
+    func attach(character: CharacterState) {
         self.character = character
         
         _portraitView.image = UIImage(named: character.name)
         _characterNumberLabel.text = "\(character.characterNumber)"
+        switch character.rank {
+        case .normal:
+            _characterNumberBackground.backgroundColor = .white
+        case .elite:
+            _characterNumberBackground.backgroundColor = UIColor(named: "EliteColor")
+        }
     }
 }
 

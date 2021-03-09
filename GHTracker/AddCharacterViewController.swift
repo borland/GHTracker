@@ -6,9 +6,11 @@
 //
 
 import UIKit
+import MiniRxSwift
 
 class AddCharacterTableViewController : UITableViewController, UISearchControllerDelegate, UISearchBarDelegate, UISearchResultsUpdating {
     var monsterDb: MonsterDb! = nil // assigned in prepareForSegue by parent
+    weak var delegate: AddCharacterDelegate? = nil
     
     var searchController: UISearchController!
     
@@ -104,6 +106,7 @@ class AddCharacterTableViewController : UITableViewController, UISearchControlle
         if let senderCell = sender as? AddCharacterCell,
             let targetVc = segue.destination as? AddCharacterRankAndNumberViewController {
             
+            targetVc.delegate = self.delegate
             targetVc.monsterDb = monsterDb
             targetVc.characterName = senderCell.name!
             targetVc.characterType = senderCell.type!
@@ -124,14 +127,19 @@ class AddCharacterResultsTableController : UITableViewController {
    
 }
 
+struct AddCharacterState {
+    let characterNumber: Int
+    let rank: CharacterRank?
+}
+
 class AddCharacterRankAndNumberViewController : UITableViewController {
-        
     // assigned by caller in prepareForSegue
+    weak var delegate: AddCharacterDelegate? = nil
     var monsterDb: MonsterDb!
     var characterType: CharacterType = .monster
     var characterName: String = ""
     
-    var numbers: [Int] = [] // TODO we could avoid showing the numbers of things that already exist
+    var numbers: [AddCharacterState] = [] // TODO we could avoid showing the numbers of things that already exist
     
     override func viewDidLoad() {
         navigationItem.title = "Add \(characterName)"
@@ -139,13 +147,15 @@ class AddCharacterRankAndNumberViewController : UITableViewController {
         switch characterType {
         case .monster:
             guard let n = monsterDb.monsters[characterName]?.count else { fatalError() }
-            numbers = Array(1...n)
+            numbers = Array(1...n).map { AddCharacterState(characterNumber: $0, rank: nil) }
         case .boss:
-            numbers = [1]
+            numbers = [AddCharacterState(characterNumber: 1, rank: nil)]
         }
     }
     
     @IBAction func addCharacters(_ sender: Any) {
+        delegate?.addCharacters(name: characterName, numbers.filter{ $0.rank != nil }.map { (characterNumber: $0.characterNumber, rank: $0.rank!) })
+        
         dismiss(animated: true, completion: nil)
     }
     
@@ -162,15 +172,44 @@ class AddCharacterRankAndNumberViewController : UITableViewController {
             fatalError("Wrong cell type")
         }
         
-        cell._characterNumberLabel.text = "\(numbers[indexPath.row])"
+        let s = numbers[indexPath.row]
+        cell.attach(characterNumber: s.characterNumber) { [weak self] (updated) in
+            guard let this = self else { return }
+            if let idx = this.numbers.firstIndex(where: { $0.characterNumber == updated.characterNumber }) {
+                this.numbers[idx] = updated // write to backing store
+            }
+        }
         
         return cell
     }
 }
 
 class AddCharacterRankAndNumberCell : UITableViewCell {
+    private var characterNumber: Int = 0
+    private let currentChangeSubscriber = SerialDisposable()
+    private let changed = PublishSubject<AddCharacterState>()
+    
     @IBOutlet weak var _characterNumberLabel: UILabel!
     @IBOutlet weak var _characterRankSelector: UISegmentedControl!
+    
+    @IBAction func characterRankDidChange(_ sender: Any) {
+        let rank: CharacterRank?
+        switch _characterRankSelector.selectedSegmentIndex {
+        case 0: rank = nil
+        case 1: rank = .normal
+        case 2: rank = .elite
+        default: fatalError("more than 3 segments?")
+        }
+        
+        changed.onNext(AddCharacterState(characterNumber: characterNumber, rank: rank))
+    }
+    
+    func attach(characterNumber: Int, subscriber: @escaping (AddCharacterState) -> ()) {
+        self.characterNumber = characterNumber
+        currentChangeSubscriber.disposable = self.changed.subscribe(onNext: subscriber)
+        
+        self._characterNumberLabel.text = "\(characterNumber)"
+    }
 }
 
 
