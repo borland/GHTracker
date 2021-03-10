@@ -23,13 +23,13 @@
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="eF7-mS-EBT">
                                     <size key="itemSize" width="240" height="400"/>
-                                    <size key="headerReferenceSize" width="50" height="100"/>
+                                    <size key="headerReferenceSize" width="50" height="90"/>
                                     <size key="footerReferenceSize" width="0.0" height="0.0"/>
                                     <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
                                 </collectionViewFlowLayout>
                                 <cells>
                                     <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="CharacterCell" id="pcd-W0-7sq" customClass="CharacterCell" customModule="GHTracker" customModuleProvider="target">
-                                        <rect key="frame" x="0.0" y="100" width="200" height="400"/>
+                                        <rect key="frame" x="0.0" y="90" width="200" height="400"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="SU1-Bi-IJ8">
                                             <rect key="frame" x="0.0" y="0.0" width="200" height="400"/>
@@ -152,7 +152,7 @@
                                     </collectionViewCell>
                                 </cells>
                                 <collectionReusableView key="sectionHeaderView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" reuseIdentifier="SectionHeader" id="hYc-oW-XJA" customClass="SectionHeader" customModule="GHTracker" customModuleProvider="target">
-                                    <rect key="frame" x="0.0" y="0.0" width="768" height="100"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="768" height="90"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                     <subviews>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="eJz-Av-f0b">
@@ -170,7 +170,7 @@
                                             </connections>
                                         </button>
                                         <stackView opaque="NO" contentMode="center" horizontalHuggingPriority="248" horizontalCompressionResistancePriority="749" placeholderIntrinsicWidth="736" placeholderIntrinsicHeight="infinite" distribution="equalSpacing" alignment="center" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="NTO-9L-2GI">
-                                            <rect key="frame" x="16" y="36.5" width="736" height="55.5"/>
+                                            <rect key="frame" x="16" y="30" width="736" height="52"/>
                                         </stackView>
                                     </subviews>
                                     <color key="backgroundColor" red="0.95115645890383371" green="0.95115645890383371" blue="0.95115645890383371" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -179,8 +179,8 @@
                                         <constraint firstItem="NTO-9L-2GI" firstAttribute="centerX" secondItem="hYc-oW-XJA" secondAttribute="centerX" id="3i4-Kn-tva"/>
                                         <constraint firstItem="NTO-9L-2GI" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="hYc-oW-XJA" secondAttribute="leading" constant="16" id="5tb-IF-ahb"/>
                                         <constraint firstAttribute="bottom" secondItem="NTO-9L-2GI" secondAttribute="bottom" constant="8" id="Gdx-js-zcU"/>
+                                        <constraint firstItem="NTO-9L-2GI" firstAttribute="top" secondItem="hYc-oW-XJA" secondAttribute="top" constant="30" id="Gq3-Wu-FxV"/>
                                         <constraint firstItem="eJz-Av-f0b" firstAttribute="leading" secondItem="hYc-oW-XJA" secondAttribute="leadingMargin" constant="8" id="Vr6-q9-Oys"/>
-                                        <constraint firstItem="NTO-9L-2GI" firstAttribute="top" secondItem="eJz-Av-f0b" secondAttribute="bottom" constant="8" id="Yv3-ly-W2M"/>
                                         <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="NTO-9L-2GI" secondAttribute="trailing" constant="16" id="fe3-kQ-a8d"/>
                                         <constraint firstItem="eJz-Av-f0b" firstAttribute="top" secondItem="hYc-oW-XJA" secondAttribute="topMargin" id="gI5-Dw-y1w"/>
                                         <constraint firstAttribute="trailingMargin" secondItem="gnw-4Y-d8A" secondAttribute="trailing" constant="8" id="haR-JK-Gef"/>

@@ -302,7 +302,7 @@ class SectionHeader: UICollectionReusableView {
         if let stats = characterSet.template.initialStats(rank: .normal, gameLevel: environment.gameLevel, gamePlayerCount: environment.gamePlayerCount) {
             addStats(stats, color: .black)
         }
-        if let stats = characterSet.template.initialStats(rank: .normal, gameLevel: environment.gameLevel, gamePlayerCount: environment.gamePlayerCount) {
+        if let stats = characterSet.template.initialStats(rank: .elite, gameLevel: environment.gameLevel, gamePlayerCount: environment.gamePlayerCount) {
             addStats(stats, color: UIColor(named: "EliteColor")!)
         }
     }
