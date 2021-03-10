@@ -42,6 +42,7 @@ class MonsterDb: Decodable {
         let level: [MonsterLevelStats]
     }
     
+    // we encode this as part of a saved game state, which is a little odd, but I'm not too bothered for a pet fun project
     enum MonsterAttribute : Codable, Equatable {
         // normal monsters
         case muddle

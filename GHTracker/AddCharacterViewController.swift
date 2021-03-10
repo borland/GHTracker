@@ -9,7 +9,7 @@ import UIKit
 import MiniRxSwift
 
 class AddCharacterTableViewController : UITableViewController, UISearchControllerDelegate, UISearchBarDelegate, UISearchResultsUpdating {
-    var monsterDb: MonsterDb! = nil // assigned in prepareForSegue by parent
+    var gameState: GameState! = nil // assigned in prepareForSegue by parent
     weak var delegate: AddCharacterDelegate? = nil
     
     var searchController: UISearchController!
@@ -35,6 +35,8 @@ class AddCharacterTableViewController : UITableViewController, UISearchControlle
         navigationItem.hidesSearchBarWhenScrolling = false
         
         definesPresentationContext = true
+        
+        let monsterDb = gameState.environment.monsterDb
         
         availableMonsters = monsterDb.monsters.keys.sorted()
         availableBosses = monsterDb.bosses.keys.sorted()
@@ -107,7 +109,7 @@ class AddCharacterTableViewController : UITableViewController, UISearchControlle
             let targetVc = segue.destination as? AddCharacterRankAndNumberViewController {
             
             targetVc.delegate = self.delegate
-            targetVc.monsterDb = monsterDb
+            targetVc.gameState = gameState
             targetVc.characterName = senderCell.name!
             targetVc.characterType = senderCell.type!
         }
@@ -135,7 +137,7 @@ struct AddCharacterState {
 class AddCharacterRankAndNumberViewController : UITableViewController {
     // assigned by caller in prepareForSegue
     weak var delegate: AddCharacterDelegate? = nil
-    var monsterDb: MonsterDb!
+    var gameState: GameState!
     var characterType: CharacterType = .monster
     var characterName: String = ""
     
@@ -143,11 +145,19 @@ class AddCharacterRankAndNumberViewController : UITableViewController {
     
     override func viewDidLoad() {
         navigationItem.title = "Add \(characterName)"
-        
+               
         switch characterType {
         case .monster:
+            let existingNumbers = gameState.characters.filter { $0.name == characterName }.map { $0.characterNumber }
+            
+            let monsterDb = gameState.environment.monsterDb
             guard let n = monsterDb.monsters[characterName]?.count else { fatalError() }
-            numbers = Array(1...n).map { AddCharacterState(characterNumber: $0, rank: nil) }
+            
+            numbers = Array(1...n)
+                .filter { !existingNumbers.contains($0) }
+                .map { AddCharacterState(characterNumber: $0, rank: nil) }
+                
+            
         case .boss:
             numbers = [AddCharacterState(characterNumber: 1, rank: nil)]
         }

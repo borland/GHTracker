@@ -29,7 +29,7 @@ enum CharacterRank: String, Codable {
     case normal, elite
 }
 
-enum ElementState : String, Codable {
+enum InfusedElementState : String, Codable {
     case inert, waning, strong
 }
 
@@ -110,7 +110,7 @@ extension CharacterTemplate {
 }
 
 // immutable. Class rather than Struct because we copy the whole gamestate above this a lot
-class CharacterState : Codable {
+class CharacterState {
     // things about the character
     let name: String
     let characterNumber: Int
@@ -209,7 +209,7 @@ enum InfusedElementType : String, Equatable, Codable {
 struct InfusedElement : Codable {
     // names are not displayed in the UI, only icons; they must match directly to the name of a UIImage
     let type: InfusedElementType
-    let state: ElementState
+    let state: InfusedElementState
 }
 
 // things that never change for the duration of the game
@@ -241,17 +241,22 @@ struct GameState {
             InfusedElement(type: .dark, state: .inert),
             InfusedElement(type: .earth, state: .inert)
         ]
+        self.history = []
     }
     
-    // copy to make a new gamestate
-    init(environment: GameEnvironment, characters: [CharacterState], elements: [InfusedElement]) {
+    // copy to make a new gamestate; used by Apply
+    private init(environment: GameEnvironment, characters: [CharacterState], elements: [InfusedElement], history: [GameCommand]) {
         self.environment = environment
         self.characters = characters
         self.elements = elements
+        self.history = history
     }
     
     let characters: [CharacterState]
     let elements: [InfusedElement]
+    
+    // we store each command that has ever been applied, for serialization and for regenerating old states for undo
+    var history: [GameCommand]
     
     // creates a new gamestate by copying the current one. The UI layer can then diff the gamestates and redraw
     func apply(_ command: GameCommand) -> GameState {
@@ -261,39 +266,39 @@ struct GameState {
             var elementsCopy = elements
             let targetIdx: Int = elementsCopy.firstIndex(where: { $0.type == type })!
             elementsCopy[targetIdx] = InfusedElement(type: type, state: state)
-            return GameState(environment: environment, characters: characters, elements: elementsCopy)
+            return GameState(environment: environment, characters: characters, elements: elementsCopy, history: history.appending(command))
             
             
         case .addCharacter(let name, let characterNumber, let rank):
             var charactersCopy = characters
             charactersCopy.append(CharacterState(name: name, characterNumber: characterNumber, rank: rank, environment: environment))
-            return GameState(environment: environment, characters: charactersCopy, elements: elements)
+            return GameState(environment: environment, characters: charactersCopy, elements: elements, history: history.appending(command))
             
         case .addCharacters(let name, let characterNumberAndRanks):
             var charactersCopy = characters
             for (num, rank) in characterNumberAndRanks {
                 charactersCopy.append(CharacterState(name: name, characterNumber: num, rank: rank, environment: environment))
             }
-            return GameState(environment: environment, characters: charactersCopy, elements: elements)
+            return GameState(environment: environment, characters: charactersCopy, elements: elements, history: history.appending(command))
             
         case .modifyCharacter(let name, let characterNumber, let addHealth, let addAttributes, let removeAttributes):
             var charactersCopy = characters
             let targetIdx: Int = charactersCopy.firstIndex(where: { $0.characterNumber == characterNumber && $0.name == name })!
             
             charactersCopy[targetIdx] = charactersCopy[targetIdx].apply(addHealth: addHealth, addAttributes: addAttributes, removeAttributes: removeAttributes)
-            return GameState(environment: environment, characters: charactersCopy, elements: elements)
+            return GameState(environment: environment, characters: charactersCopy, elements: elements, history: history.appending(command))
             
             
         case .removeCharacter(let name, let characterNumber):
             var charactersCopy = characters
             let targetIdx = characters.firstIndex(where: { $0.characterNumber == characterNumber && $0.name == name })!
             charactersCopy.remove(at: targetIdx)
-            return GameState(environment: environment, characters: charactersCopy, elements: elements)
+            return GameState(environment: environment, characters: charactersCopy, elements: elements, history: history.appending(command))
         }
     }
 }
 
-enum GameCommand {
+enum GameCommand : Codable {
     // character mutations use name+characterNumber as the primary identifier
     case addCharacter(name: String, characterNumber: Int, rank: CharacterRank)
     case modifyCharacter(name: String, characterNumber: Int, addHealth: Int, addAttributes: [MonsterDb.MonsterAttribute], removeAttributes:[MonsterDb.MonsterAttribute])
@@ -303,6 +308,104 @@ enum GameCommand {
     case addCharacters(name: String, [(characterNumber: Int, rank: CharacterRank)])
     
     // set the state of the given element
-    case setElement(type: InfusedElementType, state: ElementState)
+    case setElement(type: InfusedElementType, state: InfusedElementState)
+    
+    // MARK: - Codable
+    enum CodingKeys: String, CodingKey {
+        case type = "type"
+        case name = "name"
+        case characterNumber = "characterNumber"
+        case rank = "rank"
+        case addHealth = "addHealth"
+        case addAttributes = "addAttributes"
+        case removeAttributes = "removeAttributes"
+        case characters = "characters"
+        case elementType = "elementType"
+        case elementState = "elementState"
+    }
+    
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let type = try container.decode(String.self, forKey: .type)
+        switch type {
+        case "addCharacter":
+            self = .addCharacter(
+                name: try container.decode(String.self, forKey: .name),
+                characterNumber: try container.decode(Int.self, forKey: .characterNumber),
+                rank: try container.decode(CharacterRank.self, forKey: .rank))
+        case "modifyCharacter":
+            self = .modifyCharacter(
+                name: try container.decode(String.self, forKey: .name),
+                characterNumber: try container.decode(Int.self, forKey: .characterNumber),
+                addHealth: try container.decode(Int.self, forKey: .addHealth),
+                addAttributes: try container.decode([MonsterDb.MonsterAttribute].self, forKey: .addAttributes),
+                removeAttributes: try container.decode([MonsterDb.MonsterAttribute].self, forKey: .removeAttributes))
+        case "removeCharacter":
+            self = .removeCharacter(
+                name: try container.decode(String.self, forKey: .name),
+                characterNumber: try container.decode(Int.self, forKey: .characterNumber))
+        case "addCharacters":
+            var ary = try container.nestedUnkeyedContainer(forKey: .characters)
+            var characters = [(characterNumber: Int, rank: CharacterRank)]()
+            while !ary.isAtEnd {
+                let el = try ary.nestedContainer(keyedBy: CodingKeys.self)
+                characters.append((
+                    characterNumber: try el.decode(Int.self, forKey: .characterNumber),
+                    rank: try el.decode(CharacterRank.self, forKey: .rank)))
+            }
+            self = .addCharacters(name: try container.decode(String.self, forKey: .name), characters)
+        case "setElement":
+            self = .setElement(
+                type: try container.decode(InfusedElementType.self, forKey: .elementType),
+                state: try container.decode(InfusedElementState.self, forKey: .elementState))
+        default: fatalError("Unexpected GameCommand type \(type)")
+        }
+    }
+    
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        switch self {
+        case .addCharacter(let name, let characterNumber, let rank):
+            try container.encode("addCharacter", forKey: .type)
+            try container.encode(name, forKey: .name)
+            try container.encode(characterNumber, forKey: .characterNumber)
+            try container.encode(rank, forKey: .rank)
+        
+        case .modifyCharacter(let name, let characterNumber, let addHealth, let addAttributes, let removeAttributes):
+            try container.encode("modifyCharacter", forKey: .type)
+            try container.encode(name, forKey: .name)
+            try container.encode(characterNumber, forKey: .characterNumber)
+            try container.encode(addHealth, forKey: .addHealth)
+            try container.encode(addAttributes, forKey: .addAttributes)
+            try container.encode(removeAttributes, forKey: .removeAttributes)
+            
+        case .removeCharacter(let name, let characterNumber):
+            try container.encode("removeCharacter", forKey: .type)
+            try container.encode(name, forKey: .name)
+            try container.encode(characterNumber, forKey: .characterNumber)
+            
+        case .addCharacters(let name, let characters):
+            try container.encode("addCharacters", forKey: .type)
+            try container.encode(name, forKey: .name)
+            var ary = container.nestedUnkeyedContainer(forKey: .characters)
+            for char in characters {
+                var el = ary.nestedContainer(keyedBy: CodingKeys.self)
+                try el.encode(char.characterNumber, forKey: .characterNumber)
+                try el.encode(char.rank, forKey: .rank)
+            }
+            
+        case .setElement(let type, let state):
+            try container.encode("setElement", forKey: .type)
+            try container.encode(type, forKey: .elementType)
+            try container.encode(state, forKey: .elementState)
+        }
+    }
 }
 
+extension Array {
+    func appending(_ element: Element) -> Self {
+        var copyOfSelf = self
+        copyOfSelf.append(element)
+        return copyOfSelf
+    }
+}

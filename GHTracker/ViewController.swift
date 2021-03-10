@@ -62,8 +62,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         // can't serialize the monster DB reference
         let gameLevel: Int
         let gamePlayerCount: Int
-        let characters: [CharacterState]
-        let elements: [InfusedElement]
+        let history: [GameCommand]
     }
     
     var targetFile: URL {
@@ -79,7 +78,10 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
             let s = try JSONDecoder().decode(SerializedGameState.self, from: data)
             
             let env = GameEnvironment(monsterDb: monsterDb, gameLevel: s.gameLevel, gamePlayerCount: s.gamePlayerCount)
-            let gs = GameState(environment: env, characters: s.characters, elements: s.elements)
+            var gs = GameState(environment: env)
+            for h in s.history {
+                gs = gs.apply(h)
+            }
             
             return gs
         } catch let err {
@@ -95,8 +97,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
             let s = SerializedGameState(
                 gameLevel: gs.environment.gameLevel,
                 gamePlayerCount: gs.environment.gamePlayerCount,
-                characters: gs.characters,
-                elements: gs.elements)
+                history: gs.history)
             
             do {
                 data = try JSONEncoder().encode(s)
@@ -192,7 +193,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if let targetNav = segue.destination as? UINavigationController, let target = targetNav.children.first as? AddCharacterTableViewController {
-            target.monsterDb = self.monsterDb
+            target.gameState = self.gameState
             target.delegate = self
         }
     }
