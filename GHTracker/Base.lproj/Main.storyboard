@@ -18,8 +18,74 @@
                         <rect key="frame" x="0.0" y="0.0" width="768" height="1024"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="Cbv-pB-aI7">
+                                <rect key="frame" x="152" y="58" width="464" height="64"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="air" translatesAutoresizingMaskIntoConstraints="NO" id="evH-bj-CX0">
+                                        <rect key="frame" x="0.0" y="0.0" width="64" height="64"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" secondItem="evH-bj-CX0" secondAttribute="height" id="WAc-74-hJj"/>
+                                        </constraints>
+                                    </imageView>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ice" translatesAutoresizingMaskIntoConstraints="NO" id="0Sq-e9-gQd">
+                                        <rect key="frame" x="80" y="0.0" width="64" height="64"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" secondItem="0Sq-e9-gQd" secondAttribute="height" id="Pmx-MY-rUn"/>
+                                        </constraints>
+                                    </imageView>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="fire" translatesAutoresizingMaskIntoConstraints="NO" id="v2v-rK-Gc5">
+                                        <rect key="frame" x="160" y="0.0" width="64" height="64"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" secondItem="v2v-rK-Gc5" secondAttribute="height" id="5iV-C9-udb"/>
+                                        </constraints>
+                                    </imageView>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="light" translatesAutoresizingMaskIntoConstraints="NO" id="Tkt-kH-zS0">
+                                        <rect key="frame" x="240" y="0.0" width="64" height="64"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" secondItem="Tkt-kH-zS0" secondAttribute="height" id="xq0-zM-Fmi"/>
+                                        </constraints>
+                                    </imageView>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="dark" translatesAutoresizingMaskIntoConstraints="NO" id="v37-9K-rNJ">
+                                        <rect key="frame" x="320" y="0.0" width="64" height="64"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" secondItem="v37-9K-rNJ" secondAttribute="height" id="zJu-gq-gXN"/>
+                                        </constraints>
+                                    </imageView>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="earth" translatesAutoresizingMaskIntoConstraints="NO" id="2dP-Tv-pw0">
+                                        <rect key="frame" x="400" y="0.0" width="64" height="64"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" secondItem="2dP-Tv-pw0" secondAttribute="height" id="5C2-s2-eRj"/>
+                                        </constraints>
+                                    </imageView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="64" id="0sf-2g-dTk"/>
+                                </constraints>
+                            </stackView>
+                            <navigationBar contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="0ve-sT-ptE">
+                                <rect key="frame" x="0.0" y="0.0" width="768" height="50"/>
+                                <items>
+                                    <navigationItem title="GH Tracker" id="zpR-i1-i0U">
+                                        <leftBarButtonItems>
+                                            <barButtonItem title="Undo   " id="JlO-Kv-thC"/>
+                                            <barButtonItem title="   New Game...   " id="AXK-Nu-GbQ">
+                                                <connections>
+                                                    <segue destination="yFc-G4-O2J" kind="show" identifier="NewGameSegue" id="VqS-Lz-y3s"/>
+                                                </connections>
+                                            </barButtonItem>
+                                        </leftBarButtonItems>
+                                        <barButtonItem key="rightBarButtonItem" title="   Add Enemy..." id="qas-C0-M8P">
+                                            <connections>
+                                                <segue destination="XcD-cX-E5S" kind="popoverPresentation" identifier="AddEnemySegue" popoverAnchorBarButtonItem="qas-C0-M8P" id="Z9m-Cn-VcC">
+                                                    <popoverArrowDirection key="popoverArrowDirection" up="YES" down="YES" left="YES" right="YES"/>
+                                                </segue>
+                                            </connections>
+                                        </barButtonItem>
+                                    </navigationItem>
+                                </items>
+                            </navigationBar>
                             <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="FWj-aV-mIP">
-                                <rect key="frame" x="0.0" y="50" width="768" height="974"/>
+                                <rect key="frame" x="0.0" y="130" width="768" height="894"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="eF7-mS-EBT">
                                     <size key="itemSize" width="240" height="400"/>
@@ -196,43 +262,41 @@
                                     <outlet property="delegate" destination="BYZ-38-t0r" id="SLO-uk-fUQ"/>
                                 </connections>
                             </collectionView>
-                            <navigationBar contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="0ve-sT-ptE">
-                                <rect key="frame" x="0.0" y="0.0" width="768" height="50"/>
-                                <items>
-                                    <navigationItem title="GH Tracker" id="zpR-i1-i0U">
-                                        <leftBarButtonItems>
-                                            <barButtonItem title="Undo   " id="JlO-Kv-thC"/>
-                                            <barButtonItem title="   New Game...   " id="AXK-Nu-GbQ">
-                                                <connections>
-                                                    <segue destination="yFc-G4-O2J" kind="show" identifier="NewGameSegue" id="VqS-Lz-y3s"/>
-                                                </connections>
-                                            </barButtonItem>
-                                        </leftBarButtonItems>
-                                        <barButtonItem key="rightBarButtonItem" title="   Add Enemy..." id="qas-C0-M8P">
-                                            <connections>
-                                                <segue destination="XcD-cX-E5S" kind="popoverPresentation" identifier="AddEnemySegue" popoverAnchorBarButtonItem="qas-C0-M8P" id="Z9m-Cn-VcC">
-                                                    <popoverArrowDirection key="popoverArrowDirection" up="YES" down="YES" left="YES" right="YES"/>
-                                                </segue>
-                                            </connections>
-                                        </barButtonItem>
-                                    </navigationItem>
-                                </items>
-                            </navigationBar>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Rfs-8u-mnJ">
+                                <rect key="frame" x="684" y="73.5" width="68" height="33"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                <state key="normal" title="End Turn"/>
+                                <connections>
+                                    <action selector="onElementEndTurn:" destination="BYZ-38-t0r" eventType="touchUpInside" id="MF9-bv-Nio"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
+                            <constraint firstItem="Cbv-pB-aI7" firstAttribute="top" secondItem="0ve-sT-ptE" secondAttribute="bottom" constant="8" id="0ql-2g-ZcK"/>
+                            <constraint firstItem="Cbv-pB-aI7" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="50" id="1qO-nR-EZg"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="FWj-aV-mIP" secondAttribute="bottom" id="AES-G0-gAs"/>
                             <constraint firstItem="FWj-aV-mIP" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="Hco-Ak-JWa"/>
                             <constraint firstItem="0ve-sT-ptE" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" id="Kk8-pG-1c9"/>
-                            <constraint firstItem="FWj-aV-mIP" firstAttribute="top" secondItem="0ve-sT-ptE" secondAttribute="bottom" id="Pq7-yw-eQG"/>
+                            <constraint firstItem="FWj-aV-mIP" firstAttribute="top" secondItem="Cbv-pB-aI7" secondAttribute="bottom" constant="8" id="LfL-hT-l9U"/>
                             <constraint firstItem="0ve-sT-ptE" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="PsD-2U-9Lq"/>
                             <constraint firstItem="0ve-sT-ptE" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="XzI-yN-YyL"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="FWj-aV-mIP" secondAttribute="trailing" id="ZUm-bS-xEK"/>
+                            <constraint firstItem="Cbv-pB-aI7" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="oga-6R-T2J"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="Rfs-8u-mnJ" secondAttribute="trailing" constant="16" id="wGe-mz-VD8"/>
+                            <constraint firstItem="Rfs-8u-mnJ" firstAttribute="centerY" secondItem="Cbv-pB-aI7" secondAttribute="centerY" id="y4f-By-Ajd"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="Cbv-pB-aI7" secondAttribute="trailing" constant="50" id="zRI-NE-lmL"/>
                         </constraints>
                     </view>
                     <connections>
                         <outlet property="_collectionView" destination="FWj-aV-mIP" id="Hoo-oT-dAE"/>
+                        <outlet property="_elementAir" destination="evH-bj-CX0" id="dQl-mO-Afj"/>
+                        <outlet property="_elementDark" destination="v37-9K-rNJ" id="7eB-Rr-BEE"/>
+                        <outlet property="_elementEarth" destination="2dP-Tv-pw0" id="RgD-v2-CrH"/>
+                        <outlet property="_elementFire" destination="v2v-rK-Gc5" id="unU-Zo-wDw"/>
+                        <outlet property="_elementIce" destination="0Sq-e9-gQd" id="Ddc-cl-9IY"/>
+                        <outlet property="_elementLight" destination="Tkt-kH-zS0" id="67q-Ff-geY"/>
                         <outlet property="_navigationBar" destination="0ve-sT-ptE" id="ntn-ZB-9Uc"/>
                     </connections>
                 </viewController>
@@ -583,6 +647,12 @@
         </scene>
     </scenes>
     <resources>
+        <image name="air" width="746.6666259765625" height="746.6666259765625"/>
+        <image name="dark" width="746.6666259765625" height="746.6666259765625"/>
+        <image name="earth" width="746.6666259765625" height="746.6666259765625"/>
+        <image name="fire" width="746.6666259765625" height="746.6666259765625"/>
+        <image name="ice" width="746.6666259765625" height="746.6666259765625"/>
+        <image name="light" width="746.6666259765625" height="746.6666259765625"/>
         <systemColor name="labelColor">
             <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

@@ -33,6 +33,13 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     @IBOutlet weak var _navigationBar: UINavigationBar!
     @IBOutlet weak var _collectionView: UICollectionView!
     
+    @IBOutlet weak var _elementAir: UIImageView!
+    @IBOutlet weak var _elementIce: UIImageView!
+    @IBOutlet weak var _elementFire: UIImageView!
+    @IBOutlet weak var _elementLight: UIImageView!
+    @IBOutlet weak var _elementDark: UIImageView!
+    @IBOutlet weak var _elementEarth: UIImageView!
+    
     let ioQueue = DispatchQueue(label: "ioQueue")
     
     var gameState: GameState? = nil {
@@ -70,6 +77,9 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         }
 
         self.gameState = state
+    }
+    
+    @IBAction func onElementEndTurn(_ sender: Any) {
     }
     
     func onNewGame(gameLevel: Int, gamePlayerCount: Int) {
