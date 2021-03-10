@@ -249,8 +249,8 @@ class SectionHeader: UICollectionReusableView {
             }
         }
         
-        for view in _attributeViews.arrangedSubviews {
-            _attributeViews.removeArrangedSubview(view)
+        for view in _attributeViews.subviews {
+            view.removeFromSuperview()
         }
         
         func addStats(_ stats: MonsterDb.CharacterTemplate.InitialStats, color: UIColor) {
