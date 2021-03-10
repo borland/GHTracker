@@ -141,25 +141,26 @@ class AddCharacterRankAndNumberViewController : UITableViewController {
     var characterType: CharacterType = .monster
     var characterName: String = ""
     
-    var numbers: [AddCharacterState] = [] // TODO we could avoid showing the numbers of things that already exist
+    var numbers: [AddCharacterState] = []
     
     override func viewDidLoad() {
         navigationItem.title = "Add \(characterName)"
-               
+            
+        let existingNumbers = gameState.characters.filter { $0.name == characterName }.map { $0.characterNumber }
+        
         switch characterType {
         case .monster:
-            let existingNumbers = gameState.characters.filter { $0.name == characterName }.map { $0.characterNumber }
-            
             let monsterDb = gameState.environment.monsterDb
             guard let n = monsterDb.monsters[characterName]?.count else { fatalError() }
             
             numbers = Array(1...n)
                 .filter { !existingNumbers.contains($0) }
                 .map { AddCharacterState(characterNumber: $0, rank: nil) }
-                
             
         case .boss:
-            numbers = [AddCharacterState(characterNumber: 1, rank: nil)]
+            numbers = [1]
+                .filter { !existingNumbers.contains($0) }
+                .map { AddCharacterState(characterNumber: $0, rank: nil) }
         }
     }
     

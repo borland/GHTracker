@@ -22,6 +22,23 @@ class MonsterDb: Decodable {
     
     let monsters: [String: Monster]
     let bosses: [String: Boss]
+    
+    // we can do this because monsters and bosses are guaranteed to have different names
+    func find(name: String) -> CharacterTemplate {
+        if let foundMonster = monsters[name] {
+            return .monster(foundMonster)
+        } else if let foundBoss = bosses[name] {
+            return .boss(foundBoss)
+        } else {
+            fatalError("Can't find \(name)") // we only ever add things that came from the database, so there's no generic finding of arbitrary strings
+        }
+    }
+
+    // either a monster or a boss
+    enum CharacterTemplate {
+        case monster(Monster)
+        case boss(Boss)
+    }
         
     struct MonsterLevelStats : Decodable {
         let level: Int

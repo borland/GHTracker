@@ -33,14 +33,9 @@ enum InfusedElementState : String, Codable {
     case inert, waning, strong
 }
 
-enum CharacterTemplate {
-    case monster(MonsterDb.Monster)
-    case boss(MonsterDb.Boss)
-}
+fileprivate let hxcRegex = try! NSRegularExpression(pattern: "(\\d+)xC", options: [])
 
-extension CharacterTemplate {
-    static let hxcRegex = try! NSRegularExpression(pattern: "(\\d+)xC", options: [])
-    
+extension MonsterDb.CharacterTemplate {
     struct InitialStats {
         let health: Int
         let move: Int
@@ -50,7 +45,7 @@ extension CharacterTemplate {
         let immunities: [MonsterDb.MonsterAttribute]
     }
     
-    func initialStats(rank: CharacterRank, gameLevel: Int, gamePlayerCount: Int) -> InitialStats {
+    func initialStats(rank: CharacterRank, gameLevel: Int, gamePlayerCount: Int) -> InitialStats? {
         let health: Int
         let move: Int
         let attack: Int
@@ -60,12 +55,16 @@ extension CharacterTemplate {
         
         switch self {
         case .boss(let boss):
+            if rank == .elite {
+                return nil // can't have elite bosses
+            }
+            
             let data = boss.level.first(where: { stats in stats.level == gameLevel })!
             // bosses have things like "8xC" which means "8 x the number of players", so 32 for a 4-player game
         
             let str = data.health
-            let matches = CharacterTemplate.hxcRegex.matches(in: str, range: NSRange(str.startIndex..., in: str))
-            if matches.count == 1 , let range = Range(matches[0].range, in: str), let numInt = Int(str[range]) {
+            let matches = hxcRegex.matches(in: str, range: NSRange(str.startIndex..., in: str))
+            if matches.count == 1 , let range = Range(matches[0].range(at: 1), in: str), let numInt = Int(str[range]) {
                 health = numInt * gamePlayerCount
             } else {
                 fatalError("Unexpected boss health value string \"\(str)\"")
@@ -127,21 +126,9 @@ class CharacterState {
         self.characterNumber = characterNumber
         self.rank = rank
         
-        let template: CharacterTemplate
-        // we can do this because monsters and bosses are guaranteed to have different names
-        if let foundMonster = environment.monsterDb.monsters[name] {
-            template = .monster(foundMonster)
-        } else if let foundBoss = environment.monsterDb.bosses[name] {
-            template = .boss(foundBoss)
-        } else {
-            fatalError("Can't find \(name)")
-        }
-        
-        // TODO do we need to stash the template? maybe not?
-        // self.template = template
-        
-        // set the initial health
-        let stats = template.initialStats(rank: rank, gameLevel: environment.gameLevel, gamePlayerCount: environment.gamePlayerCount)
+        let stats = environment.monsterDb
+            .find(name: name)
+            .initialStats(rank: rank, gameLevel: environment.gameLevel, gamePlayerCount: environment.gamePlayerCount)!
         
         health = stats.health
         move = stats.move

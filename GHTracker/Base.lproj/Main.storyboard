@@ -23,13 +23,13 @@
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="eF7-mS-EBT">
                                     <size key="itemSize" width="240" height="400"/>
-                                    <size key="headerReferenceSize" width="50" height="50"/>
+                                    <size key="headerReferenceSize" width="50" height="100"/>
                                     <size key="footerReferenceSize" width="0.0" height="0.0"/>
                                     <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
                                 </collectionViewFlowLayout>
                                 <cells>
                                     <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="CharacterCell" id="pcd-W0-7sq" customClass="CharacterCell" customModule="GHTracker" customModuleProvider="target">
-                                        <rect key="frame" x="0.0" y="50" width="200" height="400"/>
+                                        <rect key="frame" x="0.0" y="100" width="200" height="400"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="SU1-Bi-IJ8">
                                             <rect key="frame" x="0.0" y="0.0" width="200" height="400"/>
@@ -152,34 +152,42 @@
                                     </collectionViewCell>
                                 </cells>
                                 <collectionReusableView key="sectionHeaderView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" reuseIdentifier="SectionHeader" id="hYc-oW-XJA" customClass="SectionHeader" customModule="GHTracker" customModuleProvider="target">
-                                    <rect key="frame" x="0.0" y="0.0" width="768" height="50"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="768" height="100"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                     <subviews>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="eJz-Av-f0b">
-                                            <rect key="frame" x="8" y="8" width="41.5" height="34"/>
+                                            <rect key="frame" x="16" y="8" width="41.5" height="20.5"/>
                                             <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
                                             <nil key="textColor"/>
                                             <nil key="highlightedColor"/>
                                         </label>
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gnw-4Y-d8A">
-                                            <rect key="frame" x="692" y="8" width="68" height="34"/>
+                                            <rect key="frame" x="684" y="8" width="68" height="33"/>
                                             <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
                                             <state key="normal" title="End Turn"/>
                                             <connections>
                                                 <action selector="doEndOfTurn:" destination="hYc-oW-XJA" eventType="touchUpInside" id="2Gm-XA-SaJ"/>
                                             </connections>
                                         </button>
+                                        <stackView opaque="NO" contentMode="center" horizontalHuggingPriority="248" horizontalCompressionResistancePriority="749" placeholderIntrinsicWidth="736" placeholderIntrinsicHeight="infinite" distribution="equalSpacing" alignment="center" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="NTO-9L-2GI">
+                                            <rect key="frame" x="16" y="36.5" width="736" height="55.5"/>
+                                        </stackView>
                                     </subviews>
+                                    <color key="backgroundColor" red="0.95115645890383371" green="0.95115645890383371" blue="0.95115645890383371" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                     <constraints>
-                                        <constraint firstAttribute="bottomMargin" secondItem="gnw-4Y-d8A" secondAttribute="bottom" id="BGp-D2-mcC"/>
-                                        <constraint firstAttribute="bottomMargin" secondItem="eJz-Av-f0b" secondAttribute="bottom" id="ES1-jz-IKK"/>
-                                        <constraint firstItem="gnw-4Y-d8A" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="eJz-Av-f0b" secondAttribute="trailing" constant="8" id="VbZ-pG-5ak"/>
-                                        <constraint firstItem="eJz-Av-f0b" firstAttribute="leading" secondItem="hYc-oW-XJA" secondAttribute="leadingMargin" id="Vr6-q9-Oys"/>
+                                        <constraint firstItem="gnw-4Y-d8A" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="eJz-Av-f0b" secondAttribute="trailing" constant="16" id="3b9-aZ-NBt"/>
+                                        <constraint firstItem="NTO-9L-2GI" firstAttribute="centerX" secondItem="hYc-oW-XJA" secondAttribute="centerX" id="3i4-Kn-tva"/>
+                                        <constraint firstItem="NTO-9L-2GI" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="hYc-oW-XJA" secondAttribute="leading" constant="16" id="5tb-IF-ahb"/>
+                                        <constraint firstAttribute="bottom" secondItem="NTO-9L-2GI" secondAttribute="bottom" constant="8" id="Gdx-js-zcU"/>
+                                        <constraint firstItem="eJz-Av-f0b" firstAttribute="leading" secondItem="hYc-oW-XJA" secondAttribute="leadingMargin" constant="8" id="Vr6-q9-Oys"/>
+                                        <constraint firstItem="NTO-9L-2GI" firstAttribute="top" secondItem="eJz-Av-f0b" secondAttribute="bottom" constant="8" id="Yv3-ly-W2M"/>
+                                        <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="NTO-9L-2GI" secondAttribute="trailing" constant="16" id="fe3-kQ-a8d"/>
                                         <constraint firstItem="eJz-Av-f0b" firstAttribute="top" secondItem="hYc-oW-XJA" secondAttribute="topMargin" id="gI5-Dw-y1w"/>
-                                        <constraint firstItem="gnw-4Y-d8A" firstAttribute="trailing" secondItem="hYc-oW-XJA" secondAttribute="trailingMargin" id="haR-JK-Gef"/>
+                                        <constraint firstAttribute="trailingMargin" secondItem="gnw-4Y-d8A" secondAttribute="trailing" constant="8" id="haR-JK-Gef"/>
                                         <constraint firstItem="gnw-4Y-d8A" firstAttribute="top" secondItem="hYc-oW-XJA" secondAttribute="topMargin" id="vqS-BA-Yez"/>
                                     </constraints>
                                     <connections>
+                                        <outlet property="_attributeViews" destination="NTO-9L-2GI" id="bdS-qe-b1N"/>
                                         <outlet property="sectionHeaderlabel" destination="eJz-Av-f0b" id="aSg-bR-Px2"/>
                                     </connections>
                                 </collectionReusableView>
@@ -192,17 +200,14 @@
                                 <rect key="frame" x="0.0" y="0.0" width="768" height="50"/>
                                 <items>
                                     <navigationItem title="GH Tracker" id="zpR-i1-i0U">
-                                        <leftBarButtonItems>
-                                            <barButtonItem title="Undo" id="JlO-Kv-thC"/>
-                                            <barButtonItem title="Add..." id="qas-C0-M8P">
-                                                <connections>
-                                                    <segue destination="XcD-cX-E5S" kind="popoverPresentation" popoverAnchorBarButtonItem="qas-C0-M8P" id="Z9m-Cn-VcC">
-                                                        <popoverArrowDirection key="popoverArrowDirection" up="YES" down="YES" left="YES" right="YES"/>
-                                                    </segue>
-                                                </connections>
-                                            </barButtonItem>
-                                        </leftBarButtonItems>
-                                        <barButtonItem key="rightBarButtonItem" title="Item" image="rectangle.and.pencil.and.ellipsis.rtl" catalog="system" width="179" id="bti-C3-fOY"/>
+                                        <barButtonItem key="leftBarButtonItem" title="Undo" id="JlO-Kv-thC"/>
+                                        <barButtonItem key="rightBarButtonItem" title="Add..." id="qas-C0-M8P">
+                                            <connections>
+                                                <segue destination="XcD-cX-E5S" kind="popoverPresentation" popoverAnchorBarButtonItem="qas-C0-M8P" id="Z9m-Cn-VcC">
+                                                    <popoverArrowDirection key="popoverArrowDirection" up="YES" down="YES" left="YES" right="YES"/>
+                                                </segue>
+                                            </connections>
+                                        </barButtonItem>
                                     </navigationItem>
                                 </items>
                             </navigationBar>
@@ -434,7 +439,6 @@
         </scene>
     </scenes>
     <resources>
-        <image name="rectangle.and.pencil.and.ellipsis.rtl" catalog="system" width="128" height="92"/>
         <systemColor name="labelColor">
             <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

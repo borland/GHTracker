@@ -11,11 +11,14 @@ import MiniRxSwift
 // the game engine doesn't care about grouping things, but we group them in the UI because it looks nice
 class CharacterGroup {
     let name: String
+    let template: MonsterDb.CharacterTemplate
     
     var characters: [CharacterState] = []
     
-    init(name: String) {
+    // creates a new group when the first character is added
+    init(name: String, template: MonsterDb.CharacterTemplate) {
         self.name = name
+        self.template = template
     }
 }
 
@@ -50,7 +53,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         if let restoredState = loadGameState(monsterDb: monsterDb) {
             state = restoredState
         } else {
-            let env = GameEnvironment(monsterDb: monsterDb, gameLevel: 0, gamePlayerCount: 4)
+            let env = GameEnvironment(monsterDb: monsterDb, gameLevel: 7, gamePlayerCount: 4)
             state = GameState(environment: env)
         }
 
@@ -135,15 +138,13 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         var groups = [CharacterGroup]()
         
         for char in gameState.characters {
-            let group: CharacterGroup
             if let s = groups.first(where: { $0.name == char.name }) {
-                group = s
+                s.characters.append(char)
             } else {
-                group = CharacterGroup(name: char.name)
-                groups.append(group)
+                let s = CharacterGroup(name: char.name, template: monsterDb.find(name: char.name))
+                s.characters.append(char)
+                groups.append(s)
             }
-            
-            group.characters.append(char)
         }
         
         groups.sort { (a, b) in a.name < b.name }
@@ -163,8 +164,10 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         guard let sectionHeader = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withReuseIdentifier: "SectionHeader", for: indexPath) as? SectionHeader else {
             return UICollectionReusableView()
         }
-        let acs = activeGroups[indexPath.section]
-        sectionHeader.attach(characterSet: acs, subscriber: doEndOfTurn)
+        guard let environment = gameState?.environment else { fatalError("how are we rendering anything with no current gamestate?" ) }
+        
+        let cs = activeGroups[indexPath.section]
+        sectionHeader.attach(characterSet: cs, environment: environment, subscriber: doEndOfTurn)
         return sectionHeader
     }
     
@@ -204,6 +207,7 @@ class SectionHeader: UICollectionReusableView {
     private let currentEndOfTurnSubscriber = SerialDisposable()
     private let endOfTurn = PublishSubject<CharacterGroup>()
     
+    @IBOutlet weak var _attributeViews: UIStackView!
     @IBOutlet private weak var sectionHeaderlabel: UILabel!
     @IBAction private func doEndOfTurn(_ sender: Any) {
         if let cs = characterSet {
@@ -211,11 +215,65 @@ class SectionHeader: UICollectionReusableView {
         }
     }
     
-    func attach(characterSet: CharacterGroup, subscriber: @escaping (CharacterGroup) -> ()) {
+    func attach(characterSet: CharacterGroup, environment: GameEnvironment, subscriber: @escaping (CharacterGroup) -> ()) {
         self.characterSet = characterSet
         currentEndOfTurnSubscriber.disposable = self.endOfTurn.subscribe(onNext: subscriber)
-        
         self.sectionHeaderlabel.text = characterSet.name
+        
+        func addViewFor(_ value: Int, imageName: String, color: UIColor = .black) {
+            if value > 0 {
+                let sub = UIStackView()
+                sub.translatesAutoresizingMaskIntoConstraints = false
+                sub.axis = .vertical
+                sub.spacing = 0
+                
+                let img = UIImageView(image: UIImage(named: imageName))
+                img.translatesAutoresizingMaskIntoConstraints = false
+                img.tintColor = color
+                sub.addArrangedSubview(img)
+
+                let lbl = UILabel()
+                lbl.translatesAutoresizingMaskIntoConstraints = false
+                lbl.text = "\(value)"
+                lbl.textColor = color
+                lbl.textAlignment = .center
+                sub.addArrangedSubview(lbl)
+                
+                _attributeViews.addArrangedSubview(sub)
+                
+                NSLayoutConstraint.activate(
+                    [NSLayoutConstraint(item: img, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .width, multiplier: 1, constant: 30),
+                    NSLayoutConstraint(item: img, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .height, multiplier: 1, constant: 30),
+                    NSLayoutConstraint(item: lbl, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .width, multiplier: 1, constant: 30),
+                    NSLayoutConstraint(item: lbl, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .height, multiplier: 1, constant: 24)])
+            }
+        }
+        
+        for view in _attributeViews.arrangedSubviews {
+            _attributeViews.removeArrangedSubview(view)
+        }
+        
+        func addStats(_ stats: MonsterDb.CharacterTemplate.InitialStats, color: UIColor) {
+            addViewFor(stats.attack, imageName: "attack", color: color)
+            addViewFor(stats.move, imageName: "move", color: color)
+            addViewFor(stats.range, imageName: "range", color: color)
+            for attr in stats.attributes {
+                switch attr {
+                case .target(let n): addViewFor(n, imageName: "target", color: color)
+                case .pierce(let n): addViewFor(n, imageName: "pierce", color: color)
+                case .shield(let n): addViewFor(n, imageName: "shield", color: color)
+                default: break
+                }
+            }
+        }
+        
+        // draw the info icons (move/range/etc)
+        if let stats = characterSet.template.initialStats(rank: .normal, gameLevel: environment.gameLevel, gamePlayerCount: environment.gamePlayerCount) {
+            addStats(stats, color: .black)
+        }
+        if let stats = characterSet.template.initialStats(rank: .normal, gameLevel: environment.gameLevel, gamePlayerCount: environment.gamePlayerCount) {
+            addStats(stats, color: UIColor(named: "EliteColor")!)
+        }
     }
 }
 
