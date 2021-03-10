@@ -42,7 +42,7 @@ class MonsterDb: Decodable {
         let level: [MonsterLevelStats]
     }
     
-    enum MonsterAttribute : Decodable, Equatable {
+    enum MonsterAttribute : Codable, Equatable {
         // normal monsters
         case muddle
         case wound
@@ -97,8 +97,29 @@ class MonsterDb: Decodable {
                         fatalError("Can't parse retaliate string of \(str)")
                     }
                 } else {
-                    fatalError("Can't parse monstor attribute string of \(str)")
+                    fatalError("Can't parse monster attribute string of \(str)")
                 }
+            }
+        }
+        
+        func encode(to encoder: Encoder) throws {
+            var container = encoder.singleValueContainer()
+            switch self {
+            case .advantage: try container.encode("Advantage")
+            case .attackersGainDisadvantage: try container.encode("Attackers gain Disadvantage")
+            case .curse: try container.encode("Curse")
+            case .disarm: try container.encode("Disarm")
+            case .flying: try container.encode("Flying")
+            case .immobilize: try container.encode("Immobilize")
+            case .muddle: try container.encode("Muddle")
+            case .pierce(let n): try container.encode("Pierce \(n)")
+            case .poison: try container.encode("Advantage")
+            case .retaliate(let n, range: let r): try container.encode("Retaliate \(n), Range \(r)") // always serialize range even if it's 1
+            case .shield(let n): try container.encode("Shield \(n)")
+            case .stun: try container.encode("Stun")
+            case .target(let n): try container.encode("Target \(n)")
+            case .wound: try container.encode("Wound")
+            case .unknown(let str): try container.encode(str)
             }
         }
     }

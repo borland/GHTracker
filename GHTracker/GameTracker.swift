@@ -25,11 +25,11 @@ enum CharacterType {
     case monster, boss
 }
 
-enum CharacterRank {
+enum CharacterRank: String, Codable {
     case normal, elite
 }
 
-enum ElementState {
+enum ElementState : String, Codable {
     case inert, waning, strong
 }
 
@@ -110,7 +110,7 @@ extension CharacterTemplate {
 }
 
 // immutable. Class rather than Struct because we copy the whole gamestate above this a lot
-class CharacterState {
+class CharacterState : Codable {
     // things about the character
     let name: String
     let characterNumber: Int
@@ -202,20 +202,14 @@ class CharacterState {
 //    var currentHealth: Int
 }
 
-enum InfusedElementType : String, Equatable {
+enum InfusedElementType : String, Equatable, Codable {
     case wind, ice, fire, light, dark, earth
 }
 
-struct InfusedElement {
+struct InfusedElement : Codable {
     // names are not displayed in the UI, only icons; they must match directly to the name of a UIImage
     let type: InfusedElementType
     let state: ElementState
-}
-
-// instructions to partially update the CollectionView in response to an apply.
-// you can always ignore these and reload the whole collectionview (e.g. when doing an Undo)
-enum DisplayCommand {
-    
 }
 
 // things that never change for the duration of the game
@@ -250,7 +244,7 @@ struct GameState {
     }
     
     // copy to make a new gamestate
-    private init(environment: GameEnvironment, characters: [CharacterState], elements: [InfusedElement]) {
+    init(environment: GameEnvironment, characters: [CharacterState], elements: [InfusedElement]) {
         self.environment = environment
         self.characters = characters
         self.elements = elements

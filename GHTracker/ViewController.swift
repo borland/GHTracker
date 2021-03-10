@@ -29,7 +29,11 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     
     @IBOutlet weak var _collectionView: UICollectionView!
     
-    var gameState: GameState? = nil
+    var gameState: GameState? = nil {
+        didSet {
+            saveGameState(gameState)
+        }
+    }
     var activeGroups: [CharacterGroup] = []
     
     override func viewDidLoad() {
@@ -41,24 +45,79 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
             flowLayout.itemSize = sz
         }
         
-        let env = GameEnvironment(monsterDb: monsterDb, gameLevel: 0, gamePlayerCount: 4)
-        let state =
-            GameState(environment: env)
-            .apply(.addCharacters(name: "Living Bones", [(characterNumber: 2, rank: .normal), (characterNumber: 5, rank: .elite)]))
-            
-//            .apply(.addCharacter(name: "Bandit Guard", characterNumber: 1, rank: .elite))
-//            
-//            .apply(.addCharacters(name: "Bandit Archer", [
-//                (characterNumber: 1, rank: .normal),
-//                (characterNumber: 3, rank: .elite),
-//                (characterNumber: 5, rank: .elite),
-//                (characterNumber: 6, rank: .elite)
-//            ]))
-//            
-            .apply(.addCharacter(name: "Inox Shaman", characterNumber: 4, rank: .elite))
+        let state: GameState
         
-        gameState = state
+        if let restoredState = loadGameState(monsterDb: monsterDb) {
+            state = restoredState
+        } else {
+            let env = GameEnvironment(monsterDb: monsterDb, gameLevel: 0, gamePlayerCount: 4)
+            state = GameState(environment: env)
+        }
+
+        self.gameState = state
         updateUi(gameState: state)
+    }
+    
+    struct SerializedGameState : Codable {
+        // can't serialize the monster DB reference
+        let gameLevel: Int
+        let gamePlayerCount: Int
+        let characters: [CharacterState]
+        let elements: [InfusedElement]
+    }
+    
+    var targetFile: URL {
+        let docsDir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
+        return docsDir.appendingPathComponent("gameState.json", isDirectory: false)
+    }
+    
+    // builds the environment as well
+    func loadGameState(monsterDb: MonsterDb) -> GameState? {
+        let jf = targetFile
+        do {
+            let data = try Data(contentsOf: jf)
+            let s = try JSONDecoder().decode(SerializedGameState.self, from: data)
+            
+            let env = GameEnvironment(monsterDb: monsterDb, gameLevel: s.gameLevel, gamePlayerCount: s.gamePlayerCount)
+            let gs = GameState(environment: env, characters: s.characters, elements: s.elements)
+            
+            return gs
+        } catch let err {
+            print(err)
+            return nil
+        }
+    }
+    
+    func saveGameState(_ gameState: GameState?) {
+        let data: Data?
+        
+        if let gs = gameState {
+            let s = SerializedGameState(
+                gameLevel: gs.environment.gameLevel,
+                gamePlayerCount: gs.environment.gamePlayerCount,
+                characters: gs.characters,
+                elements: gs.elements)
+            
+            do {
+                data = try JSONEncoder().encode(s)
+            } catch let err {
+                print(err)
+                data = nil
+            }
+        } else {
+            data = nil
+        }
+        
+        do {
+            let jf = targetFile
+            if let d = data {
+                try d.write(to: jf)
+            } else { // nil means clear the data
+                try FileManager.default.removeItem(at: jf)
+            }
+        } catch let err {
+            print(err)
+        }
     }
     
     func addCharacters(name: String, _ args: [(characterNumber: Int, rank: CharacterRank)]) {
