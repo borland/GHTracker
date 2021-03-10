@@ -200,10 +200,17 @@
                                 <rect key="frame" x="0.0" y="0.0" width="768" height="50"/>
                                 <items>
                                     <navigationItem title="GH Tracker" id="zpR-i1-i0U">
-                                        <barButtonItem key="leftBarButtonItem" title="Undo" id="JlO-Kv-thC"/>
-                                        <barButtonItem key="rightBarButtonItem" title="Add..." id="qas-C0-M8P">
+                                        <leftBarButtonItems>
+                                            <barButtonItem title="Undo   " id="JlO-Kv-thC"/>
+                                            <barButtonItem title="   New Game...   " id="AXK-Nu-GbQ">
+                                                <connections>
+                                                    <segue destination="yFc-G4-O2J" kind="show" identifier="NewGameSegue" id="VqS-Lz-y3s"/>
+                                                </connections>
+                                            </barButtonItem>
+                                        </leftBarButtonItems>
+                                        <barButtonItem key="rightBarButtonItem" title="   Add Enemy..." id="qas-C0-M8P">
                                             <connections>
-                                                <segue destination="XcD-cX-E5S" kind="popoverPresentation" popoverAnchorBarButtonItem="qas-C0-M8P" id="Z9m-Cn-VcC">
+                                                <segue destination="XcD-cX-E5S" kind="popoverPresentation" identifier="AddEnemySegue" popoverAnchorBarButtonItem="qas-C0-M8P" id="Z9m-Cn-VcC">
                                                     <popoverArrowDirection key="popoverArrowDirection" up="YES" down="YES" left="YES" right="YES"/>
                                                 </segue>
                                             </connections>
@@ -226,11 +233,129 @@
                     </view>
                     <connections>
                         <outlet property="_collectionView" destination="FWj-aV-mIP" id="Hoo-oT-dAE"/>
+                        <outlet property="_navigationBar" destination="0ve-sT-ptE" id="ntn-ZB-9Uc"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="132.8125" y="104.8828125"/>
+        </scene>
+        <!--New Game...-->
+        <scene sceneID="gcM-5A-SlK">
+            <objects>
+                <viewController id="bN9-hh-v9a" customClass="NewGameViewController" customModule="GHTracker" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Qqb-6b-mZl">
+                        <rect key="frame" x="0.0" y="0.0" width="704" height="984"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="udE-mR-Ifl">
+                                <rect key="frame" x="52.5" y="264" width="599" height="512"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Number of Players" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="YKJ-p2-uHO">
+                                        <rect key="frame" x="0.0" y="0.0" width="599" height="41"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleTitle0"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="3" translatesAutoresizingMaskIntoConstraints="NO" id="jq9-sh-3Tq">
+                                        <rect key="frame" x="0.0" y="61" width="599" height="45"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="44" id="rXp-bT-UOu"/>
+                                        </constraints>
+                                        <segments>
+                                            <segment title="One"/>
+                                            <segment title="Two"/>
+                                            <segment title="Three"/>
+                                            <segment title="Four"/>
+                                        </segments>
+                                    </segmentedControl>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Game Level" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="AZo-W6-Tnu">
+                                        <rect key="frame" x="0.0" y="165" width="599" height="41"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleTitle0"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="lv7-xX-Ubd">
+                                        <rect key="frame" x="0.0" y="226" width="599" height="45"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="44" id="2Pr-BP-vUR"/>
+                                        </constraints>
+                                        <segments>
+                                            <segment title="0"/>
+                                            <segment title="1"/>
+                                            <segment title="2"/>
+                                            <segment title="3"/>
+                                            <segment title="4"/>
+                                            <segment title="5"/>
+                                            <segment title="6"/>
+                                            <segment title="7"/>
+                                        </segments>
+                                    </segmentedControl>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tw9-Yk-SzO">
+                                        <rect key="frame" x="0.0" y="330" width="599" height="53"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleTitle0"/>
+                                        <state key="normal" title="Start Game"/>
+                                        <connections>
+                                            <action selector="didPressStartGame:" destination="bN9-hh-v9a" eventType="touchUpInside" id="Cpc-j3-Jcc"/>
+                                        </connections>
+                                    </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Note: Starting a new game will wipe any existing game. There will be no way to recover it!" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="x2x-FL-HAV">
+                                        <rect key="frame" x="0.0" y="433" width="599" height="42.5"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstItem="lv7-xX-Ubd" firstAttribute="trailing" secondItem="AZo-W6-Tnu" secondAttribute="trailing" id="1WH-fK-BOi"/>
+                                    <constraint firstItem="jq9-sh-3Tq" firstAttribute="trailing" secondItem="YKJ-p2-uHO" secondAttribute="trailing" id="Aea-j7-RMZ"/>
+                                    <constraint firstAttribute="bottom" secondItem="x2x-FL-HAV" secondAttribute="bottom" constant="36.5" id="Dw1-Ye-exU"/>
+                                    <constraint firstItem="jq9-sh-3Tq" firstAttribute="leading" secondItem="YKJ-p2-uHO" secondAttribute="leading" id="HFR-Su-5hK"/>
+                                    <constraint firstItem="lv7-xX-Ubd" firstAttribute="leading" secondItem="AZo-W6-Tnu" secondAttribute="leading" id="JgQ-Qc-RLl"/>
+                                    <constraint firstItem="AZo-W6-Tnu" firstAttribute="trailing" secondItem="YKJ-p2-uHO" secondAttribute="trailing" id="LOJ-jF-bfr"/>
+                                    <constraint firstItem="YKJ-p2-uHO" firstAttribute="top" secondItem="udE-mR-Ifl" secondAttribute="top" id="MVF-tc-Th9"/>
+                                    <constraint firstItem="x2x-FL-HAV" firstAttribute="trailing" secondItem="YKJ-p2-uHO" secondAttribute="trailing" id="MqA-nI-PIM"/>
+                                    <constraint firstAttribute="trailing" secondItem="YKJ-p2-uHO" secondAttribute="trailing" id="TiE-6Q-699"/>
+                                    <constraint firstItem="tw9-Yk-SzO" firstAttribute="leading" secondItem="YKJ-p2-uHO" secondAttribute="leading" id="UUN-1i-2cM"/>
+                                    <constraint firstItem="tw9-Yk-SzO" firstAttribute="top" secondItem="lv7-xX-Ubd" secondAttribute="bottom" constant="60" id="WSe-nu-2KK"/>
+                                    <constraint firstItem="YKJ-p2-uHO" firstAttribute="leading" secondItem="udE-mR-Ifl" secondAttribute="leading" id="YVB-51-9Gd"/>
+                                    <constraint firstItem="AZo-W6-Tnu" firstAttribute="leading" secondItem="YKJ-p2-uHO" secondAttribute="leading" id="gwb-iX-2e6"/>
+                                    <constraint firstItem="tw9-Yk-SzO" firstAttribute="trailing" secondItem="YKJ-p2-uHO" secondAttribute="trailing" id="hYQ-iU-1cK"/>
+                                    <constraint firstItem="x2x-FL-HAV" firstAttribute="leading" secondItem="YKJ-p2-uHO" secondAttribute="leading" id="mmF-zy-Yim"/>
+                                    <constraint firstItem="jq9-sh-3Tq" firstAttribute="top" secondItem="YKJ-p2-uHO" secondAttribute="bottom" constant="20" id="pmi-jF-Hxu"/>
+                                    <constraint firstItem="x2x-FL-HAV" firstAttribute="top" secondItem="tw9-Yk-SzO" secondAttribute="bottom" constant="50" id="sbc-OI-zi4"/>
+                                    <constraint firstItem="AZo-W6-Tnu" firstAttribute="top" secondItem="jq9-sh-3Tq" secondAttribute="bottom" constant="60" id="tuN-VJ-0NY"/>
+                                    <constraint firstItem="lv7-xX-Ubd" firstAttribute="top" secondItem="AZo-W6-Tnu" secondAttribute="bottom" constant="20" id="wjO-ji-uJs"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="8Jc-8W-Fgp"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="udE-mR-Ifl" firstAttribute="top" relation="greaterThanOrEqual" secondItem="8Jc-8W-Fgp" secondAttribute="top" constant="40" id="44v-YM-0VX"/>
+                            <constraint firstItem="udE-mR-Ifl" firstAttribute="centerX" secondItem="8Jc-8W-Fgp" secondAttribute="centerX" id="JAk-aP-0fj"/>
+                            <constraint firstItem="udE-mR-Ifl" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="8Jc-8W-Fgp" secondAttribute="leading" constant="40" id="Oe0-jS-raW"/>
+                            <constraint firstItem="8Jc-8W-Fgp" firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="udE-mR-Ifl" secondAttribute="trailing" constant="40" id="f6m-BY-Tlf"/>
+                            <constraint firstItem="8Jc-8W-Fgp" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="udE-mR-Ifl" secondAttribute="bottom" constant="40" id="lnP-iB-V4p"/>
+                            <constraint firstItem="udE-mR-Ifl" firstAttribute="centerY" secondItem="8Jc-8W-Fgp" secondAttribute="centerY" id="uiC-jG-gyO"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="New Game..." id="kXb-t2-B2d">
+                        <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="RuQ-Cs-cKa">
+                            <connections>
+                                <action selector="didPressCancel:" destination="bN9-hh-v9a" id="nns-pc-kyj"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="_gameLevelControl" destination="lv7-xX-Ubd" id="KSa-RB-VhI"/>
+                        <outlet property="_playerCountControl" destination="jq9-sh-3Tq" id="HYw-v7-g9A"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="hBg-tX-Zdb" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="892.96875" y="815.625"/>
         </scene>
         <!--Add Character Table View Controller-->
         <scene sceneID="3sS-u4-vNt">
@@ -415,7 +540,7 @@
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="0DA-m8-739" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1732" y="768"/>
+            <point key="canvasLocation" x="2496.875" y="767.578125"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="Qd9-dZ-u6i">
@@ -436,6 +561,25 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="hMR-gt-rxl" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="966.40625" y="118.94531249999999"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="VO7-IR-MwD">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="yFc-G4-O2J" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationItem key="navigationItem" id="Qjc-bd-9mu"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="wFu-Hc-1vh">
+                        <rect key="frame" x="0.0" y="0.0" width="704" height="56"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="bN9-hh-v9a" kind="relationship" relationship="rootViewController" id="oop-FF-gma"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="HkA-vV-J9L" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="127.34375" y="815.625"/>
         </scene>
     </scenes>
     <resources>

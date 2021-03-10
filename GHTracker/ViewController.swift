@@ -26,15 +26,26 @@ protocol AddCharacterDelegate : class {
     func addCharacters(name: String, _ args: [(characterNumber: Int, rank: CharacterRank)])
 }
 
-class ViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate, AddCharacterDelegate {
+class ViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate, AddCharacterDelegate, NewGameDelegate {
     
     let monsterDb = try! MonsterDb.load()
     
+    @IBOutlet weak var _navigationBar: UINavigationBar!
     @IBOutlet weak var _collectionView: UICollectionView!
+    
+    let ioQueue = DispatchQueue(label: "ioQueue")
     
     var gameState: GameState? = nil {
         didSet {
-            saveGameState(gameState)
+            let newState = gameState
+            ioQueue.async {
+                self.saveGameState(newState)
+            }
+            if let g = gameState {
+                updateUi(gameState: g)
+            } else {
+                clearUi()
+            }
         }
     }
     var activeGroups: [CharacterGroup] = []
@@ -48,17 +59,24 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
             flowLayout.itemSize = sz
         }
         
-        let state: GameState
+        let state: GameState?
         
-        if let restoredState = loadGameState(monsterDb: monsterDb) {
+        if let restoredState = ioQueue.sync(execute: { loadGameState(monsterDb: monsterDb) }) {
+            let env = restoredState.environment
+            _navigationBar.topItem?.title = "\(env.gamePlayerCount) Players, Game Level \(env.gameLevel)"
             state = restoredState
         } else {
-            let env = GameEnvironment(monsterDb: monsterDb, gameLevel: 7, gamePlayerCount: 4)
-            state = GameState(environment: env)
+            state = nil
         }
 
         self.gameState = state
-        updateUi(gameState: state)
+    }
+    
+    func onNewGame(gameLevel: Int, gamePlayerCount: Int) {
+        // assigning gameState will save so there's no going back
+        _navigationBar.topItem?.title = "\(gamePlayerCount) Players, Game Level \(gameLevel)"
+        self.gameState = GameState(
+            environment: GameEnvironment(monsterDb: monsterDb, gameLevel: gameLevel, gamePlayerCount: gamePlayerCount))
     }
     
     struct SerializedGameState : Codable {
@@ -154,6 +172,15 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         _collectionView.reloadData()
     }
     
+    func clearUi() {
+        if activeGroups.isEmpty {
+            return // double-clear
+        }
+        
+        activeGroups = []
+        _collectionView.reloadData()
+    }
+    
     private func doEndOfTurn(characterSet: CharacterGroup) {
         // TODO remove all the modifiers that wear off e.g. Immobilize
     }
@@ -197,6 +224,10 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if let targetNav = segue.destination as? UINavigationController, let target = targetNav.children.first as? AddCharacterTableViewController {
             target.gameState = self.gameState
+            target.delegate = self
+        }
+        
+        if let targetNav = segue.destination as? UINavigationController, let target = targetNav.children.first as? NewGameViewController {
             target.delegate = self
         }
     }
