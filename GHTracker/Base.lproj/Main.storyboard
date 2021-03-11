@@ -70,7 +70,11 @@
                                 <rect key="frame" x="0.0" y="0.0" width="768" height="50"/>
                                 <items>
                                     <navigationItem title="GH Tracker" id="zpR-i1-i0U">
-                                        <barButtonItem key="leftBarButtonItem" title="Undo   " id="JlO-Kv-thC"/>
+                                        <barButtonItem key="leftBarButtonItem" title="Undo   " id="JlO-Kv-thC">
+                                            <connections>
+                                                <action selector="onUndo:" destination="BYZ-38-t0r" id="jK2-hz-T3Z"/>
+                                            </connections>
+                                        </barButtonItem>
                                         <rightBarButtonItems>
                                             <barButtonItem title="   Add Enemy..." id="qas-C0-M8P">
                                                 <connections>

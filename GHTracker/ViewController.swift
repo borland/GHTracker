@@ -146,6 +146,24 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         gameState = gs.apply(.setElements(nextElementStates))
     }
     
+    @IBAction func onUndo(_ sender: Any) {
+        guard let gs = gameState else { return }
+        var history = gs.history
+        history.removeLast() // drop the last command
+        
+        if history.isEmpty { // we wound back to before the game started
+            _navigationBar.topItem?.title = "GH Tracker"
+            gameState = nil
+        } else {
+            // create a new gamestate from scratch, and replay every command EXCEPT the first one
+            var nextGame = GameState(environment: gs.environment)
+            for cmd in history {
+                nextGame = nextGame.apply(cmd)
+            }
+            gameState = nextGame
+        }
+    }
+    
     func onNewGame(gameLevel: Int, gamePlayerCount: Int) {
         // assigning gameState will save so there's no going back
         _navigationBar.topItem?.title = "\(gamePlayerCount) Players, Game Level \(gameLevel)"
