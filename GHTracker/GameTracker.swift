@@ -29,7 +29,7 @@ enum CharacterRank: String, Codable {
     case normal, elite
 }
 
-enum InfusedElementState : String, Codable {
+enum TriState : String, Codable {
     case inert, waning, strong
     
     func next(stopOnInert: Bool = false) -> Self {
@@ -122,10 +122,22 @@ class CharacterState {
     let name: String
     let characterNumber: Int
     let rank: CharacterRank
+    
+    // current health. Changes over time
     let health: Int
+    // current effects (e.g. is it poisoned)
+    let effects: [CharacterEffect]
+    
     let move: Int
     let range: Int
+    
+    // builtin max health
+    let maxHealth: Int
+    
+    // builtin attributes that this monster has (e.g. Target 2)
     let attributes: [MonsterDb.MonsterAttribute]
+    
+    // builtin immunities that this monster has (e.g. Poison)
     let immunities: [MonsterDb.MonsterAttribute]
     
     // game level is not saved, but used to calculate initial stats and attributes based on character template
@@ -139,6 +151,9 @@ class CharacterState {
             .initialStats(rank: rank, gameLevel: environment.gameLevel, gamePlayerCount: environment.gamePlayerCount)!
         
         health = stats.health
+        effects = []
+        
+        maxHealth = stats.health
         move = stats.move
         range = stats.range
         attributes = stats.attributes
@@ -150,6 +165,8 @@ class CharacterState {
         characterNumber: Int,
         rank: CharacterRank,
         health: Int,
+        effects: [CharacterEffect],
+        maxHealth: Int,
         move: Int,
         range: Int,
         attributes: [MonsterDb.MonsterAttribute],
@@ -159,29 +176,25 @@ class CharacterState {
         self.characterNumber = characterNumber
         self.rank = rank
         self.health = health
+        self.effects = effects
+        self.maxHealth = maxHealth
         self.move = move
         self.range = range
         self.attributes = attributes
         self.immunities = immunities
     }
     
-    func apply(addHealth: Int, addAttributes: [MonsterDb.MonsterAttribute], removeAttributes:[MonsterDb.MonsterAttribute]) -> CharacterState {
-        var newAttributes = attributes
-        for a in addAttributes {
-            newAttributes.append(a)
-        }
-        for r in removeAttributes {
-            newAttributes.removeAll(where: {$0 == r})
-        }
-        
+    func apply(health: Int, effects: [CharacterEffect]) -> CharacterState {
         return .init(
             name: name,
             characterNumber: characterNumber,
             rank: rank,
-            health: health + addHealth,
+            health: health,
+            effects: effects,
+            maxHealth: maxHealth,
             move: move,
             range: range,
-            attributes: newAttributes,
+            attributes: attributes,
             immunities: immunities)
     }
     
@@ -204,7 +217,12 @@ enum InfusedElementType : String, Equatable, Codable {
 struct InfusedElement : Codable {
     // names are not displayed in the UI, only icons; they must match directly to the name of a UIImage
     let type: InfusedElementType
-    let state: InfusedElementState
+    let state: TriState
+}
+
+struct CharacterEffect : Codable {
+    let type: MonsterDb.MonsterAttribute
+    let state: TriState
 }
 
 // things that never change for the duration of the game
@@ -283,11 +301,11 @@ struct GameState {
             }
             return GameState(environment: environment, characters: charactersCopy, elements: elements, history: history.appending(command))
             
-        case .modifyCharacter(let name, let characterNumber, let addHealth, let addAttributes, let removeAttributes):
+        case .modifyCharacter(let name, let characterNumber, let health, let effects):
             var charactersCopy = characters
             let targetIdx: Int = charactersCopy.firstIndex(where: { $0.characterNumber == characterNumber && $0.name == name })!
             
-            charactersCopy[targetIdx] = charactersCopy[targetIdx].apply(addHealth: addHealth, addAttributes: addAttributes, removeAttributes: removeAttributes)
+            charactersCopy[targetIdx] = charactersCopy[targetIdx].apply(health: health, effects: effects)
             return GameState(environment: environment, characters: charactersCopy, elements: elements, history: history.appending(command))
             
             
@@ -303,14 +321,14 @@ struct GameState {
 enum GameCommand : Codable {
     // character mutations use name+characterNumber as the primary identifier
     case addCharacter(name: String, characterNumber: Int, rank: CharacterRank)
-    case modifyCharacter(name: String, characterNumber: Int, addHealth: Int, addAttributes: [MonsterDb.MonsterAttribute], removeAttributes:[MonsterDb.MonsterAttribute])
+    case modifyCharacter(name: String, characterNumber: Int, health: Int, effects: [CharacterEffect])
     case removeCharacter(name: String, characterNumber: Int)
     
     // add multiple characters of the same type. Can't mutate in bulk though
     case addCharacters(name: String, [(characterNumber: Int, rank: CharacterRank)])
     
     // set the state of the given element
-    case setElement(type: InfusedElementType, state: InfusedElementState)
+    case setElement(type: InfusedElementType, state: TriState)
     
     // set the state of all the elements
     case setElements([InfusedElement])
@@ -321,9 +339,8 @@ enum GameCommand : Codable {
         case name = "name"
         case characterNumber = "characterNumber"
         case rank = "rank"
-        case addHealth = "addHealth"
-        case addAttributes = "addAttributes"
-        case removeAttributes = "removeAttributes"
+        case health = "health"
+        case effects = "effects"
         case characters = "characters"
         case elements = "elements"
         case elementType = "elementType"
@@ -343,9 +360,8 @@ enum GameCommand : Codable {
             self = .modifyCharacter(
                 name: try container.decode(String.self, forKey: .name),
                 characterNumber: try container.decode(Int.self, forKey: .characterNumber),
-                addHealth: try container.decode(Int.self, forKey: .addHealth),
-                addAttributes: try container.decode([MonsterDb.MonsterAttribute].self, forKey: .addAttributes),
-                removeAttributes: try container.decode([MonsterDb.MonsterAttribute].self, forKey: .removeAttributes))
+                health: try container.decode(Int.self, forKey: .health),
+                effects: try container.decode([CharacterEffect].self, forKey: .effects))
         case "removeCharacter":
             self = .removeCharacter(
                 name: try container.decode(String.self, forKey: .name),
@@ -363,7 +379,7 @@ enum GameCommand : Codable {
         case "setElement":
             self = .setElement(
                 type: try container.decode(InfusedElementType.self, forKey: .elementType),
-                state: try container.decode(InfusedElementState.self, forKey: .elementState))
+                state: try container.decode(TriState.self, forKey: .elementState))
             
         case "setElements":
             self = .setElements(
@@ -382,13 +398,12 @@ enum GameCommand : Codable {
             try container.encode(characterNumber, forKey: .characterNumber)
             try container.encode(rank, forKey: .rank)
         
-        case .modifyCharacter(let name, let characterNumber, let addHealth, let addAttributes, let removeAttributes):
+        case .modifyCharacter(let name, let characterNumber, let health, let effects):
             try container.encode("modifyCharacter", forKey: .type)
             try container.encode(name, forKey: .name)
             try container.encode(characterNumber, forKey: .characterNumber)
-            try container.encode(addHealth, forKey: .addHealth)
-            try container.encode(addAttributes, forKey: .addAttributes)
-            try container.encode(removeAttributes, forKey: .removeAttributes)
+            try container.encode(health, forKey: .health)
+            try container.encode(effects, forKey: .effects)
             
         case .removeCharacter(let name, let characterNumber):
             try container.encode("removeCharacter", forKey: .type)

@@ -64,6 +64,8 @@ class MonsterDb: Decodable {
         // normal monsters
         case muddle
         case wound
+        case strengthen
+        case invisibility
         case poison
         case flying
         case immobilize
@@ -85,9 +87,12 @@ class MonsterDb: Decodable {
             let container = try decoder.singleValueContainer()
             let str = try container.decode(String.self)
             switch str {
+            // this top lot are "effects" rather than attributes and should be a separate enum
             case "Muddle": self = .muddle
             case "Wound": self = .wound
             case "Poison": self = .poison
+            case "Strengthen": self = .strengthen
+            case "Invisibility": self = .invisibility
             case "Flying": self = .flying
             case "Immobilize": self = .immobilize
             case "Disarm": self = .disarm
@@ -129,11 +134,13 @@ class MonsterDb: Decodable {
             case .disarm: try container.encode("Disarm")
             case .flying: try container.encode("Flying")
             case .immobilize: try container.encode("Immobilize")
+            case .invisibility: try container.encode("Invisibility")
             case .muddle: try container.encode("Muddle")
             case .pierce(let n): try container.encode("Pierce \(n)")
             case .poison: try container.encode("Advantage")
             case .retaliate(let n, range: let r): try container.encode("Retaliate \(n), Range \(r)") // always serialize range even if it's 1
             case .shield(let n): try container.encode("Shield \(n)")
+            case .strengthen: try container.encode("Strengthen")
             case .stun: try container.encode("Stun")
             case .target(let n): try container.encode("Target \(n)")
             case .wound: try container.encode("Wound")

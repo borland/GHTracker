@@ -26,7 +26,7 @@ protocol AddCharacterDelegate : class {
     func addCharacters(name: String, _ args: [(characterNumber: Int, rank: CharacterRank)])
 }
 
-class ViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate, AddCharacterDelegate, NewGameDelegate {
+class ViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout, AddCharacterDelegate, NewGameDelegate {
     
     let monsterDb = try! MonsterDb.load()
     
@@ -66,12 +66,6 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         _elementLight.baseImageName = "light";
         _elementDark.baseImageName = "dark";
         _elementEarth.baseImageName = "earth";
-        
-        if let flowLayout = _collectionView?.collectionViewLayout as? UICollectionViewFlowLayout {
-            let sz = CGSize(width: 120, height: 300)
-            flowLayout.estimatedItemSize = sz
-            flowLayout.itemSize = sz
-        }
         
         let state: GameState?
         
@@ -286,6 +280,13 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         return cell
     }
     
+    // MARK: - CollectionView layout
+    
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        return CGSize(width: 182, height: 330)
+    }
+    
+    
     // MARK: - Navigation
     
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
@@ -376,15 +377,45 @@ class SectionHeader: UICollectionReusableView {
 }
 
 class CharacterCell : UICollectionViewCell {
-    @IBOutlet private weak var _portraitView: RoundedCornerImageView!
+    @IBOutlet private weak var _portraitView: UIImageView!
     @IBOutlet private weak var _characterNumberLabel: UILabel!
     @IBOutlet private weak var _characterNumberBackground: RoundedCornerView!
     @IBOutlet private weak var _healthLabel: UILabel!
+    
+    @IBOutlet weak var _attributesContainer: UIStackView!
+    @IBOutlet weak var _stunImageView: ElementImageView!
+    @IBOutlet weak var _disarmImageView: ElementImageView!
+    @IBOutlet weak var _immobilizeImageView: ElementImageView!
+    @IBOutlet weak var _poisonImageView: ElementImageView! // two-state
+    @IBOutlet weak var _woundImageView: ElementImageView!
+    @IBOutlet weak var _strengthenImageView: ElementImageView!
+    @IBOutlet weak var _muddleImageView: ElementImageView!
+    @IBOutlet weak var _invisibilityImageView: ElementImageView!
+        
+    override func awakeFromNib() {
+        super.awakeFromNib()
+        
+        _stunImageView.baseImageName = "stun"
+        _disarmImageView.baseImageName = "disarm"
+        _immobilizeImageView.baseImageName = "immobilize"
+        _poisonImageView.baseImageName = "poison"
+        _woundImageView.baseImageName = "wound"
+        _strengthenImageView.baseImageName = "strengthen"
+        _muddleImageView.baseImageName = "muddle"
+        _invisibilityImageView.baseImageName = "invisibility"
+        
+        let tap = UITapGestureRecognizer(target: self, action: #selector(onElementTapped(_:)))
+        _attributesContainer.addGestureRecognizer(tap)
+    }
     
     @IBAction private func minusHealth(_ sender: Any) {
     }
     
     @IBAction private func plusHealth(_ sender: Any) {
+    }
+    
+    @objc func onElementTapped(_ sender: UITapGestureRecognizer) {
+        print("boom")
     }
     
     private var character: CharacterState? = nil
@@ -401,6 +432,40 @@ class CharacterCell : UICollectionViewCell {
         case .elite:
             _characterNumberBackground.backgroundColor = UIColor(named: "EliteColor")
         }
+        
+        _healthLabel.text = "\(character.health) / \(character.maxHealth)"
+        
+        var stun = TriState.inert
+        var disarm = TriState.inert
+        var immobilize = TriState.inert
+        var poison = TriState.inert
+        var wound = TriState.inert
+        var strengthen = TriState.inert
+        var muddle = TriState.inert
+        var invisibility = TriState.inert
+        
+        for effect in character.effects {
+            switch effect.type {
+            case .stun: stun = effect.state
+            case .disarm: disarm = effect.state
+            case .immobilize: immobilize = effect.state
+            case .poison: poison = effect.state
+            case .wound: wound = effect.state
+            case .strengthen: strengthen = effect.state
+            case .muddle: muddle = effect.state
+            case .invisibility: invisibility = effect.state
+            default: break // should never happen
+            }
+        }
+        
+        _stunImageView.setState(stun)
+        _disarmImageView.setState(disarm)
+        _immobilizeImageView.setState(immobilize)
+        _poisonImageView.setState(poison)
+        _woundImageView.setState(wound)
+        _strengthenImageView.setState(strengthen)
+        _muddleImageView.setState(muddle)
+        _invisibilityImageView.setState(invisibility)
     }
 }
 
@@ -415,7 +480,7 @@ class ElementImageView : UIImageView {
         
     }
     
-    func setState(_ state: InfusedElementState) {
+    func setState(_ state: TriState) {
         switch state {
         case .inert:
             self.image = UIImage(named: "\(baseImageName)-inert")
