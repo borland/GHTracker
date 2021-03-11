@@ -303,9 +303,15 @@ struct GameState {
             
         case .modifyCharacter(let name, let characterNumber, let health, let effects):
             var charactersCopy = characters
-            let targetIdx: Int = charactersCopy.firstIndex(where: { $0.characterNumber == characterNumber && $0.name == name })!
+            guard let targetIdx: Int = charactersCopy.firstIndex(where: { $0.characterNumber == characterNumber && $0.name == name }) else {
+                return self //??
+            }
             
-            charactersCopy[targetIdx] = charactersCopy[targetIdx].apply(health: health, effects: effects)
+            if health == 0 { // dead; remove this character
+                charactersCopy.remove(at: targetIdx)
+            } else {
+                charactersCopy[targetIdx] = charactersCopy[targetIdx].apply(health: health, effects: effects)
+            }
             return GameState(environment: environment, characters: charactersCopy, elements: elements, history: history.appending(command))
             
             

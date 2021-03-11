@@ -275,7 +275,10 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         let acs = activeGroups[indexPath.section]
         let c = acs.characters[indexPath.row]
         
-        cell.attach(character: c)
+        cell.attach(character: c) { command in
+            guard let gs = self.gameState else { return }
+            self.gameState = gs.apply(command)
+        }
         
         return cell
     }
@@ -377,6 +380,9 @@ class SectionHeader: UICollectionReusableView {
 }
 
 class CharacterCell : UICollectionViewCell {
+    private var _character: CharacterState? = nil
+    private var _subscriber: ((GameCommand) -> ())? = nil
+    
     @IBOutlet private weak var _portraitView: UIImageView!
     @IBOutlet private weak var _characterNumberLabel: UILabel!
     @IBOutlet private weak var _characterNumberBackground: RoundedCornerView!
@@ -409,20 +415,62 @@ class CharacterCell : UICollectionViewCell {
     }
     
     @IBAction private func minusHealth(_ sender: Any) {
+        guard let character = _character else { return }
+        let newHealth = max(0, character.health - 1)
+        _subscriber?(.modifyCharacter(name: character.name, characterNumber: character.characterNumber, health: newHealth, effects: character.effects))
     }
     
     @IBAction private func plusHealth(_ sender: Any) {
+        guard let character = _character else { return }
+        let newHealth = min(character.maxHealth, character.health + 1)
+        _subscriber?(.modifyCharacter(name: character.name, characterNumber: character.characterNumber, health: newHealth, effects: character.effects))
+    }
+    
+    func rotateState(effectType: MonsterDb.MonsterAttribute) {
+        guard let character = _character else { return }
+        var newEffects = character.effects
+        
+        if let targetIdx = character.effects.firstIndex(where: { $0.type == effectType }) { // we found it in the array; update or remove
+            let target = character.effects[targetIdx]
+                    
+            var nextState = target.state.next()
+            if (effectType == .poison || effectType == .wound) && nextState == .waning {
+                nextState = nextState.next() // poison and wound don't have waning
+            }
+            
+            if nextState == .inert {
+                newEffects.remove(at: targetIdx)
+            } else {
+                newEffects[targetIdx] = CharacterEffect(type: effectType, state: nextState)
+            }
+        } else { // missing from the array, it must be inert
+            newEffects.append(CharacterEffect(type: effectType, state: .strong))
+        }
+        
+        _subscriber?(.modifyCharacter(name: character.name, characterNumber: character.characterNumber, health: character.health, effects: newEffects))
     }
     
     @objc func onElementTapped(_ sender: UITapGestureRecognizer) {
-        print("boom")
+        let point = sender.location(in: sender.view!)
+        let tappedView = sender.view!.hitTest(point, with: nil)
+        
+        switch tappedView {
+        case _stunImageView: rotateState(effectType: .stun)
+        case _disarmImageView: rotateState(effectType: .disarm)
+        case _immobilizeImageView: rotateState(effectType: .immobilize)
+        case _poisonImageView: rotateState(effectType: .poison)
+        case _woundImageView: rotateState(effectType: .wound)
+        case _strengthenImageView: rotateState(effectType: .strengthen)
+        case _muddleImageView: rotateState(effectType: .muddle)
+        case _invisibilityImageView: rotateState(effectType: .invisibility)
+        default: break // tapped in the whitespace, do nothing
+        }
     }
     
-    private var character: CharacterState? = nil
-    
     // Note: Images in the asset catalog must match the monster name e.g. "Bandit Guard"
-    func attach(character: CharacterState) {
-        self.character = character
+    func attach(character: CharacterState, subscriber: @escaping (GameCommand) -> ()) {
+        _character = character
+        _subscriber = subscriber
         
         _portraitView.image = UIImage(named: character.name)
         _characterNumberLabel.text = "\(character.characterNumber)"
