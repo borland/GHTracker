@@ -291,13 +291,21 @@ struct GameState {
             
         case .addCharacter(let name, let characterNumber, let rank):
             var charactersCopy = characters
-            charactersCopy.append(CharacterState(name: name, characterNumber: characterNumber, rank: rank, environment: environment))
+            if let insertionIndex = charactersCopy.firstIndex(where: { $0.characterNumber > characterNumber }) {
+                charactersCopy.insert(CharacterState(name: name, characterNumber: characterNumber, rank: rank, environment: environment), at: insertionIndex)
+            } else { // goes at the end
+                charactersCopy.append(CharacterState(name: name, characterNumber: characterNumber, rank: rank, environment: environment))
+            }
             return GameState(environment: environment, characters: charactersCopy, elements: elements, history: history.appending(command))
             
         case .addCharacters(let name, let characterNumberAndRanks):
             var charactersCopy = characters
             for (num, rank) in characterNumberAndRanks {
-                charactersCopy.append(CharacterState(name: name, characterNumber: num, rank: rank, environment: environment))
+                if let insertionIndex = charactersCopy.firstIndex(where: { $0.characterNumber > num }) {
+                    charactersCopy.insert(CharacterState(name: name, characterNumber: num, rank: rank, environment: environment), at: insertionIndex)
+                } else { // goes at the end
+                    charactersCopy.append(CharacterState(name: name, characterNumber: num, rank: rank, environment: environment))
+                }
             }
             return GameState(environment: environment, characters: charactersCopy, elements: elements, history: history.appending(command))
             

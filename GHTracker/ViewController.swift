@@ -317,6 +317,21 @@ class SectionHeader: UICollectionReusableView {
         }
     }
     
+    override func awakeFromNib() {
+        super.awakeFromNib()
+        
+        // setGradientBackground
+        let colorTop =  UIColor(red: 235.0/255.0, green: 235.0/255.0, blue: 235.0/255.0, alpha: 1.0).cgColor
+        let colorBottom = UIColor(red: 1.0, green: 1.0, blue: 1.0, alpha: 1.0).cgColor
+                    
+        let gradientLayer = CAGradientLayer()
+        gradientLayer.colors = [colorTop, colorBottom]
+        gradientLayer.locations = [0.0, 1.0]
+        gradientLayer.frame = self.bounds
+                
+        self.layer.insertSublayer(gradientLayer, at:0)
+    }
+    
     func attach(characterSet: CharacterGroup, environment: GameEnvironment, subscriber: @escaping (CharacterGroup) -> ()) {
         self.characterSet = characterSet
         currentEndOfTurnSubscriber.disposable = self.endOfTurn.subscribe(onNext: subscriber)
@@ -344,10 +359,11 @@ class SectionHeader: UICollectionReusableView {
                 _attributeViews.addArrangedSubview(sub)
                 
                 NSLayoutConstraint.activate(
-                    [NSLayoutConstraint(item: img, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .width, multiplier: 1, constant: 30),
-                    NSLayoutConstraint(item: img, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .height, multiplier: 1, constant: 30),
-                    NSLayoutConstraint(item: lbl, attribute: .width, relatedBy: .equal, toItem: nil, attribute: .width, multiplier: 1, constant: 30),
-                    NSLayoutConstraint(item: lbl, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .height, multiplier: 1, constant: 24)])
+                    // image should be square, but then let the stackview do the rest
+                    [NSLayoutConstraint(item: img, attribute: .width, relatedBy: .equal, toItem: img, attribute: .height, multiplier: 1, constant: 0),
+                     NSLayoutConstraint(item: lbl, attribute: .width, relatedBy: .equal, toItem: img, attribute: .width, multiplier: 1, constant: 0),
+                     NSLayoutConstraint(item: lbl, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .height, multiplier: 1, constant: 20)
+                    ])
             }
         }
         
