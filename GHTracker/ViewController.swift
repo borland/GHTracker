@@ -298,14 +298,9 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         
         gameState = gs.apply(.modifyCharacters(name: characterSet.name, modified))
     }
-    
-    override func willAnimateRotation(to toInterfaceOrientation: UIInterfaceOrientation, duration: TimeInterval) {
         
-    }
-    
-    
     // MARK: - CollectionView processing
-    
+
     func collectionView(_ collectionView: UICollectionView, viewForSupplementaryElementOfKind kind: String, at indexPath: IndexPath) -> UICollectionReusableView {
         guard let sectionHeader = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withReuseIdentifier: "SectionHeader", for: indexPath) as? SectionHeader else {
             return UICollectionReusableView()
@@ -350,6 +345,13 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     
     // MARK: - Navigation
     
+    override func shouldPerformSegue(withIdentifier identifier: String, sender: Any?) -> Bool {
+        if identifier == "AddCharacterSegue" {
+            return gameState != nil // block this segue if we haven't got a game running
+        }
+        return true // we can always segue to new game
+    }
+    
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if let targetNav = segue.destination as? UINavigationController, let target = targetNav.children.first as? AddCharacterTableViewController {
             target.gameState = self.gameState
@@ -381,6 +383,19 @@ class SectionHeader: UICollectionReusableView {
     
     override func awakeFromNib() {
         super.awakeFromNib()
+                
+        NotificationCenter.default.addObserver(self, selector: #selector(didRotate), name: UIDevice.orientationDidChangeNotification, object: nil)
+        didRotate()
+    }
+    
+    @objc func didRotate() {
+        _gradientLayer?.removeFromSuperlayer()
+        DispatchQueue.main.async {
+            self.setGradientBackground() // hack, but effective
+        }
+    }
+    
+    func setGradientBackground() {
         
         // setGradientBackground
         let colorTop =  UIColor(red: 235.0/255.0, green: 235.0/255.0, blue: 235.0/255.0, alpha: 1.0).cgColor
@@ -429,6 +444,7 @@ class SectionHeader: UICollectionReusableView {
                 
                 // image should be square, but then let the stackview do the rest
                 NSLayoutConstraint.activate([
+                    NSLayoutConstraint(item: img, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .height, multiplier: 1, constant: 30),
                     NSLayoutConstraint(item: img, attribute: .width, relatedBy: .equal, toItem: img, attribute: .height, multiplier: 1, constant: 0),
                 ])
                 
@@ -482,6 +498,7 @@ class CharacterCell : UICollectionViewCell {
     private var _character: CharacterState? = nil
     private var _subscriber: ((GameCommand) -> ())? = nil
     
+    @IBOutlet private weak var _borderView: RoundedCornerView!
     @IBOutlet private weak var _portraitView: UIImageView!
     @IBOutlet private weak var _characterNumberLabel: UILabel!
     @IBOutlet private weak var _characterNumberBackground: RoundedCornerView!
@@ -559,8 +576,10 @@ class CharacterCell : UICollectionViewCell {
         _characterNumberLabel.text = "\(character.characterNumber)"
         switch character.rank {
         case .normal:
+            _borderView.backgroundColor = .white
             _characterNumberBackground.backgroundColor = .white
         case .elite:
+            _borderView.backgroundColor = UIColor(named: "EliteColor")?.withAlphaComponent(0.5)
             _characterNumberBackground.backgroundColor = UIColor(named: "EliteColor")
         }
         

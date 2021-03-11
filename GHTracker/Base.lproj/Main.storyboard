@@ -78,7 +78,7 @@
                                         <rightBarButtonItems>
                                             <barButtonItem title="   Add Enemy..." id="qas-C0-M8P">
                                                 <connections>
-                                                    <segue destination="XcD-cX-E5S" kind="popoverPresentation" identifier="AddEnemySegue" popoverAnchorBarButtonItem="qas-C0-M8P" id="Z9m-Cn-VcC">
+                                                    <segue destination="XcD-cX-E5S" kind="popoverPresentation" identifier="AddCharacterSegue" popoverAnchorBarButtonItem="qas-C0-M8P" id="Z9m-Cn-VcC">
                                                         <popoverArrowDirection key="popoverArrowDirection" up="YES" down="YES" left="YES" right="YES"/>
                                                     </segue>
                                                 </connections>
@@ -97,13 +97,13 @@
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="eF7-mS-EBT">
                                     <size key="itemSize" width="240" height="400"/>
-                                    <size key="headerReferenceSize" width="50" height="90"/>
+                                    <size key="headerReferenceSize" width="50" height="88"/>
                                     <size key="footerReferenceSize" width="0.0" height="0.0"/>
                                     <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
                                 </collectionViewFlowLayout>
                                 <cells>
                                     <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="CharacterCell" id="pcd-W0-7sq" customClass="CharacterCell" customModule="GHTracker" customModuleProvider="target">
-                                        <rect key="frame" x="0.0" y="90" width="200" height="400"/>
+                                        <rect key="frame" x="0.0" y="88" width="200" height="400"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="SU1-Bi-IJ8">
                                             <rect key="frame" x="0.0" y="0.0" width="200" height="400"/>
@@ -208,7 +208,6 @@
                                                                     <gestureRecognizers/>
                                                                 </stackView>
                                                             </subviews>
-                                                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                             <constraints>
                                                                 <constraint firstItem="7RQ-OA-xUM" firstAttribute="bottom" secondItem="BR7-C0-gFR" secondAttribute="bottom" id="Cyh-Ib-5bN"/>
                                                                 <constraint firstItem="zEe-8S-92C" firstAttribute="leading" secondItem="BR7-C0-gFR" secondAttribute="leading" constant="-4" id="Gym-od-PQf"/>
@@ -293,6 +292,7 @@
                                         <size key="customSize" width="200" height="400"/>
                                         <connections>
                                             <outlet property="_attributesContainer" destination="zEe-8S-92C" id="WN1-m5-Z5Q"/>
+                                            <outlet property="_borderView" destination="2bj-xG-Xux" id="fCk-xG-Ydh"/>
                                             <outlet property="_characterNumberBackground" destination="ZwT-qc-8QU" id="qNC-G7-UNf"/>
                                             <outlet property="_characterNumberLabel" destination="Y5n-3M-jQv" id="MI3-ht-hPp"/>
                                             <outlet property="_disarmImageView" destination="WN7-sm-mdx" id="SLk-yy-LoG"/>
@@ -309,7 +309,7 @@
                                     </collectionViewCell>
                                 </cells>
                                 <collectionReusableView key="sectionHeaderView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" reuseIdentifier="SectionHeader" id="hYc-oW-XJA" customClass="SectionHeader" customModule="GHTracker" customModuleProvider="target">
-                                    <rect key="frame" x="0.0" y="0.0" width="768" height="90"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="768" height="88"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                     <subviews>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="eJz-Av-f0b">
@@ -326,8 +326,8 @@
                                                 <action selector="doEndOfTurn:" destination="hYc-oW-XJA" eventType="touchUpInside" id="2Gm-XA-SaJ"/>
                                             </connections>
                                         </button>
-                                        <stackView opaque="NO" contentMode="center" horizontalHuggingPriority="248" horizontalCompressionResistancePriority="749" placeholderIntrinsicWidth="736" placeholderIntrinsicHeight="infinite" distribution="equalSpacing" alignment="center" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="NTO-9L-2GI">
-                                            <rect key="frame" x="16" y="30" width="736" height="52"/>
+                                        <stackView opaque="NO" contentMode="center" horizontalHuggingPriority="248" verticalHuggingPriority="1000" horizontalCompressionResistancePriority="749" verticalCompressionResistancePriority="250" placeholderIntrinsicWidth="736" placeholderIntrinsicHeight="infinite" distribution="equalSpacing" alignment="center" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="NTO-9L-2GI">
+                                            <rect key="frame" x="16" y="30" width="736" height="50"/>
                                         </stackView>
                                     </subviews>
                                     <constraints>
