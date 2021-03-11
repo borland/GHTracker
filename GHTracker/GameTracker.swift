@@ -31,6 +31,14 @@ enum CharacterRank: String, Codable {
 
 enum InfusedElementState : String, Codable {
     case inert, waning, strong
+    
+    func next(stopOnInert: Bool = false) -> Self {
+        switch self {
+        case .inert: return stopOnInert ? .inert : .strong
+        case .waning: return .inert
+        case .strong: return .waning
+        }
+    }
 }
 
 fileprivate let hxcRegex = try! NSRegularExpression(pattern: "(\\d+)xC", options: [])
@@ -254,7 +262,14 @@ struct GameState {
             let targetIdx: Int = elementsCopy.firstIndex(where: { $0.type == type })!
             elementsCopy[targetIdx] = InfusedElement(type: type, state: state)
             return GameState(environment: environment, characters: characters, elements: elementsCopy, history: history.appending(command))
-            
+        
+        case .setElements(let newElements):
+            var elementsCopy = elements
+            for ne in newElements {
+                let targetIdx: Int = elementsCopy.firstIndex(where: { $0.type == ne.type })!
+                elementsCopy[targetIdx] = ne
+            }
+            return GameState(environment: environment, characters: characters, elements: elementsCopy, history: history.appending(command))
             
         case .addCharacter(let name, let characterNumber, let rank):
             var charactersCopy = characters
@@ -297,6 +312,9 @@ enum GameCommand : Codable {
     // set the state of the given element
     case setElement(type: InfusedElementType, state: InfusedElementState)
     
+    // set the state of all the elements
+    case setElements([InfusedElement])
+    
     // MARK: - Codable
     enum CodingKeys: String, CodingKey {
         case type = "type"
@@ -307,6 +325,7 @@ enum GameCommand : Codable {
         case addAttributes = "addAttributes"
         case removeAttributes = "removeAttributes"
         case characters = "characters"
+        case elements = "elements"
         case elementType = "elementType"
         case elementState = "elementState"
     }
@@ -345,6 +364,11 @@ enum GameCommand : Codable {
             self = .setElement(
                 type: try container.decode(InfusedElementType.self, forKey: .elementType),
                 state: try container.decode(InfusedElementState.self, forKey: .elementState))
+            
+        case "setElements":
+            self = .setElements(
+                try container.decode([InfusedElement].self, forKey: .elements))
+            
         default: fatalError("Unexpected GameCommand type \(type)")
         }
     }
@@ -385,6 +409,10 @@ enum GameCommand : Codable {
             try container.encode("setElement", forKey: .type)
             try container.encode(type, forKey: .elementType)
             try container.encode(state, forKey: .elementState)
+            
+        case .setElements(let elements):
+            try container.encode("setElements", forKey: .type)
+            try container.encode(elements, forKey: .elements)
         }
     }
 }

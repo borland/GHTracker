@@ -21,37 +21,38 @@
                             <stackView opaque="NO" contentMode="scaleToFill" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="Cbv-pB-aI7">
                                 <rect key="frame" x="152" y="58" width="464" height="64"/>
                                 <subviews>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="air" translatesAutoresizingMaskIntoConstraints="NO" id="evH-bj-CX0">
+                                    <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="air-strong" translatesAutoresizingMaskIntoConstraints="NO" id="evH-bj-CX0" customClass="ElementImageView" customModule="GHTracker" customModuleProvider="target">
                                         <rect key="frame" x="0.0" y="0.0" width="64" height="64"/>
+                                        <gestureRecognizers/>
                                         <constraints>
                                             <constraint firstAttribute="width" secondItem="evH-bj-CX0" secondAttribute="height" id="WAc-74-hJj"/>
                                         </constraints>
                                     </imageView>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ice" translatesAutoresizingMaskIntoConstraints="NO" id="0Sq-e9-gQd">
+                                    <imageView clipsSubviews="YES" tag="1" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ice-strong" translatesAutoresizingMaskIntoConstraints="NO" id="0Sq-e9-gQd" customClass="ElementImageView" customModule="GHTracker" customModuleProvider="target">
                                         <rect key="frame" x="80" y="0.0" width="64" height="64"/>
                                         <constraints>
                                             <constraint firstAttribute="width" secondItem="0Sq-e9-gQd" secondAttribute="height" id="Pmx-MY-rUn"/>
                                         </constraints>
                                     </imageView>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="fire" translatesAutoresizingMaskIntoConstraints="NO" id="v2v-rK-Gc5">
+                                    <imageView clipsSubviews="YES" tag="2" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="fire-strong" translatesAutoresizingMaskIntoConstraints="NO" id="v2v-rK-Gc5" customClass="ElementImageView" customModule="GHTracker" customModuleProvider="target">
                                         <rect key="frame" x="160" y="0.0" width="64" height="64"/>
                                         <constraints>
                                             <constraint firstAttribute="width" secondItem="v2v-rK-Gc5" secondAttribute="height" id="5iV-C9-udb"/>
                                         </constraints>
                                     </imageView>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="light" translatesAutoresizingMaskIntoConstraints="NO" id="Tkt-kH-zS0">
+                                    <imageView clipsSubviews="YES" tag="3" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="light-strong" translatesAutoresizingMaskIntoConstraints="NO" id="Tkt-kH-zS0" customClass="ElementImageView" customModule="GHTracker" customModuleProvider="target">
                                         <rect key="frame" x="240" y="0.0" width="64" height="64"/>
                                         <constraints>
                                             <constraint firstAttribute="width" secondItem="Tkt-kH-zS0" secondAttribute="height" id="xq0-zM-Fmi"/>
                                         </constraints>
                                     </imageView>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="dark" translatesAutoresizingMaskIntoConstraints="NO" id="v37-9K-rNJ">
+                                    <imageView clipsSubviews="YES" tag="4" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="dark-strong" translatesAutoresizingMaskIntoConstraints="NO" id="v37-9K-rNJ" customClass="ElementImageView" customModule="GHTracker" customModuleProvider="target">
                                         <rect key="frame" x="320" y="0.0" width="64" height="64"/>
                                         <constraints>
                                             <constraint firstAttribute="width" secondItem="v37-9K-rNJ" secondAttribute="height" id="zJu-gq-gXN"/>
                                         </constraints>
                                     </imageView>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="earth" translatesAutoresizingMaskIntoConstraints="NO" id="2dP-Tv-pw0">
+                                    <imageView clipsSubviews="YES" tag="5" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="earth-strong" translatesAutoresizingMaskIntoConstraints="NO" id="2dP-Tv-pw0" customClass="ElementImageView" customModule="GHTracker" customModuleProvider="target">
                                         <rect key="frame" x="400" y="0.0" width="64" height="64"/>
                                         <constraints>
                                             <constraint firstAttribute="width" secondItem="2dP-Tv-pw0" secondAttribute="height" id="5C2-s2-eRj"/>
@@ -61,6 +62,9 @@
                                 <constraints>
                                     <constraint firstAttribute="height" constant="64" id="0sf-2g-dTk"/>
                                 </constraints>
+                                <connections>
+                                    <outletCollection property="gestureRecognizers" destination="ru5-RM-9x9" appends="YES" id="4UO-Wa-sDA"/>
+                                </connections>
                             </stackView>
                             <navigationBar contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="0ve-sT-ptE">
                                 <rect key="frame" x="0.0" y="0.0" width="768" height="50"/>
@@ -301,6 +305,11 @@
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
+                <tapGestureRecognizer id="ru5-RM-9x9">
+                    <connections>
+                        <action selector="onElementTapped:" destination="BYZ-38-t0r" id="iGW-Xm-DKb"/>
+                    </connections>
+                </tapGestureRecognizer>
             </objects>
             <point key="canvasLocation" x="132.8125" y="104.8828125"/>
         </scene>
@@ -647,12 +656,12 @@
         </scene>
     </scenes>
     <resources>
-        <image name="air" width="746.6666259765625" height="746.6666259765625"/>
-        <image name="dark" width="746.6666259765625" height="746.6666259765625"/>
-        <image name="earth" width="746.6666259765625" height="746.6666259765625"/>
-        <image name="fire" width="746.6666259765625" height="746.6666259765625"/>
-        <image name="ice" width="746.6666259765625" height="746.6666259765625"/>
-        <image name="light" width="746.6666259765625" height="746.6666259765625"/>
+        <image name="air-strong" width="150" height="150"/>
+        <image name="dark-strong" width="150" height="150"/>
+        <image name="earth-strong" width="150" height="150"/>
+        <image name="fire-strong" width="150" height="150"/>
+        <image name="ice-strong" width="150" height="150"/>
+        <image name="light-strong" width="150" height="150"/>
         <systemColor name="labelColor">
             <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

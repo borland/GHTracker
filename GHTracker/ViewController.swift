@@ -33,12 +33,12 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     @IBOutlet weak var _navigationBar: UINavigationBar!
     @IBOutlet weak var _collectionView: UICollectionView!
     
-    @IBOutlet weak var _elementAir: UIImageView!
-    @IBOutlet weak var _elementIce: UIImageView!
-    @IBOutlet weak var _elementFire: UIImageView!
-    @IBOutlet weak var _elementLight: UIImageView!
-    @IBOutlet weak var _elementDark: UIImageView!
-    @IBOutlet weak var _elementEarth: UIImageView!
+    @IBOutlet weak var _elementAir: ElementImageView!
+    @IBOutlet weak var _elementIce: ElementImageView!
+    @IBOutlet weak var _elementFire: ElementImageView!
+    @IBOutlet weak var _elementLight: ElementImageView!
+    @IBOutlet weak var _elementDark: ElementImageView!
+    @IBOutlet weak var _elementEarth: ElementImageView!
     
     let ioQueue = DispatchQueue(label: "ioQueue")
     
@@ -60,6 +60,13 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        _elementAir.baseImageName = "air";
+        _elementIce.baseImageName = "ice";
+        _elementFire.baseImageName = "fire";
+        _elementLight.baseImageName = "light";
+        _elementDark.baseImageName = "dark";
+        _elementEarth.baseImageName = "earth";
+        
         if let flowLayout = _collectionView?.collectionViewLayout as? UICollectionViewFlowLayout {
             let sz = CGSize(width: 120, height: 300)
             flowLayout.estimatedItemSize = sz
@@ -79,7 +86,45 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         self.gameState = state
     }
     
+    @IBAction func onElementTapped(_ sender: UITapGestureRecognizer) {
+        guard let gs = gameState else { return }
+        
+        func rotateState(elementType: InfusedElementType) {
+            let target = gs.elements.first(where: { $0.type == elementType })!
+            gameState = gs.apply(.setElement(type: elementType, state: target.state.next()))
+        }
+        
+        let point = sender.location(in: sender.view!)
+        let tappedView = sender.view!.hitTest(point, with: nil)
+        
+        switch tappedView {
+        case _elementAir:
+            rotateState(elementType: .wind)
+        case _elementIce:
+            rotateState(elementType: .ice)
+        case _elementFire:
+            rotateState(elementType: .fire)
+        case _elementLight:
+            rotateState(elementType: .light)
+        case _elementDark:
+            rotateState(elementType: .dark)
+        case _elementEarth:
+            rotateState(elementType: .earth)
+        default:
+            break // clicked outside of one of our views, do nothing
+        }
+    }
+    
     @IBAction func onElementEndTurn(_ sender: Any) {
+        guard let gs = gameState else { return }
+        
+        var nextElementStates: [InfusedElement] = []
+        
+        for t in gs.elements {
+            nextElementStates.append(InfusedElement(type: t.type, state: t.state.next(stopOnInert: true)))
+        }
+        
+        gameState = gs.apply(.setElements(nextElementStates))
     }
     
     func onNewGame(gameLevel: Int, gamePlayerCount: Int) {
@@ -180,6 +225,18 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         activeGroups = groups
         
         _collectionView.reloadData()
+        
+        for es in gameState.elements {
+            switch es.type {
+            case .wind: _elementAir.setState(es.state)
+            case .ice: _elementIce.setState(es.state)
+            case .fire: _elementFire.setState(es.state)
+            case .light: _elementLight.setState(es.state)
+            case .dark: _elementDark.setState(es.state)
+            case .earth: _elementEarth.setState(es.state)
+            }
+        }
+        
     }
     
     func clearUi() {
@@ -347,3 +404,25 @@ class CharacterCell : UICollectionViewCell {
     }
 }
 
+class ElementImageView : UIImageView {
+    private var _originalImage: UIImage!
+    private var _filteredImage: UIImage!
+    
+    var baseImageName: String = "";
+    
+    override func awakeFromNib() {
+        super.awakeFromNib()
+        
+    }
+    
+    func setState(_ state: InfusedElementState) {
+        switch state {
+        case .inert:
+            self.image = UIImage(named: "\(baseImageName)-inert")
+        case .waning:
+            self.image = UIImage(named: "\(baseImageName)-waning")
+        case .strong:
+            self.image = UIImage(named: "\(baseImageName)-strong")
+        }
+    }
+}
