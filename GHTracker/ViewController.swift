@@ -26,6 +26,31 @@ protocol AddCharacterDelegate : class {
     func addCharacters(name: String, _ args: [(characterNumber: Int, rank: CharacterRank)])
 }
 
+// helper
+func rotateEffects(_ effectTypes: [MonsterDb.MonsterAttribute], inCollection: [CharacterEffect], stopOnInert: Bool = false) -> [CharacterEffect] {
+    var newEffects = inCollection
+    
+    for effectType in effectTypes {
+        if let targetIdx = newEffects.firstIndex(where: { $0.type == effectType }) { // we found it in the array; update or remove
+            let target = newEffects[targetIdx]
+                    
+            var nextState = target.state.next(stopOnInert: stopOnInert)
+            if (effectType == .poison || effectType == .wound) && nextState == .waning {
+                nextState = nextState.next(stopOnInert: stopOnInert) // poison and wound don't have waning
+            }
+            
+            if nextState == .inert {
+                newEffects.remove(at: targetIdx)
+            } else {
+                newEffects[targetIdx] = CharacterEffect(type: effectType, state: nextState)
+            }
+        } else if !stopOnInert { // missing from the array, it must have been inert, moving to strong
+            newEffects.append(CharacterEffect(type: effectType, state: .strong))
+        }
+    }
+    return newEffects
+}
+
 class ViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout, AddCharacterDelegate, NewGameDelegate {
     
     let monsterDb = try! MonsterDb.load()
@@ -243,7 +268,17 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     }
     
     private func doEndOfTurn(characterSet: CharacterGroup) {
-        // TODO remove all the modifiers that wear off e.g. Immobilize
+        guard let gs = gameState else { return }
+        
+        var modified = [(characterNumber: Int, health: Int, effects: [CharacterEffect])]()
+        
+        for cs in characterSet.characters {
+            // poison and wound don't wear off at the end of the round, you need to heal for those
+            let newEffects = rotateEffects([.stun, .disarm, .immobilize, .strengthen, .muddle, .invisibility], inCollection: cs.effects, stopOnInert: true)
+            modified.append((characterNumber: cs.characterNumber, health: cs.health, effects: newEffects))
+        }
+        
+        gameState = gs.apply(.modifyCharacters(name: characterSet.name, modified))
     }
     
     // MARK: - CollectionView processing
@@ -444,27 +479,11 @@ class CharacterCell : UICollectionViewCell {
         let newHealth = min(character.maxHealth, character.health + 1)
         _subscriber?(.modifyCharacter(name: character.name, characterNumber: character.characterNumber, health: newHealth, effects: character.effects))
     }
-    
+        
     func rotateState(effectType: MonsterDb.MonsterAttribute) {
         guard let character = _character else { return }
-        var newEffects = character.effects
         
-        if let targetIdx = character.effects.firstIndex(where: { $0.type == effectType }) { // we found it in the array; update or remove
-            let target = character.effects[targetIdx]
-                    
-            var nextState = target.state.next()
-            if (effectType == .poison || effectType == .wound) && nextState == .waning {
-                nextState = nextState.next() // poison and wound don't have waning
-            }
-            
-            if nextState == .inert {
-                newEffects.remove(at: targetIdx)
-            } else {
-                newEffects[targetIdx] = CharacterEffect(type: effectType, state: nextState)
-            }
-        } else { // missing from the array, it must be inert
-            newEffects.append(CharacterEffect(type: effectType, state: .strong))
-        }
+        let newEffects = rotateEffects([effectType], inCollection: character.effects)
         
         _subscriber?(.modifyCharacter(name: character.name, characterNumber: character.characterNumber, health: character.health, effects: newEffects))
     }

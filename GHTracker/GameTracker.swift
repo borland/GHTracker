@@ -322,6 +322,21 @@ struct GameState {
             }
             return GameState(environment: environment, characters: charactersCopy, elements: elements, history: history.appending(command))
             
+        case .modifyCharacters(let name, let modifiedCharacters):
+            var charactersCopy = characters
+            for mod in modifiedCharacters {
+            
+                guard let targetIdx: Int = charactersCopy.firstIndex(where: { $0.characterNumber == mod.characterNumber && $0.name == name }) else {
+                    return self //??
+                }
+                
+                if mod.health == 0 { // dead; remove this character
+                    charactersCopy.remove(at: targetIdx)
+                } else {
+                    charactersCopy[targetIdx] = charactersCopy[targetIdx].apply(health: mod.health, effects: mod.effects)
+                }
+            }
+            return GameState(environment: environment, characters: charactersCopy, elements: elements, history: history.appending(command))
             
         case .removeCharacter(let name, let characterNumber):
             var charactersCopy = characters
@@ -338,8 +353,11 @@ enum GameCommand : Codable {
     case modifyCharacter(name: String, characterNumber: Int, health: Int, effects: [CharacterEffect])
     case removeCharacter(name: String, characterNumber: Int)
     
-    // add multiple characters of the same type. Can't mutate in bulk though
+    // add multiple characters of the same type.
     case addCharacters(name: String, [(characterNumber: Int, rank: CharacterRank)])
+    
+    // modify multiple characters of the same type
+    case modifyCharacters(name: String, [(characterNumber: Int, health: Int, effects: [CharacterEffect])])
     
     // set the state of the given element
     case setElement(type: InfusedElementType, state: TriState)
@@ -376,6 +394,17 @@ enum GameCommand : Codable {
                 characterNumber: try container.decode(Int.self, forKey: .characterNumber),
                 health: try container.decode(Int.self, forKey: .health),
                 effects: try container.decode([CharacterEffect].self, forKey: .effects))
+        case "modifyCharacters":
+            var ary = try container.nestedUnkeyedContainer(forKey: .characters)
+            var characters = [(characterNumber: Int, health: Int, effects: [CharacterEffect])]()
+            while !ary.isAtEnd {
+                let el = try ary.nestedContainer(keyedBy: CodingKeys.self)
+                characters.append((
+                    characterNumber: try el.decode(Int.self, forKey: .characterNumber),
+                    health: try el.decode(Int.self, forKey: .health),
+                    effects: try el.decode([CharacterEffect].self, forKey: .effects)))
+            }
+            self = .modifyCharacters(name: try container.decode(String.self, forKey: .name), characters)
         case "removeCharacter":
             self = .removeCharacter(
                 name: try container.decode(String.self, forKey: .name),
@@ -418,6 +447,17 @@ enum GameCommand : Codable {
             try container.encode(characterNumber, forKey: .characterNumber)
             try container.encode(health, forKey: .health)
             try container.encode(effects, forKey: .effects)
+            
+        case .modifyCharacters(let name, let characters):
+            try container.encode("modifyCharacters", forKey: .type)
+            try container.encode(name, forKey: .name)
+            var ary = container.nestedUnkeyedContainer(forKey: .characters)
+            for char in characters {
+                var el = ary.nestedContainer(keyedBy: CodingKeys.self)
+                try el.encode(char.characterNumber, forKey: .characterNumber)
+                try el.encode(char.health, forKey: .health)
+                try el.encode(char.effects, forKey: .effects)
+            }
             
         case .removeCharacter(let name, let characterNumber):
             try container.encode("removeCharacter", forKey: .type)
