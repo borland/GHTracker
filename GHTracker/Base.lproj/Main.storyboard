@@ -354,9 +354,9 @@
                                 </connections>
                             </collectionView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Rfs-8u-mnJ">
-                                <rect key="frame" x="684" y="69.5" width="68" height="33"/>
+                                <rect key="frame" x="669" y="69.5" width="83" height="33"/>
                                 <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
-                                <state key="normal" title="End Turn"/>
+                                <state key="normal" title="End Round"/>
                                 <connections>
                                     <action selector="onElementEndTurn:" destination="BYZ-38-t0r" eventType="touchUpInside" id="MF9-bv-Nio"/>
                                 </connections>
