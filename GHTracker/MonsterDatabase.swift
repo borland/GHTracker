@@ -147,6 +147,30 @@ class MonsterDb: Decodable {
             case .unknown(let str): try container.encode(str)
             }
         }
+        
+        var displaySortOrder: Int {
+            switch self {
+            // things we have template icons for go first
+            case .target(_): return 0
+            case .shield(_): return 1
+            case .retaliate(_, range: _): return 2
+            case .pierce(_): return 3
+                
+            case .advantage: return 1010
+            case .attackersGainDisadvantage: return 1020
+            case .curse: return 1030
+            case .disarm: return 1040
+            case .flying: return 1050
+            case .immobilize: return 1060
+            case .invisibility: return 1070
+            case .muddle: return 1080
+            case .poison: return 1090
+            case .strengthen: return 1100
+            case .stun: return 1110
+            case .wound: return 1120
+            case .unknown(_): return 9999
+            }
+        }
     }
 
     enum BossAttack : Decodable {

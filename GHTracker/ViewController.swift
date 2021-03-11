@@ -281,6 +281,11 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         gameState = gs.apply(.modifyCharacters(name: characterSet.name, modified))
     }
     
+    override func willAnimateRotation(to toInterfaceOrientation: UIInterfaceOrientation, duration: TimeInterval) {
+        
+    }
+    
+    
     // MARK: - CollectionView processing
     
     func collectionView(_ collectionView: UICollectionView, viewForSupplementaryElementOfKind kind: String, at indexPath: IndexPath) -> UICollectionReusableView {
@@ -352,6 +357,8 @@ class SectionHeader: UICollectionReusableView {
         }
     }
     
+    @IBOutlet weak var _gapToTopConstraint: NSLayoutConstraint!
+    
     private var _gradientLayer: CAGradientLayer?
     
     override func awakeFromNib() {
@@ -387,21 +394,32 @@ class SectionHeader: UICollectionReusableView {
                 img.tintColor = color
                 sub.addArrangedSubview(img)
 
-                let lbl = UILabel()
-                lbl.translatesAutoresizingMaskIntoConstraints = false
-                lbl.text = "\(value)"
-                lbl.textColor = color
-                lbl.textAlignment = .center
-                sub.addArrangedSubview(lbl)
+                let lbl: UILabel?
+                if value != 999 { // magic for "hide the label"
+                    let l = UILabel()
+                    l.translatesAutoresizingMaskIntoConstraints = false
+                    l.text = "\(value)"
+                    l.textColor = color
+                    l.textAlignment = .center
+                    sub.addArrangedSubview(l)
+                    lbl = l
+                } else {
+                    lbl = nil
+                }
                 
                 _attributeViews.addArrangedSubview(sub)
                 
-                NSLayoutConstraint.activate(
-                    // image should be square, but then let the stackview do the rest
-                    [NSLayoutConstraint(item: img, attribute: .width, relatedBy: .equal, toItem: img, attribute: .height, multiplier: 1, constant: 0),
-                     NSLayoutConstraint(item: lbl, attribute: .width, relatedBy: .equal, toItem: img, attribute: .width, multiplier: 1, constant: 0),
-                     NSLayoutConstraint(item: lbl, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .height, multiplier: 1, constant: 20)
+                // image should be square, but then let the stackview do the rest
+                NSLayoutConstraint.activate([
+                    NSLayoutConstraint(item: img, attribute: .width, relatedBy: .equal, toItem: img, attribute: .height, multiplier: 1, constant: 0),
+                ])
+                
+                if let lbl = lbl {
+                    NSLayoutConstraint.activate([
+                        NSLayoutConstraint(item: lbl, attribute: .width, relatedBy: .equal, toItem: img, attribute: .width, multiplier: 1, constant: 0),
+                        NSLayoutConstraint(item: lbl, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .height, multiplier: 1, constant: 20)
                     ])
+                }
             }
         }
         
@@ -409,18 +427,27 @@ class SectionHeader: UICollectionReusableView {
             view.removeFromSuperview()
         }
         
+        func attributeSorter(_ a: MonsterDb.MonsterAttribute, _ b: MonsterDb.MonsterAttribute) -> Bool {
+            return a.displaySortOrder < b.displaySortOrder
+        }
+        
         func addStats(_ stats: MonsterDb.CharacterTemplate.InitialStats, color: UIColor) {
             addViewFor(stats.attack, imageName: "attack", color: color)
             addViewFor(stats.move, imageName: "move", color: color)
             addViewFor(stats.range, imageName: "range", color: color)
-            for attr in stats.attributes {
+            for attr in stats.attributes .sorted(by: attributeSorter) {
                 switch attr {
                 case .target(let n): addViewFor(n, imageName: "target", color: color)
                 case .pierce(let n): addViewFor(n, imageName: "pierce", color: color)
                 case .shield(let n): addViewFor(n, imageName: "shield", color: color)
+                case .retaliate(let n, _): addViewFor(n, imageName: "retaliate", color: color)
+                    
+                case .disarm: addViewFor(999, imageName: "disarm-strong")
+                case .immobilize: addViewFor(999, imageName: "immobilize-strong")
                 default: break
                 }
             }
+            // TODO flying and attackers gain disadvantage don't have icons
         }
         
         // draw the info icons (move/range/etc)

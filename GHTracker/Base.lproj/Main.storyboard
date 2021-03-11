@@ -340,6 +340,7 @@
                                     </constraints>
                                     <connections>
                                         <outlet property="_attributeViews" destination="NTO-9L-2GI" id="bdS-qe-b1N"/>
+                                        <outlet property="_gapToTopConstraint" destination="Gq3-Wu-FxV" id="qMg-xa-AIb"/>
                                         <outlet property="sectionHeaderlabel" destination="eJz-Av-f0b" id="aSg-bR-Px2"/>
                                     </connections>
                                 </collectionReusableView>
