@@ -317,6 +317,8 @@ class SectionHeader: UICollectionReusableView {
         }
     }
     
+    private var _gradientLayer: CAGradientLayer?
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         
@@ -328,7 +330,8 @@ class SectionHeader: UICollectionReusableView {
         gradientLayer.colors = [colorTop, colorBottom]
         gradientLayer.locations = [0.0, 1.0]
         gradientLayer.frame = self.bounds
-                
+
+        _gradientLayer = gradientLayer
         self.layer.insertSublayer(gradientLayer, at:0)
     }
     
