@@ -254,17 +254,20 @@ struct GameState {
             InfusedElement(type: .dark, state: .inert),
             InfusedElement(type: .earth, state: .inert)
         ]
+        self.killCount = 0
         self.history = []
     }
     
     // copy to make a new gamestate; used by Apply
-    private init(environment: GameEnvironment, characters: [CharacterState], elements: [InfusedElement], history: [GameCommand]) {
+    private init(environment: GameEnvironment, characters: [CharacterState], elements: [InfusedElement], killCount: Int, history: [GameCommand]) {
         self.environment = environment
         self.characters = characters
         self.elements = elements
+        self.killCount = killCount
         self.history = history
     }
     
+    let killCount: Int
     let characters: [CharacterState]
     let elements: [InfusedElement]
     
@@ -279,7 +282,7 @@ struct GameState {
             var elementsCopy = elements
             let targetIdx: Int = elementsCopy.firstIndex(where: { $0.type == type })!
             elementsCopy[targetIdx] = InfusedElement(type: type, state: state)
-            return GameState(environment: environment, characters: characters, elements: elementsCopy, history: history.appending(command))
+            return GameState(environment: environment, characters: characters, elements: elementsCopy, killCount: killCount, history: history.appending(command))
         
         case .setElements(let newElements):
             var elementsCopy = elements
@@ -287,7 +290,7 @@ struct GameState {
                 let targetIdx: Int = elementsCopy.firstIndex(where: { $0.type == ne.type })!
                 elementsCopy[targetIdx] = ne
             }
-            return GameState(environment: environment, characters: characters, elements: elementsCopy, history: history.appending(command))
+            return GameState(environment: environment, characters: characters, elements: elementsCopy, killCount: killCount, history: history.appending(command))
             
         case .addCharacter(let name, let characterNumber, let rank):
             var charactersCopy = characters
@@ -296,7 +299,7 @@ struct GameState {
             } else { // goes at the end
                 charactersCopy.append(CharacterState(name: name, characterNumber: characterNumber, rank: rank, environment: environment))
             }
-            return GameState(environment: environment, characters: charactersCopy, elements: elements, history: history.appending(command))
+            return GameState(environment: environment, characters: charactersCopy, elements: elements,killCount: killCount, history: history.appending(command))
             
         case .addCharacters(let name, let characterNumberAndRanks):
             var charactersCopy = characters
@@ -307,42 +310,46 @@ struct GameState {
                     charactersCopy.append(CharacterState(name: name, characterNumber: num, rank: rank, environment: environment))
                 }
             }
-            return GameState(environment: environment, characters: charactersCopy, elements: elements, history: history.appending(command))
+            return GameState(environment: environment, characters: charactersCopy, elements: elements,killCount: killCount, history: history.appending(command))
             
         case .modifyCharacter(let name, let characterNumber, let health, let effects):
             var charactersCopy = characters
+            var newKillCount = killCount
             guard let targetIdx: Int = charactersCopy.firstIndex(where: { $0.characterNumber == characterNumber && $0.name == name }) else {
-                return self //??
+                return self
             }
             
             if health == 0 { // dead; remove this character
+                newKillCount = killCount + 1
                 charactersCopy.remove(at: targetIdx)
             } else {
                 charactersCopy[targetIdx] = charactersCopy[targetIdx].apply(health: health, effects: effects)
             }
-            return GameState(environment: environment, characters: charactersCopy, elements: elements, history: history.appending(command))
+            return GameState(environment: environment, characters: charactersCopy, elements: elements, killCount: newKillCount, history: history.appending(command))
             
         case .modifyCharacters(let name, let modifiedCharacters):
             var charactersCopy = characters
-            for mod in modifiedCharacters {
+            var newKillCount = killCount
             
+            for mod in modifiedCharacters {
                 guard let targetIdx: Int = charactersCopy.firstIndex(where: { $0.characterNumber == mod.characterNumber && $0.name == name }) else {
-                    return self //??
+                    return self
                 }
                 
                 if mod.health == 0 { // dead; remove this character
+                    newKillCount = killCount + 1
                     charactersCopy.remove(at: targetIdx)
                 } else {
                     charactersCopy[targetIdx] = charactersCopy[targetIdx].apply(health: mod.health, effects: mod.effects)
                 }
             }
-            return GameState(environment: environment, characters: charactersCopy, elements: elements, history: history.appending(command))
+            return GameState(environment: environment, characters: charactersCopy, elements: elements, killCount: newKillCount, history: history.appending(command))
             
         case .removeCharacter(let name, let characterNumber):
             var charactersCopy = characters
             let targetIdx = characters.firstIndex(where: { $0.characterNumber == characterNumber && $0.name == name })!
             charactersCopy.remove(at: targetIdx)
-            return GameState(environment: environment, characters: charactersCopy, elements: elements, history: history.appending(command))
+            return GameState(environment: environment, characters: charactersCopy, elements: elements, killCount: killCount - 1, history: history.appending(command))
         }
     }
 }

@@ -57,6 +57,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     
     @IBOutlet weak var _navigationBar: UINavigationBar!
     @IBOutlet weak var _collectionView: UICollectionView!
+    @IBOutlet weak var _killCountLabel: UILabel!
     
     @IBOutlet weak var _elementAir: ElementImageView!
     @IBOutlet weak var _elementIce: ElementImageView!
@@ -274,6 +275,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
             }
         }
         
+        _killCountLabel.text = "Enemies Killed: \(gameState.killCount)"
     }
     
     func clearUi() {
