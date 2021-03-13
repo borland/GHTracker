@@ -223,16 +223,25 @@
                                                                 <constraint firstItem="7RQ-OA-xUM" firstAttribute="top" secondItem="BR7-C0-gFR" secondAttribute="top" id="z3j-aN-4RJ"/>
                                                             </constraints>
                                                         </view>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Summoned" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="EH4-QC-bcc">
+                                                            <rect key="frame" x="8" y="165.5" width="176" height="18.5"/>
+                                                            <fontDescription key="fontDescription" name="Futura-Bold" family="Futura" pointSize="14"/>
+                                                            <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
                                                     </subviews>
                                                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                     <constraints>
+                                                        <constraint firstItem="J1s-3h-GCm" firstAttribute="bottom" secondItem="EH4-QC-bcc" secondAttribute="bottom" constant="8" id="8Fa-Vs-SDs"/>
                                                         <constraint firstItem="J1s-3h-GCm" firstAttribute="top" secondItem="2bj-xG-Xux" secondAttribute="top" id="BKC-my-YMm"/>
                                                         <constraint firstAttribute="bottom" secondItem="132-SO-baO" secondAttribute="bottom" constant="8" id="X1K-3r-0LD"/>
                                                         <constraint firstAttribute="trailing" secondItem="J1s-3h-GCm" secondAttribute="trailing" id="ZeR-aL-y8I"/>
+                                                        <constraint firstAttribute="trailing" secondItem="EH4-QC-bcc" secondAttribute="trailing" constant="8" id="aId-MG-v4L"/>
                                                         <constraint firstAttribute="trailing" secondItem="132-SO-baO" secondAttribute="trailing" constant="8" id="cUI-7U-uby"/>
                                                         <constraint firstItem="132-SO-baO" firstAttribute="leading" secondItem="2bj-xG-Xux" secondAttribute="leading" constant="8" id="ed2-Qv-v9P"/>
                                                         <constraint firstItem="132-SO-baO" firstAttribute="top" secondItem="J1s-3h-GCm" secondAttribute="bottom" id="jhe-rt-oC3"/>
                                                         <constraint firstItem="J1s-3h-GCm" firstAttribute="leading" secondItem="2bj-xG-Xux" secondAttribute="leading" id="rT2-5n-QcP"/>
+                                                        <constraint firstItem="EH4-QC-bcc" firstAttribute="leading" secondItem="2bj-xG-Xux" secondAttribute="leading" constant="8" id="rpb-tc-hmK"/>
                                                     </constraints>
                                                     <userDefinedRuntimeAttributes>
                                                         <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
@@ -299,6 +308,7 @@
                                             <outlet property="_healthLabel" destination="7RQ-OA-xUM" id="5nw-I2-nTX"/>
                                             <outlet property="_immobilizeImageView" destination="PJy-Os-qmZ" id="Nd4-74-Zic"/>
                                             <outlet property="_invisibilityImageView" destination="34J-7u-eR5" id="RuK-gv-lJi"/>
+                                            <outlet property="_isSummonedLabel" destination="EH4-QC-bcc" id="nar-60-bmQ"/>
                                             <outlet property="_muddleImageView" destination="dem-qd-Qdv" id="k4h-IV-O8H"/>
                                             <outlet property="_poisonImageView" destination="GDJ-UR-3RV" id="ErT-n8-4C2"/>
                                             <outlet property="_portraitView" destination="J1s-3h-GCm" id="ibP-gr-58x"/>
@@ -680,7 +690,7 @@
                                         <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="Y90-Xx-cKA">
                                             <rect key="frame" x="62" y="8" width="242" height="37.5"/>
                                             <segments>
-                                                <segment title="-"/>
+                                                <segment title="Don't Add"/>
                                                 <segment title="Normal"/>
                                                 <segment title="Elite"/>
                                             </segments>
@@ -702,6 +712,37 @@
                                 <connections>
                                     <outlet property="_characterNumberLabel" destination="TGI-KJ-UwC" id="xrq-hP-uTp"/>
                                     <outlet property="_characterRankSelector" destination="Y90-Xx-cKA" id="cIO-Q7-icF"/>
+                                </connections>
+                            </tableViewCell>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="AddCharacterSummonTypeCell" id="tAh-jP-MMD" customClass="AddCharacterSummonTypeCell" customModule="GHTracker" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="80.5" width="320" height="43.5"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="tAh-jP-MMD" id="9ej-f8-NLW">
+                                    <rect key="frame" x="0.0" y="0.0" width="320" height="43.5"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Summoned" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hWX-CF-cpp">
+                                            <rect key="frame" x="16" y="8" width="87.5" height="27.5"/>
+                                            <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="VHS-gS-CSi">
+                                            <rect key="frame" x="255" y="6" width="51" height="31.5"/>
+                                        </switch>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstItem="VHS-gS-CSi" firstAttribute="top" secondItem="9ej-f8-NLW" secondAttribute="top" constant="6" id="6jK-dr-X3p"/>
+                                        <constraint firstAttribute="trailing" secondItem="VHS-gS-CSi" secondAttribute="trailing" constant="16" id="C5r-Ns-7YU"/>
+                                        <constraint firstItem="hWX-CF-cpp" firstAttribute="top" secondItem="9ej-f8-NLW" secondAttribute="top" constant="8" id="W8y-Hp-fII"/>
+                                        <constraint firstItem="VHS-gS-CSi" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="hWX-CF-cpp" secondAttribute="trailing" constant="16" id="WlP-nb-xbf"/>
+                                        <constraint firstItem="hWX-CF-cpp" firstAttribute="leading" secondItem="9ej-f8-NLW" secondAttribute="leading" constant="16" id="b7f-Cn-we4"/>
+                                        <constraint firstAttribute="bottom" secondItem="VHS-gS-CSi" secondAttribute="bottom" constant="6" id="jmT-j4-W86"/>
+                                        <constraint firstAttribute="bottom" secondItem="hWX-CF-cpp" secondAttribute="bottom" constant="8" id="l3F-cs-jqz"/>
+                                    </constraints>
+                                </tableViewCellContentView>
+                                <connections>
+                                    <outlet property="_isSummonedSwitch" destination="VHS-gS-CSi" id="2Tv-Hc-iyY"/>
                                 </connections>
                             </tableViewCell>
                         </prototypes>
@@ -731,7 +772,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <prototypes>
-                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="P42-fy-t3s">
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="CharacterSearchResultCell" id="P42-fy-t3s">
                                 <rect key="frame" x="0.0" y="28" width="768" height="43.5"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="P42-fy-t3s" id="F9q-VC-wXU">
@@ -759,7 +800,7 @@
                     <value key="contentSizeForViewInPopover" type="size" width="600" height="600"/>
                     <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="FYL-Ba-1eT">
-                        <rect key="frame" x="0.0" y="13" width="600" height="44"/>
+                        <rect key="frame" x="0.0" y="13" width="600" height="50"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <nil name="viewControllers"/>

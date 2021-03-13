@@ -93,7 +93,7 @@ class AddCharacterTableViewController : UITableViewController, UISearchControlle
             performSegue(withIdentifier: "SelectMonsterNumbersSegue", sender: senderCell)
         case 1: // boss: just add one
             let targetCharacter = availableBosses[indexPath.row]
-            delegate?.addCharacters(name: targetCharacter, [(characterNumber: 1, rank: .normal)])
+            delegate?.addCharacters(name: targetCharacter, [AddCharacterInfo(characterNumber: 1, rank: .normal, isSummon: false)])
             dismiss(animated: true, completion: nil)
         default: fatalError("Only two sections")
         }
@@ -149,6 +149,8 @@ struct AddCharacterState {
 }
 
 class AddCharacterRankAndNumberViewController : UITableViewController {
+    var _summonTypeCell : AddCharacterSummonTypeCell!
+    
     // assigned by caller in prepareForSegue
     weak var delegate: AddCharacterDelegate? = nil
     var gameState: GameState!
@@ -176,36 +178,57 @@ class AddCharacterRankAndNumberViewController : UITableViewController {
                 .filter { !existingNumbers.contains($0) }
                 .map { AddCharacterState(characterNumber: $0, rank: nil) }
         }
+        
+        _summonTypeCell = tableView.dequeueReusableCell(withIdentifier: "AddCharacterSummonTypeCell") as? AddCharacterSummonTypeCell
     }
     
     @IBAction func addCharacters(_ sender: Any) {
-        delegate?.addCharacters(name: characterName, numbers.filter{ $0.rank != nil }.map { (characterNumber: $0.characterNumber, rank: $0.rank!) })
+        let isSummon = _summonTypeCell.isSummoned
+        
+        let characters = numbers
+            .filter{ $0.rank != nil }
+            .map { AddCharacterInfo(characterNumber: $0.characterNumber, rank: $0.rank!, isSummon: isSummon) }
+        
+        delegate?.addCharacters(name: characterName, characters)
         
         dismiss(animated: true, completion: nil)
     }
     
     override func numberOfSections(in tableView: UITableView) -> Int {
-        1
+        2
     }
     
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        numbers.count
+        switch section {
+        case 0:
+            return numbers.count
+        default:
+            return 1
+        }
     }
     
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        guard let cell = tableView.dequeueReusableCell(withIdentifier: "AddCharacterRankAndNumberCell") as? AddCharacterRankAndNumberCell else {
-            fatalError("Wrong cell type")
-        }
-        
-        let s = numbers[indexPath.row]
-        cell.attach(characterNumber: s.characterNumber) { [weak self] (updated) in
-            guard let this = self else { return }
-            if let idx = this.numbers.firstIndex(where: { $0.characterNumber == updated.characterNumber }) {
-                this.numbers[idx] = updated // write to backing store
+        switch indexPath.section {
+        case 0:
+            guard let cell = tableView.dequeueReusableCell(withIdentifier: "AddCharacterRankAndNumberCell") as? AddCharacterRankAndNumberCell else {
+                fatalError("Wrong cell type")
             }
+            
+            let s = numbers[indexPath.row]
+            cell.attach(characterNumber: s.characterNumber) { [weak self] (updated) in
+                guard let this = self else { return }
+                if let idx = this.numbers.firstIndex(where: { $0.characterNumber == updated.characterNumber }) {
+                    this.numbers[idx] = updated // write to backing store
+                }
+            }
+            
+            return cell
+        case 1:
+            return _summonTypeCell
+            
+        default:
+            fatalError("Only two sections")
         }
-        
-        return cell
     }
 }
 
@@ -237,4 +260,11 @@ class AddCharacterRankAndNumberCell : UITableViewCell {
     }
 }
 
+class AddCharacterSummonTypeCell : UITableViewCell {
+    @IBOutlet weak var _isSummonedSwitch: UISwitch!
+    
+    var isSummoned: Bool {
+        return _isSummonedSwitch.isOn
+    }
+}
 

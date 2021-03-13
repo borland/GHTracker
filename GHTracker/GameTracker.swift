@@ -122,6 +122,7 @@ class CharacterState {
     let name: String
     let characterNumber: Int
     let rank: CharacterRank
+    let isSummon: Bool // whether this is a summon or scenario monster
     
     // current health. Changes over time
     let health: Int
@@ -141,10 +142,11 @@ class CharacterState {
     let immunities: [MonsterDb.MonsterAttribute]
     
     // game level is not saved, but used to calculate initial stats and attributes based on character template
-    init(name: String, characterNumber: Int, rank: CharacterRank, environment: GameEnvironment) {
+    init(name: String, characterNumber: Int, rank: CharacterRank, isSummon: Bool, environment: GameEnvironment) {
         self.name = name
         self.characterNumber = characterNumber
         self.rank = rank
+        self.isSummon = isSummon
         
         let stats = environment.monsterDb
             .find(name: name)
@@ -164,6 +166,7 @@ class CharacterState {
         name: String,
         characterNumber: Int,
         rank: CharacterRank,
+        isSummon: Bool,
         health: Int,
         effects: [CharacterEffect],
         maxHealth: Int,
@@ -175,6 +178,7 @@ class CharacterState {
         self.name = name
         self.characterNumber = characterNumber
         self.rank = rank
+        self.isSummon = isSummon
         self.health = health
         self.effects = effects
         self.maxHealth = maxHealth
@@ -189,6 +193,7 @@ class CharacterState {
             name: name,
             characterNumber: characterNumber,
             rank: rank,
+            isSummon: isSummon,
             health: health,
             effects: effects,
             maxHealth: maxHealth,
@@ -292,22 +297,13 @@ struct GameState {
             }
             return GameState(environment: environment, characters: characters, elements: elementsCopy, killCount: killCount, history: history.appending(command))
             
-        case .addCharacter(let name, let characterNumber, let rank):
+        case .addCharacters(let name, let characterInfo):
             var charactersCopy = characters
-            if let insertionIndex = charactersCopy.firstIndex(where: { $0.characterNumber > characterNumber }) {
-                charactersCopy.insert(CharacterState(name: name, characterNumber: characterNumber, rank: rank, environment: environment), at: insertionIndex)
-            } else { // goes at the end
-                charactersCopy.append(CharacterState(name: name, characterNumber: characterNumber, rank: rank, environment: environment))
-            }
-            return GameState(environment: environment, characters: charactersCopy, elements: elements,killCount: killCount, history: history.appending(command))
-            
-        case .addCharacters(let name, let characterNumberAndRanks):
-            var charactersCopy = characters
-            for (num, rank) in characterNumberAndRanks {
-                if let insertionIndex = charactersCopy.firstIndex(where: { $0.characterNumber > num }) {
-                    charactersCopy.insert(CharacterState(name: name, characterNumber: num, rank: rank, environment: environment), at: insertionIndex)
+            for aci in characterInfo {
+                if let insertionIndex = charactersCopy.firstIndex(where: { $0.characterNumber > aci.characterNumber }) {
+                    charactersCopy.insert(CharacterState(name: name, characterNumber: aci.characterNumber, rank: aci.rank, isSummon: aci.isSummon, environment: environment), at: insertionIndex)
                 } else { // goes at the end
-                    charactersCopy.append(CharacterState(name: name, characterNumber: num, rank: rank, environment: environment))
+                    charactersCopy.append(CharacterState(name: name, characterNumber: aci.characterNumber, rank: aci.rank, isSummon: aci.isSummon, environment: environment))
                 }
             }
             return GameState(environment: environment, characters: charactersCopy, elements: elements,killCount: killCount, history: history.appending(command))
@@ -345,23 +341,22 @@ struct GameState {
             }
             return GameState(environment: environment, characters: charactersCopy, elements: elements, killCount: newKillCount, history: history.appending(command))
             
-        case .removeCharacter(let name, let characterNumber):
-            var charactersCopy = characters
-            let targetIdx = characters.firstIndex(where: { $0.characterNumber == characterNumber && $0.name == name })!
-            charactersCopy.remove(at: targetIdx)
-            return GameState(environment: environment, characters: charactersCopy, elements: elements, killCount: killCount - 1, history: history.appending(command))
         }
     }
 }
 
+struct AddCharacterInfo : Codable {
+    let characterNumber: Int
+    let rank: CharacterRank
+    let isSummon: Bool
+}
+
 enum GameCommand : Codable {
     // character mutations use name+characterNumber as the primary identifier
-    case addCharacter(name: String, characterNumber: Int, rank: CharacterRank)
     case modifyCharacter(name: String, characterNumber: Int, health: Int, effects: [CharacterEffect])
-    case removeCharacter(name: String, characterNumber: Int)
     
     // add multiple characters of the same type.
-    case addCharacters(name: String, [(characterNumber: Int, rank: CharacterRank)])
+    case addCharacters(name: String, [AddCharacterInfo])
     
     // modify multiple characters of the same type
     case modifyCharacters(name: String, [(characterNumber: Int, health: Int, effects: [CharacterEffect])])
@@ -390,11 +385,6 @@ enum GameCommand : Codable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let type = try container.decode(String.self, forKey: .type)
         switch type {
-        case "addCharacter":
-            self = .addCharacter(
-                name: try container.decode(String.self, forKey: .name),
-                characterNumber: try container.decode(Int.self, forKey: .characterNumber),
-                rank: try container.decode(CharacterRank.self, forKey: .rank))
         case "modifyCharacter":
             self = .modifyCharacter(
                 name: try container.decode(String.self, forKey: .name),
@@ -412,20 +402,10 @@ enum GameCommand : Codable {
                     effects: try el.decode([CharacterEffect].self, forKey: .effects)))
             }
             self = .modifyCharacters(name: try container.decode(String.self, forKey: .name), characters)
-        case "removeCharacter":
-            self = .removeCharacter(
-                name: try container.decode(String.self, forKey: .name),
-                characterNumber: try container.decode(Int.self, forKey: .characterNumber))
         case "addCharacters":
-            var ary = try container.nestedUnkeyedContainer(forKey: .characters)
-            var characters = [(characterNumber: Int, rank: CharacterRank)]()
-            while !ary.isAtEnd {
-                let el = try ary.nestedContainer(keyedBy: CodingKeys.self)
-                characters.append((
-                    characterNumber: try el.decode(Int.self, forKey: .characterNumber),
-                    rank: try el.decode(CharacterRank.self, forKey: .rank)))
-            }
-            self = .addCharacters(name: try container.decode(String.self, forKey: .name), characters)
+            self = .addCharacters(
+                name: try container.decode(String.self, forKey: .name),
+                try container.decode([AddCharacterInfo].self, forKey: .characters))
         case "setElement":
             self = .setElement(
                 type: try container.decode(InfusedElementType.self, forKey: .elementType),
@@ -442,12 +422,6 @@ enum GameCommand : Codable {
     func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         switch self {
-        case .addCharacter(let name, let characterNumber, let rank):
-            try container.encode("addCharacter", forKey: .type)
-            try container.encode(name, forKey: .name)
-            try container.encode(characterNumber, forKey: .characterNumber)
-            try container.encode(rank, forKey: .rank)
-        
         case .modifyCharacter(let name, let characterNumber, let health, let effects):
             try container.encode("modifyCharacter", forKey: .type)
             try container.encode(name, forKey: .name)
@@ -466,20 +440,10 @@ enum GameCommand : Codable {
                 try el.encode(char.effects, forKey: .effects)
             }
             
-        case .removeCharacter(let name, let characterNumber):
-            try container.encode("removeCharacter", forKey: .type)
-            try container.encode(name, forKey: .name)
-            try container.encode(characterNumber, forKey: .characterNumber)
-            
         case .addCharacters(let name, let characters):
             try container.encode("addCharacters", forKey: .type)
             try container.encode(name, forKey: .name)
-            var ary = container.nestedUnkeyedContainer(forKey: .characters)
-            for char in characters {
-                var el = ary.nestedContainer(keyedBy: CodingKeys.self)
-                try el.encode(char.characterNumber, forKey: .characterNumber)
-                try el.encode(char.rank, forKey: .rank)
-            }
+            try container.encode(characters, forKey: .characters)
             
         case .setElement(let type, let state):
             try container.encode("setElement", forKey: .type)

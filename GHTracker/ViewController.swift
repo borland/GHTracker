@@ -23,7 +23,7 @@ class CharacterGroup {
 }
 
 protocol AddCharacterDelegate : class {
-    func addCharacters(name: String, _ args: [(characterNumber: Int, rank: CharacterRank)])
+    func addCharacters(name: String, _ args: [AddCharacterInfo])
 }
 
 // helper
@@ -235,7 +235,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         }
     }
     
-    func addCharacters(name: String, _ args: [(characterNumber: Int, rank: CharacterRank)]) {
+    func addCharacters(name: String, _ args: [AddCharacterInfo]) {
         guard let prevState = gameState else { return }
         
         let state = prevState.apply(.addCharacters(name: name, args))
@@ -275,7 +275,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
             }
         }
         
-        _killCountLabel.text = "Enemies Killed: \(gameState.killCount)"
+        _killCountLabel.text = "Killed: \(gameState.killCount)"
     }
     
     func clearUi() {
@@ -501,6 +501,7 @@ class CharacterCell : UICollectionViewCell {
     private var _subscriber: ((GameCommand) -> ())? = nil
     
     @IBOutlet private weak var _borderView: RoundedCornerView!
+    @IBOutlet private weak var _isSummonedLabel: UILabel!
     @IBOutlet private weak var _portraitView: UIImageView!
     @IBOutlet private weak var _characterNumberLabel: UILabel!
     @IBOutlet private weak var _characterNumberBackground: RoundedCornerView!
@@ -584,6 +585,8 @@ class CharacterCell : UICollectionViewCell {
             _borderView.backgroundColor = UIColor(named: "EliteColor")?.withAlphaComponent(0.5)
             _characterNumberBackground.backgroundColor = UIColor(named: "EliteColor")
         }
+        
+        _isSummonedLabel.isHidden = !character.isSummon
         
         _healthLabel.text = "\(character.health) / \(character.maxHealth)"
         
