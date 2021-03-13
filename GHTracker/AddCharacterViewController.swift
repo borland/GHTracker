@@ -86,6 +86,20 @@ class AddCharacterTableViewController : UITableViewController, UISearchControlle
         return cell
     }
     
+    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        switch indexPath.section {
+        case 0: // monsters, go and select how many
+            let senderCell = tableView.cellForRow(at: indexPath)
+            performSegue(withIdentifier: "SelectMonsterNumbersSegue", sender: senderCell)
+        case 1: // boss: just add one
+            let targetCharacter = availableBosses[indexPath.row]
+            delegate?.addCharacters(name: targetCharacter, [(characterNumber: 1, rank: .normal)])
+            dismiss(animated: true, completion: nil)
+        default: fatalError("Only two sections")
+        }
+        
+    }
+    
     // MARK: - UISearchBarDelegate
     
     func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {

@@ -612,7 +612,6 @@
                                 <connections>
                                     <outlet property="_imageView" destination="55C-dc-pZy" id="LZW-X1-lwC"/>
                                     <outlet property="_label" destination="Y1a-bD-sdF" id="OnD-V6-2TF"/>
-                                    <segue destination="A2u-DO-hrs" kind="show" id="h5o-dV-9il"/>
                                 </connections>
                             </tableViewCell>
                         </prototypes>
@@ -623,6 +622,9 @@
                     </tableView>
                     <navigationItem key="navigationItem" id="AUZ-VN-9Nf"/>
                     <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+                    <connections>
+                        <segue destination="A2u-DO-hrs" kind="show" identifier="SelectMonsterNumbersSegue" id="Se3-Nh-kdz"/>
+                    </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="QMe-WC-QY3" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -757,7 +759,7 @@
                     <value key="contentSizeForViewInPopover" type="size" width="600" height="600"/>
                     <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="FYL-Ba-1eT">
-                        <rect key="frame" x="0.0" y="13" width="600" height="50"/>
+                        <rect key="frame" x="0.0" y="13" width="600" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <nil name="viewControllers"/>
