@@ -51,7 +51,7 @@ func rotateEffects(_ effectTypes: [MonsterDb.MonsterAttribute], inCollection: [C
     return newEffects
 }
 
-class ViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout, AddCharacterDelegate, NewGameDelegate {
+class ViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout, UICollectionViewDragDelegate, UICollectionViewDropDelegate, AddCharacterDelegate, NewGameDelegate {
     
     let monsterDb = try! MonsterDb.load()
     
@@ -99,6 +99,16 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         _elementLight.baseImageName = "light";
         _elementDark.baseImageName = "dark";
         _elementEarth.baseImageName = "earth";
+        
+        _entityOrderCollectionView.dragInteractionEnabled = true
+        _entityOrderCollectionView.dragDelegate = self
+        _entityOrderCollectionView.dropDelegate = self
+        
+        _entityOrderCollectionView.gestureRecognizers?.forEach { (recognizer) in
+            if let longPressRecognizer = recognizer as? UILongPressGestureRecognizer {
+                longPressRecognizer.minimumPressDuration = 0.05
+            }
+        }
         
         let state: GameState?
         
@@ -291,7 +301,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
                 guard let def = PlayerClassDefinition.lookup[p] else { continue }
                 orderedEntities.append(OrderedEntityInfo(imageName: def.key, color: def.color, kind: .player))
             }
-            _entityOrderCollectionView.insertItems(at: (0..<gameState.environment.gamePlayerClasses.count).map { i in IndexPath(row: i, section: 0)})
+//            _entityOrderCollectionView.insertItems(at: (0..<gameState.environment.gamePlayerClasses.count).map { i in IndexPath(row: i, section: 0)})
         }
 
         // add any new groups to orderedEntities
@@ -299,16 +309,16 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
             if !orderedEntities.contains(where: { oie in oie.imageName == g.name }) {
                 // we haven't seen this before
                 orderedEntities.append(OrderedEntityInfo(imageName: g.name, color: .black, kind: .monster))
-                _entityOrderCollectionView.insertItems(at: [IndexPath(row: orderedEntities.count-1, section: 0)])
+//                _entityOrderCollectionView.insertItems(at: [IndexPath(row: orderedEntities.count-1, section: 0)])
             }
         }
         // remove any monsters that may now be killed
         for e in orderedEntities.filter({ fe in fe.kind == .monster }) {
             if !groups.contains(where: {g in g.name == e.imageName}) {
                 orderedEntities.removeAll(where: {ee in e.imageName == ee.imageName})
-                _entityOrderCollectionView.reloadData()
             }
         }
+        _entityOrderCollectionView.reloadData()
     }
     
     func clearUi() {
@@ -354,7 +364,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     func numberOfSections(in collectionView: UICollectionView) -> Int {
         if collectionView === _collectionView {
             return activeGroups.count
-        } else if collectionView == _entityOrderCollectionView {
+        } else if collectionView === _entityOrderCollectionView {
             return 1
         }
         fatalError("unknown collectionView")
@@ -363,7 +373,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         if collectionView === _collectionView {
             return activeGroups[section].characters.count
-        } else if collectionView == _entityOrderCollectionView {
+        } else if collectionView === _entityOrderCollectionView {
             return orderedEntities.count
        }
        fatalError("unknown collectionView")
@@ -384,7 +394,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
             }
             
             return cell
-        } else if collectionView == _entityOrderCollectionView {
+        } else if collectionView === _entityOrderCollectionView {
             guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "EntityOrderCell", for: indexPath) as? EntityOrderCell else {
                 fatalError("wrong type for EntityOrderCell")
             }
@@ -399,10 +409,48 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
         if collectionView === _collectionView {
             return CGSize(width: 182, height: 330)
-        } else if collectionView == _entityOrderCollectionView {
+        } else if collectionView === _entityOrderCollectionView {
             return CGSize(width: 64, height: 64)
         }
         fatalError("unknown collectionView")
+    }
+    
+    // MARK: - CollectionView drag drop (for ordered entities only)
+    
+    func collectionView(_ collectionView: UICollectionView, itemsForBeginning session: UIDragSession, at indexPath: IndexPath) -> [UIDragItem] {
+        guard collectionView === _entityOrderCollectionView else { return [] }
+        let item = orderedEntities[indexPath.row]
+        let itemProvider = NSItemProvider(object: item.imageName as NSString)
+        let dragItem = UIDragItem(itemProvider: itemProvider)
+        dragItem.localObject = item
+        return [dragItem]
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, dropSessionDidUpdate session: UIDropSession, withDestinationIndexPath destinationIndexPath: IndexPath?) -> UICollectionViewDropProposal {
+        return UICollectionViewDropProposal(operation: .move, intent: .insertAtDestinationIndexPath)
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, performDropWith coordinator: UICollectionViewDropCoordinator) {
+        let destinationIndexPath: IndexPath
+        if let indexPath = coordinator.destinationIndexPath {
+            destinationIndexPath = indexPath
+        } else {
+            let rowCount = collectionView.numberOfItems(inSection: 0)
+            destinationIndexPath = IndexPath(item: rowCount - 1, section: 0)
+        }
+        
+        if coordinator.proposal.operation == .move {
+            if let item = coordinator.items.first, let sourceIndexPath = item.sourceIndexPath {
+                collectionView.performBatchUpdates({
+                    let x = orderedEntities.remove(at: sourceIndexPath.row)
+                    orderedEntities.insert(x, at: destinationIndexPath.row)
+                    
+                    collectionView.deleteItems(at: [sourceIndexPath])
+                    collectionView.insertItems(at: [destinationIndexPath])
+                }, completion: nil)
+                coordinator.drop(item.dragItem, toItemAt: destinationIndexPath)
+            }
+        }
     }
     
     
