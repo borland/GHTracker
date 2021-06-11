@@ -150,7 +150,7 @@ class CharacterState {
         
         let stats = environment.monsterDb
             .find(name: name)
-            .initialStats(rank: rank, gameLevel: environment.gameLevel, gamePlayerCount: environment.gamePlayerCount)!
+            .initialStats(rank: rank, gameLevel: environment.gameLevel, gamePlayerCount: environment.gamePlayerClasses.count)!
         
         health = stats.health
         effects = []
@@ -234,12 +234,12 @@ struct CharacterEffect : Codable {
 class GameEnvironment {
     let monsterDb: MonsterDb
     let gameLevel: Int
-    let gamePlayerCount: Int
+    let gamePlayerClasses: [String]
     
-    init(monsterDb: MonsterDb, gameLevel: Int, gamePlayerCount: Int) {
+    init(monsterDb: MonsterDb, gameLevel: Int, gamePlayerClasses: [String]) {
         self.monsterDb = monsterDb
         self.gameLevel = gameLevel
-        self.gamePlayerCount = gamePlayerCount
+        self.gamePlayerClasses = gamePlayerClasses
     }
 }
 

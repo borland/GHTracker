@@ -208,5 +208,38 @@ class MonsterDb: Decodable {
     }
 
     struct FileNotFoundError : Error {}
+}
 
+enum PlayerClassType {
+    case starting, unlockable
+}
+
+struct PlayerClassDefinition {
+    let key: String
+    let displayName: String
+    let type: PlayerClassType
+    let color: UIColor
+    
+    static let all: [PlayerClassDefinition] = [
+        .init(key: "player-brute", displayName: "Brute", type: .starting, color: UIColor(hex: 0x4E7EC1)),
+        .init(key: "player-cragheart", displayName: "Cragheart", type: .starting, color: UIColor(hex: 0x899538)),
+        .init(key: "player-mindthief", displayName: "Mindthief", type: .starting, color: UIColor(hex: 0x647C9D)),
+        .init(key: "player-scoundrel", displayName: "Scoundrel", type: .starting, color: UIColor(hex: 0xA5D167)),
+        .init(key: "player-spellweaver", displayName: "Spellweaver", type: .starting, color: UIColor(hex: 0xB578B3)),
+        .init(key: "player-tinkerer", displayName: "Tinkerer", type: .starting, color: UIColor(hex: 0xC5B58D)),
+    ]
+    
+    static let lookup: [String: PlayerClassDefinition] = all.reduce(into: [:]) { dict, def in
+        dict[def.key] = def
+    }
+}
+
+extension UIColor {
+    convenience init(hex: Int) {
+        self.init(
+            red: CGFloat((hex & 0xff0000) >> 16) / 255.0,
+            green: CGFloat((hex & 0x00ff00) >> 8) / 255.0,
+            blue: CGFloat((hex & 0x0000ff) >> 0) / 255.0,
+            alpha: 1)
+    }
 }

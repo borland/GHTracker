@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="17701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
     <device id="ipad9_7" orientation="portrait" layout="fullscreen" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17703"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="collection view cell content view" minToolsVersion="11.0"/>
@@ -256,10 +256,10 @@
                                                     </userDefinedRuntimeAttributes>
                                                 </view>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ZwT-qc-8QU" customClass="RoundedCornerView" customModule="GHTracker" customModuleProvider="target">
-                                                    <rect key="frame" x="4" y="8" width="32.5" height="32.5"/>
+                                                    <rect key="frame" x="4" y="8" width="29" height="29"/>
                                                     <subviews>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="8" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Y5n-3M-jQv" userLabel="CharacterNumber">
-                                                            <rect key="frame" x="6" y="6" width="20.5" height="20.5"/>
+                                                            <rect key="frame" x="6" y="6" width="17" height="17"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" secondItem="Y5n-3M-jQv" secondAttribute="height" multiplier="1:1" id="7bc-56-pls"/>
                                                             </constraints>
@@ -329,7 +329,7 @@
                                             <nil key="highlightedColor"/>
                                         </label>
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gnw-4Y-d8A">
-                                            <rect key="frame" x="684" y="8" width="68" height="33"/>
+                                            <rect key="frame" x="694" y="8" width="58" height="29"/>
                                             <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
                                             <state key="normal" title="End Turn"/>
                                             <connections>
@@ -364,7 +364,7 @@
                                 </connections>
                             </collectionView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Rfs-8u-mnJ">
-                                <rect key="frame" x="669" y="69.5" width="83" height="33"/>
+                                <rect key="frame" x="669" y="71.5" width="83" height="29"/>
                                 <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
                                 <state key="normal" title="End Round"/>
                                 <connections>
@@ -465,17 +465,17 @@
                         <rect key="frame" x="0.0" y="0.0" width="704" height="984"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="udE-mR-Ifl">
-                                <rect key="frame" x="52.5" y="264" width="599" height="512"/>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="udE-mR-Ifl" userLabel="Wrapper View">
+                                <rect key="frame" x="40" y="96" width="624" height="848"/>
                                 <subviews>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Number of Players" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="YKJ-p2-uHO">
-                                        <rect key="frame" x="0.0" y="0.0" width="599" height="41"/>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="1000" text="Number of Players" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="YKJ-p2-uHO">
+                                        <rect key="frame" x="0.0" y="0.0" width="624" height="37"/>
                                         <fontDescription key="fontDescription" style="UICTFontTextStyleTitle0"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="3" translatesAutoresizingMaskIntoConstraints="NO" id="jq9-sh-3Tq">
-                                        <rect key="frame" x="0.0" y="61" width="599" height="45"/>
+                                        <rect key="frame" x="0.0" y="45" width="624" height="45"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="44" id="rXp-bT-UOu"/>
                                         </constraints>
@@ -485,15 +485,66 @@
                                             <segment title="Three"/>
                                             <segment title="Four"/>
                                         </segments>
+                                        <connections>
+                                            <action selector="playerCountChanged:" destination="bN9-hh-v9a" eventType="valueChanged" id="pkE-aX-z4P"/>
+                                        </connections>
                                     </segmentedControl>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Characters" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KPh-vG-g6V">
+                                        <rect key="frame" x="0.0" y="97" width="624" height="23"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleTitle2"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="2yb-u9-fJk" userLabel="Character Icons">
+                                        <rect key="frame" x="0.0" y="128" width="624" height="80"/>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="80" id="E4a-W2-JLl"/>
+                                        </constraints>
+                                        <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="WoR-tw-bQE">
+                                            <size key="itemSize" width="80" height="80"/>
+                                            <size key="estimatedItemSize" width="80" height="80"/>
+                                            <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                            <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                            <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                        </collectionViewFlowLayout>
+                                        <cells>
+                                            <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="playerClassCell" id="JIN-BE-zZQ" customClass="NewGamePlayerClassCell" customModule="GHTracker" customModuleProvider="target">
+                                                <rect key="frame" x="0.0" y="0.0" width="80" height="80"/>
+                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="coO-ID-as9">
+                                                    <rect key="frame" x="0.0" y="0.0" width="80" height="80"/>
+                                                    <autoresizingMask key="autoresizingMask"/>
+                                                    <subviews>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="KXe-3s-OWy">
+                                                            <rect key="frame" x="8" y="8" width="64" height="64"/>
+                                                        </imageView>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstAttribute="trailing" secondItem="KXe-3s-OWy" secondAttribute="trailing" constant="8" id="ELU-VR-saS"/>
+                                                        <constraint firstAttribute="bottom" secondItem="KXe-3s-OWy" secondAttribute="bottom" constant="8" id="XlP-Rw-TZ1"/>
+                                                        <constraint firstItem="KXe-3s-OWy" firstAttribute="top" secondItem="coO-ID-as9" secondAttribute="top" constant="8" id="vcI-uf-ob5"/>
+                                                        <constraint firstItem="KXe-3s-OWy" firstAttribute="leading" secondItem="coO-ID-as9" secondAttribute="leading" constant="8" id="wNR-6r-rZi"/>
+                                                    </constraints>
+                                                </collectionViewCellContentView>
+                                                <connections>
+                                                    <outlet property="_imageView" destination="KXe-3s-OWy" id="098-BN-Xdn"/>
+                                                </connections>
+                                            </collectionViewCell>
+                                        </cells>
+                                        <connections>
+                                            <outlet property="dataSource" destination="bN9-hh-v9a" id="oQs-9Z-1eb"/>
+                                            <outlet property="delegate" destination="bN9-hh-v9a" id="7GT-By-qpF"/>
+                                        </connections>
+                                    </collectionView>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Game Level" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="AZo-W6-Tnu">
-                                        <rect key="frame" x="0.0" y="165" width="599" height="41"/>
+                                        <rect key="frame" x="0.0" y="238" width="624" height="37"/>
                                         <fontDescription key="fontDescription" style="UICTFontTextStyleTitle0"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
-                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="lv7-xX-Ubd">
-                                        <rect key="frame" x="0.0" y="226" width="599" height="45"/>
+                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="1" translatesAutoresizingMaskIntoConstraints="NO" id="lv7-xX-Ubd">
+                                        <rect key="frame" x="0.0" y="295" width="624" height="45"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="44" id="2Pr-BP-vUR"/>
                                         </constraints>
@@ -509,7 +560,7 @@
                                         </segments>
                                     </segmentedControl>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tw9-Yk-SzO">
-                                        <rect key="frame" x="0.0" y="330" width="599" height="53"/>
+                                        <rect key="frame" x="0.0" y="695.5" width="624" height="49"/>
                                         <fontDescription key="fontDescription" style="UICTFontTextStyleTitle0"/>
                                         <state key="normal" title="Start Game"/>
                                         <connections>
@@ -517,7 +568,7 @@
                                         </connections>
                                     </button>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Note: Starting a new game will wipe any existing game. There will be no way to recover it!" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="x2x-FL-HAV">
-                                        <rect key="frame" x="0.0" y="433" width="599" height="42.5"/>
+                                        <rect key="frame" x="0.0" y="794.5" width="624" height="17"/>
                                         <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
@@ -526,6 +577,7 @@
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
                                     <constraint firstItem="lv7-xX-Ubd" firstAttribute="trailing" secondItem="AZo-W6-Tnu" secondAttribute="trailing" id="1WH-fK-BOi"/>
+                                    <constraint firstItem="KPh-vG-g6V" firstAttribute="top" secondItem="jq9-sh-3Tq" secondAttribute="bottom" constant="8" id="2Zg-K3-4hd"/>
                                     <constraint firstItem="jq9-sh-3Tq" firstAttribute="trailing" secondItem="YKJ-p2-uHO" secondAttribute="trailing" id="Aea-j7-RMZ"/>
                                     <constraint firstAttribute="bottom" secondItem="x2x-FL-HAV" secondAttribute="bottom" constant="36.5" id="Dw1-Ye-exU"/>
                                     <constraint firstItem="jq9-sh-3Tq" firstAttribute="leading" secondItem="YKJ-p2-uHO" secondAttribute="leading" id="HFR-Su-5hK"/>
@@ -533,16 +585,20 @@
                                     <constraint firstItem="AZo-W6-Tnu" firstAttribute="trailing" secondItem="YKJ-p2-uHO" secondAttribute="trailing" id="LOJ-jF-bfr"/>
                                     <constraint firstItem="YKJ-p2-uHO" firstAttribute="top" secondItem="udE-mR-Ifl" secondAttribute="top" id="MVF-tc-Th9"/>
                                     <constraint firstItem="x2x-FL-HAV" firstAttribute="trailing" secondItem="YKJ-p2-uHO" secondAttribute="trailing" id="MqA-nI-PIM"/>
+                                    <constraint firstItem="2yb-u9-fJk" firstAttribute="top" secondItem="KPh-vG-g6V" secondAttribute="bottom" constant="8" id="Ni2-Aa-DX9"/>
                                     <constraint firstAttribute="trailing" secondItem="YKJ-p2-uHO" secondAttribute="trailing" id="TiE-6Q-699"/>
                                     <constraint firstItem="tw9-Yk-SzO" firstAttribute="leading" secondItem="YKJ-p2-uHO" secondAttribute="leading" id="UUN-1i-2cM"/>
-                                    <constraint firstItem="tw9-Yk-SzO" firstAttribute="top" secondItem="lv7-xX-Ubd" secondAttribute="bottom" constant="60" id="WSe-nu-2KK"/>
+                                    <constraint firstItem="KPh-vG-g6V" firstAttribute="trailing" secondItem="jq9-sh-3Tq" secondAttribute="trailing" id="WFT-2I-ypI"/>
+                                    <constraint firstItem="2yb-u9-fJk" firstAttribute="leading" secondItem="KPh-vG-g6V" secondAttribute="leading" id="X9y-27-07P"/>
                                     <constraint firstItem="YKJ-p2-uHO" firstAttribute="leading" secondItem="udE-mR-Ifl" secondAttribute="leading" id="YVB-51-9Gd"/>
+                                    <constraint firstItem="KPh-vG-g6V" firstAttribute="leading" secondItem="jq9-sh-3Tq" secondAttribute="leading" id="bip-ry-kKv"/>
                                     <constraint firstItem="AZo-W6-Tnu" firstAttribute="leading" secondItem="YKJ-p2-uHO" secondAttribute="leading" id="gwb-iX-2e6"/>
                                     <constraint firstItem="tw9-Yk-SzO" firstAttribute="trailing" secondItem="YKJ-p2-uHO" secondAttribute="trailing" id="hYQ-iU-1cK"/>
                                     <constraint firstItem="x2x-FL-HAV" firstAttribute="leading" secondItem="YKJ-p2-uHO" secondAttribute="leading" id="mmF-zy-Yim"/>
-                                    <constraint firstItem="jq9-sh-3Tq" firstAttribute="top" secondItem="YKJ-p2-uHO" secondAttribute="bottom" constant="20" id="pmi-jF-Hxu"/>
+                                    <constraint firstItem="AZo-W6-Tnu" firstAttribute="top" secondItem="2yb-u9-fJk" secondAttribute="bottom" constant="30" id="pTp-BX-7hW"/>
+                                    <constraint firstItem="jq9-sh-3Tq" firstAttribute="top" secondItem="YKJ-p2-uHO" secondAttribute="bottom" constant="8" id="pmi-jF-Hxu"/>
+                                    <constraint firstItem="2yb-u9-fJk" firstAttribute="trailing" secondItem="KPh-vG-g6V" secondAttribute="trailing" id="qLh-LL-gNd"/>
                                     <constraint firstItem="x2x-FL-HAV" firstAttribute="top" secondItem="tw9-Yk-SzO" secondAttribute="bottom" constant="50" id="sbc-OI-zi4"/>
-                                    <constraint firstItem="AZo-W6-Tnu" firstAttribute="top" secondItem="jq9-sh-3Tq" secondAttribute="bottom" constant="60" id="tuN-VJ-0NY"/>
                                     <constraint firstItem="lv7-xX-Ubd" firstAttribute="top" secondItem="AZo-W6-Tnu" secondAttribute="bottom" constant="20" id="wjO-ji-uJs"/>
                                 </constraints>
                             </view>
@@ -550,12 +606,10 @@
                         <viewLayoutGuide key="safeArea" id="8Jc-8W-Fgp"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="udE-mR-Ifl" firstAttribute="top" relation="greaterThanOrEqual" secondItem="8Jc-8W-Fgp" secondAttribute="top" constant="40" id="44v-YM-0VX"/>
-                            <constraint firstItem="udE-mR-Ifl" firstAttribute="centerX" secondItem="8Jc-8W-Fgp" secondAttribute="centerX" id="JAk-aP-0fj"/>
-                            <constraint firstItem="udE-mR-Ifl" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="8Jc-8W-Fgp" secondAttribute="leading" constant="40" id="Oe0-jS-raW"/>
-                            <constraint firstItem="8Jc-8W-Fgp" firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="udE-mR-Ifl" secondAttribute="trailing" constant="40" id="f6m-BY-Tlf"/>
-                            <constraint firstItem="8Jc-8W-Fgp" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="udE-mR-Ifl" secondAttribute="bottom" constant="40" id="lnP-iB-V4p"/>
-                            <constraint firstItem="udE-mR-Ifl" firstAttribute="centerY" secondItem="8Jc-8W-Fgp" secondAttribute="centerY" id="uiC-jG-gyO"/>
+                            <constraint firstItem="udE-mR-Ifl" firstAttribute="top" secondItem="8Jc-8W-Fgp" secondAttribute="top" constant="40" id="44v-YM-0VX"/>
+                            <constraint firstItem="udE-mR-Ifl" firstAttribute="leading" secondItem="8Jc-8W-Fgp" secondAttribute="leading" constant="40" id="Oe0-jS-raW"/>
+                            <constraint firstItem="8Jc-8W-Fgp" firstAttribute="trailing" secondItem="udE-mR-Ifl" secondAttribute="trailing" constant="40" id="f6m-BY-Tlf"/>
+                            <constraint firstItem="8Jc-8W-Fgp" firstAttribute="bottom" secondItem="udE-mR-Ifl" secondAttribute="bottom" constant="40" id="lnP-iB-V4p"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="New Game..." id="kXb-t2-B2d">
@@ -568,11 +622,68 @@
                     <connections>
                         <outlet property="_gameLevelControl" destination="lv7-xX-Ubd" id="KSa-RB-VhI"/>
                         <outlet property="_playerCountControl" destination="jq9-sh-3Tq" id="HYw-v7-g9A"/>
+                        <outlet property="_playerIconCollectionView" destination="2yb-u9-fJk" id="bM4-pp-0f7"/>
+                        <segue destination="InD-pZ-PhQ" kind="presentation" identifier="selectPlayerClass" id="DqY-fN-CwI"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="hBg-tX-Zdb" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="892.96875" y="815.625"/>
+        </scene>
+        <!--Select Player Class Table View Controller-->
+        <scene sceneID="zkD-Zc-0eR">
+            <objects>
+                <tableViewController id="InD-pZ-PhQ" customClass="SelectPlayerClassTableViewController" customModule="GHTracker" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="72" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" id="fcH-71-aU5">
+                        <rect key="frame" x="0.0" y="0.0" width="540" height="620"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="selectPlayerClassCell" id="eeF-l0-51E" customClass="SelectPlayerClassCell" customModule="GHTracker" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="24.5" width="540" height="72"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="eeF-l0-51E" id="7KJ-GG-8YM">
+                                    <rect key="frame" x="0.0" y="0.0" width="540" height="72"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="I0P-AB-Wax">
+                                            <rect key="frame" x="8" y="8" width="56" height="56"/>
+                                            <constraints>
+                                                <constraint firstAttribute="width" secondItem="I0P-AB-Wax" secondAttribute="height" id="gym-Zp-NrI"/>
+                                            </constraints>
+                                        </imageView>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lTh-ug-d0J">
+                                            <rect key="frame" x="72" y="25.5" width="448" height="21"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstAttribute="trailing" secondItem="lTh-ug-d0J" secondAttribute="trailing" constant="20" symbolic="YES" id="3AW-Yr-Ksm"/>
+                                        <constraint firstItem="I0P-AB-Wax" firstAttribute="leading" secondItem="7KJ-GG-8YM" secondAttribute="leading" constant="8" id="8c6-rE-9Gb"/>
+                                        <constraint firstItem="I0P-AB-Wax" firstAttribute="top" secondItem="7KJ-GG-8YM" secondAttribute="top" constant="8" id="Ioy-OJ-J8f"/>
+                                        <constraint firstItem="lTh-ug-d0J" firstAttribute="leading" secondItem="I0P-AB-Wax" secondAttribute="trailing" constant="8" symbolic="YES" id="JNV-ue-Hrp"/>
+                                        <constraint firstAttribute="bottom" secondItem="I0P-AB-Wax" secondAttribute="bottom" constant="8" id="XXe-D4-3XW"/>
+                                        <constraint firstItem="lTh-ug-d0J" firstAttribute="centerY" secondItem="7KJ-GG-8YM" secondAttribute="centerY" id="heh-4A-E0W"/>
+                                    </constraints>
+                                </tableViewCellContentView>
+                                <connections>
+                                    <outlet property="_imageView" destination="I0P-AB-Wax" id="2eu-8B-yXd"/>
+                                    <outlet property="_label" destination="lTh-ug-d0J" id="dzH-K5-K4C"/>
+                                </connections>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="InD-pZ-PhQ" id="b5y-vb-pbl"/>
+                            <outlet property="delegate" destination="InD-pZ-PhQ" id="2dk-M4-g9o"/>
+                        </connections>
+                    </tableView>
+                    <modalFormSheetSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="TrU-b2-lQj" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1567" y="830"/>
         </scene>
         <!--Add Character Table View Controller-->
         <scene sceneID="3sS-u4-vNt">
@@ -584,7 +695,7 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <prototypes>
                             <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="AddCharacterCell" id="Qcr-IQ-OPZ" customClass="AddCharacterCell" customModule="GHTracker" customModuleProvider="target">
-                                <rect key="frame" x="0.0" y="28" width="320" height="54.5"/>
+                                <rect key="frame" x="0.0" y="24.5" width="320" height="54.5"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Qcr-IQ-OPZ" id="VJg-hC-pfd">
                                     <rect key="frame" x="0.0" y="0.0" width="320" height="54.5"/>
@@ -650,7 +761,7 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <prototypes>
                             <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="AddCharacterRankAndNumberCell" id="vmD-3s-UPw" customClass="AddCharacterRankAndNumberCell" customModule="GHTracker" customModuleProvider="target">
-                                <rect key="frame" x="0.0" y="28" width="320" height="52.5"/>
+                                <rect key="frame" x="0.0" y="24.5" width="320" height="52.5"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="vmD-3s-UPw" id="DiD-5m-0Co">
                                     <rect key="frame" x="0.0" y="0.0" width="320" height="52.5"/>
@@ -715,14 +826,14 @@
                                 </connections>
                             </tableViewCell>
                             <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="AddCharacterSummonTypeCell" id="tAh-jP-MMD" customClass="AddCharacterSummonTypeCell" customModule="GHTracker" customModuleProvider="target">
-                                <rect key="frame" x="0.0" y="80.5" width="320" height="43.5"/>
+                                <rect key="frame" x="0.0" y="77" width="320" height="43.5"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="tAh-jP-MMD" id="9ej-f8-NLW">
                                     <rect key="frame" x="0.0" y="0.0" width="320" height="43.5"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                     <subviews>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Summoned" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hWX-CF-cpp">
-                                            <rect key="frame" x="24" y="8" width="87.5" height="27.5"/>
+                                            <rect key="frame" x="24" y="8" width="73.5" height="27.5"/>
                                             <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
                                             <nil key="textColor"/>
                                             <nil key="highlightedColor"/>
@@ -773,7 +884,7 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <prototypes>
                             <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="CharacterSearchResultCell" id="P42-fy-t3s">
-                                <rect key="frame" x="0.0" y="28" width="768" height="43.5"/>
+                                <rect key="frame" x="0.0" y="24.5" width="768" height="43.5"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="P42-fy-t3s" id="F9q-VC-wXU">
                                     <rect key="frame" x="0.0" y="0.0" width="768" height="43.5"/>
@@ -810,7 +921,7 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="hMR-gt-rxl" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="966.40625" y="118.94531249999999"/>
+            <point key="canvasLocation" x="938" y="105"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="VO7-IR-MwD">

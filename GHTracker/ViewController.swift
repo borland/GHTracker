@@ -22,7 +22,7 @@ class CharacterGroup {
     }
 }
 
-protocol AddCharacterDelegate : class {
+protocol AddCharacterDelegate : AnyObject {
     func addCharacters(name: String, _ args: [AddCharacterInfo])
 }
 
@@ -97,7 +97,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         
         if let restoredState = ioQueue.sync(execute: { loadGameState(monsterDb: monsterDb) }) {
             let env = restoredState.environment
-            _navigationBar.topItem?.title = "\(env.gamePlayerCount) Players, Game Level \(env.gameLevel)"
+            _navigationBar.topItem?.title = "\(env.gamePlayerClasses.count) Players, Game Level \(env.gameLevel)"
             state = restoredState
         } else {
             state = nil
@@ -165,17 +165,17 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         }
     }
     
-    func onNewGame(gameLevel: Int, gamePlayerCount: Int) {
+    func onNewGame(gameLevel: Int, gamePlayerClasses: [String]) {
         // assigning gameState will save so there's no going back
-        _navigationBar.topItem?.title = "\(gamePlayerCount) Players, Game Level \(gameLevel)"
+        _navigationBar.topItem?.title = "\(gamePlayerClasses.count) Players, Game Level \(gameLevel)"
         self.gameState = GameState(
-            environment: GameEnvironment(monsterDb: monsterDb, gameLevel: gameLevel, gamePlayerCount: gamePlayerCount))
+            environment: GameEnvironment(monsterDb: monsterDb, gameLevel: gameLevel, gamePlayerClasses: gamePlayerClasses))
     }
     
     struct SerializedGameState : Codable {
         // can't serialize the monster DB reference
         let gameLevel: Int
-        let gamePlayerCount: Int
+        let gamePlayerClasses: [String]
         let history: [GameCommand]
     }
     
@@ -191,7 +191,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
             let data = try Data(contentsOf: jf)
             let s = try JSONDecoder().decode(SerializedGameState.self, from: data)
             
-            let env = GameEnvironment(monsterDb: monsterDb, gameLevel: s.gameLevel, gamePlayerCount: s.gamePlayerCount)
+            let env = GameEnvironment(monsterDb: monsterDb, gameLevel: s.gameLevel, gamePlayerClasses: s.gamePlayerClasses)
             var gs = GameState(environment: env)
             for h in s.history {
                 gs = gs.apply(h)
@@ -210,7 +210,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         if let gs = gameState {
             let s = SerializedGameState(
                 gameLevel: gs.environment.gameLevel,
-                gamePlayerCount: gs.environment.gamePlayerCount,
+                gamePlayerClasses: gs.environment.gamePlayerClasses,
                 history: gs.history)
             
             do {
@@ -487,10 +487,10 @@ class SectionHeader: UICollectionReusableView {
         }
         
         // draw the info icons (move/range/etc)
-        if let stats = characterSet.template.initialStats(rank: .normal, gameLevel: environment.gameLevel, gamePlayerCount: environment.gamePlayerCount) {
+        if let stats = characterSet.template.initialStats(rank: .normal, gameLevel: environment.gameLevel, gamePlayerCount: environment.gamePlayerClasses.count) {
             addStats(stats, color: .black)
         }
-        if let stats = characterSet.template.initialStats(rank: .elite, gameLevel: environment.gameLevel, gamePlayerCount: environment.gamePlayerCount) {
+        if let stats = characterSet.template.initialStats(rank: .elite, gameLevel: environment.gameLevel, gamePlayerCount: environment.gamePlayerClasses.count) {
             addStats(stats, color: UIColor(named: "EliteColor")!)
         }
     }

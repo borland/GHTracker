@@ -16,6 +16,7 @@
 		D33ECAC725E08E03004FDDEE /* RoundedCornerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D33ECAC625E08E03004FDDEE /* RoundedCornerView.swift */; };
 		D33ECACC25E0911D004FDDEE /* CharacterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D33ECACB25E0911D004FDDEE /* CharacterView.swift */; };
 		D33ECACF25E0929C004FDDEE /* Art.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D33ECACE25E0929C004FDDEE /* Art.xcassets */; };
+		D34EDA40267308D2000C90EC /* SelectPlayerClassTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D34EDA3F267308D2000C90EC /* SelectPlayerClassTableViewController.swift */; };
 		D3538E3125F8D7D300C1717F /* NewGameViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3538E3025F8D7D300C1717F /* NewGameViewController.swift */; };
 		D37CC7CB25F4511000385A75 /* AddCharacterViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D37CC7CA25F4511000385A75 /* AddCharacterViewController.swift */; };
 		D395C22E25E1E4E000ED97EB /* MonsterDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = D395C22D25E1E4E000ED97EB /* MonsterDatabase.swift */; };
@@ -36,6 +37,7 @@
 		D33ECAC625E08E03004FDDEE /* RoundedCornerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundedCornerView.swift; sourceTree = "<group>"; };
 		D33ECACB25E0911D004FDDEE /* CharacterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterView.swift; sourceTree = "<group>"; };
 		D33ECACE25E0929C004FDDEE /* Art.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Art.xcassets; sourceTree = "<group>"; };
+		D34EDA3F267308D2000C90EC /* SelectPlayerClassTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectPlayerClassTableViewController.swift; sourceTree = "<group>"; };
 		D3538E3025F8D7D300C1717F /* NewGameViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewGameViewController.swift; sourceTree = "<group>"; };
 		D37CC7CA25F4511000385A75 /* AddCharacterViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddCharacterViewController.swift; sourceTree = "<group>"; };
 		D395C22D25E1E4E000ED97EB /* MonsterDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonsterDatabase.swift; sourceTree = "<group>"; };
@@ -89,6 +91,7 @@
 				D37CC7CA25F4511000385A75 /* AddCharacterViewController.swift */,
 				D3B361E625F7764F0039DBAB /* GameTracker.swift */,
 				D3538E3025F8D7D300C1717F /* NewGameViewController.swift */,
+				D34EDA3F267308D2000C90EC /* SelectPlayerClassTableViewController.swift */,
 			);
 			path = GHTracker;
 			sourceTree = "<group>";
@@ -174,6 +177,7 @@
 			files = (
 				D37CC7CB25F4511000385A75 /* AddCharacterViewController.swift in Sources */,
 				D3538E3125F8D7D300C1717F /* NewGameViewController.swift in Sources */,
+				D34EDA40267308D2000C90EC /* SelectPlayerClassTableViewController.swift in Sources */,
 				D395C22E25E1E4E000ED97EB /* MonsterDatabase.swift in Sources */,
 				D33ECAB225E08C6C004FDDEE /* ViewController.swift in Sources */,
 				D33ECAAE25E08C6C004FDDEE /* AppDelegate.swift in Sources */,
