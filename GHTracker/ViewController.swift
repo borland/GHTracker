@@ -66,6 +66,8 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     @IBOutlet weak var _elementDark: ElementImageView!
     @IBOutlet weak var _elementEarth: ElementImageView!
     
+    @IBOutlet weak var _entityOrderCollectionView: UICollectionView!
+    
     let ioQueue = DispatchQueue(label: "ioQueue")
     
     var gameState: GameState? = nil {
@@ -81,7 +83,12 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
             }
         }
     }
+    // all the monsters
     var activeGroups: [CharacterGroup] = []
+    
+    // the bottom toolbar with draggable order.
+    // gameState feeds into this with  gs.environment.gamePlayerClasses.count + activeGroups.count
+    var orderedEntities: [OrderedEntityInfo] = []
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -276,6 +283,32 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         }
         
         _killCountLabel.text = "Killed: \(gameState.killCount)"
+        
+        // bottom bar
+        if orderedEntities.count < gameState.environment.gamePlayerClasses.count {
+            // must be first load, ram all the player icons in
+            for p in gameState.environment.gamePlayerClasses {
+                guard let def = PlayerClassDefinition.lookup[p] else { continue }
+                orderedEntities.append(OrderedEntityInfo(imageName: def.key, color: def.color, kind: .player))
+            }
+            _entityOrderCollectionView.insertItems(at: (0..<gameState.environment.gamePlayerClasses.count).map { i in IndexPath(row: i, section: 0)})
+        }
+
+        // add any new groups to orderedEntities
+        for g in groups {
+            if !orderedEntities.contains(where: { oie in oie.imageName == g.name }) {
+                // we haven't seen this before
+                orderedEntities.append(OrderedEntityInfo(imageName: g.name, color: .black, kind: .monster))
+                _entityOrderCollectionView.insertItems(at: [IndexPath(row: orderedEntities.count-1, section: 0)])
+            }
+        }
+        // remove any monsters that may now be killed
+        for e in orderedEntities.filter({ fe in fe.kind == .monster }) {
+            if !groups.contains(where: {g in g.name == e.imageName}) {
+                orderedEntities.removeAll(where: {ee in e.imageName == ee.imageName})
+                _entityOrderCollectionView.reloadData()
+            }
+        }
     }
     
     func clearUi() {
@@ -304,44 +337,72 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     // MARK: - CollectionView processing
 
     func collectionView(_ collectionView: UICollectionView, viewForSupplementaryElementOfKind kind: String, at indexPath: IndexPath) -> UICollectionReusableView {
-        guard let sectionHeader = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withReuseIdentifier: "SectionHeader", for: indexPath) as? SectionHeader else {
+        if collectionView === _collectionView {
+            guard let sectionHeader = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withReuseIdentifier: "SectionHeader", for: indexPath) as? SectionHeader else {
+                return UICollectionReusableView()
+            }
+            guard let environment = gameState?.environment else { fatalError("how are we rendering anything with no current gamestate?" ) }
+            
+            let cs = activeGroups[indexPath.section]
+            sectionHeader.attach(characterSet: cs, environment: environment, subscriber: doEndOfTurn)
+            return sectionHeader
+        } else {
             return UICollectionReusableView()
         }
-        guard let environment = gameState?.environment else { fatalError("how are we rendering anything with no current gamestate?" ) }
-        
-        let cs = activeGroups[indexPath.section]
-        sectionHeader.attach(characterSet: cs, environment: environment, subscriber: doEndOfTurn)
-        return sectionHeader
     }
     
     func numberOfSections(in collectionView: UICollectionView) -> Int {
-        activeGroups.count
+        if collectionView === _collectionView {
+            return activeGroups.count
+        } else if collectionView == _entityOrderCollectionView {
+            return 1
+        }
+        fatalError("unknown collectionView")
     }
     
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        activeGroups[section].characters.count
+        if collectionView === _collectionView {
+            return activeGroups[section].characters.count
+        } else if collectionView == _entityOrderCollectionView {
+            return orderedEntities.count
+       }
+       fatalError("unknown collectionView")
     }
-        
+    
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "CharacterCell", for: indexPath) as? CharacterCell else {
-            fatalError("wrong type for CharacterCell")
+        if collectionView === _collectionView {
+            guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "CharacterCell", for: indexPath) as? CharacterCell else {
+                fatalError("wrong type for CharacterCell")
+            }
+            
+            let acs = activeGroups[indexPath.section]
+            let c = acs.characters[indexPath.row]
+            
+            cell.attach(character: c) { command in
+                guard let gs = self.gameState else { return }
+                self.gameState = gs.apply(command)
+            }
+            
+            return cell
+        } else if collectionView == _entityOrderCollectionView {
+            guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "EntityOrderCell", for: indexPath) as? EntityOrderCell else {
+                fatalError("wrong type for EntityOrderCell")
+            }
+            cell.setInfo(orderedEntities[indexPath.row])
+            return cell
         }
-        
-        let acs = activeGroups[indexPath.section]
-        let c = acs.characters[indexPath.row]
-        
-        cell.attach(character: c) { command in
-            guard let gs = self.gameState else { return }
-            self.gameState = gs.apply(command)
-        }
-        
-        return cell
+        fatalError("unknown collectionView")
     }
     
     // MARK: - CollectionView layout
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
-        return CGSize(width: 182, height: 330)
+        if collectionView === _collectionView {
+            return CGSize(width: 182, height: 330)
+        } else if collectionView == _entityOrderCollectionView {
+            return CGSize(width: 64, height: 64)
+        }
+        fatalError("unknown collectionView")
     }
     
     
@@ -645,4 +706,27 @@ class ElementImageView : UIImageView {
             self.image = UIImage(named: "\(baseImageName)-strong")
         }
     }
+}
+
+enum OrderedEntityKind {
+    case player, monster
+}
+
+struct OrderedEntityInfo {
+    let imageName: String
+    let color: UIColor
+    let kind: OrderedEntityKind
+}
+
+class EntityOrderCell : UICollectionViewCell {
+    @IBOutlet private weak var _imageView: UIImageView!
+    
+    private(set) var info: OrderedEntityInfo?
+    
+    func setInfo(_ info: OrderedEntityInfo) {
+        self.info = info
+        _imageView.image = UIImage(named: info.imageName)
+        _imageView.tintColor = info.color
+    }
+    
 }
