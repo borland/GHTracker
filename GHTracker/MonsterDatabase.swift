@@ -221,12 +221,24 @@ struct PlayerClassDefinition {
     let color: UIColor
     
     static let all: [PlayerClassDefinition] = [
-        .init(key: "player-brute", displayName: "Brute", type: .starting, color: UIColor(hex: 0x4E7EC1)),
-        .init(key: "player-cragheart", displayName: "Cragheart", type: .starting, color: UIColor(hex: 0x899538)),
-        .init(key: "player-mindthief", displayName: "Mindthief", type: .starting, color: UIColor(hex: 0x647C9D)),
-        .init(key: "player-scoundrel", displayName: "Scoundrel", type: .starting, color: UIColor(hex: 0xA5D167)),
-        .init(key: "player-spellweaver", displayName: "Spellweaver", type: .starting, color: UIColor(hex: 0xB578B3)),
-        .init(key: "player-tinkerer", displayName: "Tinkerer", type: .starting, color: UIColor(hex: 0xC5B58D)),
+        .init(key: "player-brute", displayName: "Inox Brute", type: .starting, color: UIColor(hex: 0x4E7EC1)),
+        .init(key: "player-cragheart", displayName: "Savvas Cragheart", type: .starting, color: UIColor(hex: 0x899538)),
+        .init(key: "player-mindthief", displayName: "Vermling Mindthief", type: .starting, color: UIColor(hex: 0x647C9D)),
+        .init(key: "player-scoundrel", displayName: "Human Scoundrel", type: .starting, color: UIColor(hex: 0xA5D167)),
+        .init(key: "player-spellweaver", displayName: "Orchid Spellweaver", type: .starting, color: UIColor(hex: 0xB578B3)),
+        .init(key: "player-tinkerer", displayName: "Quatryl Tinkerer", type: .starting, color: UIColor(hex: 0xC5B58D)),
+        
+        .init(key: "player-beast-tyrant", displayName: "Vermling Beast Tyrant", type: .unlockable, color: UIColor(hex: 0xAD745C)),
+        .init(key: "player-doomstalker", displayName: "Orchid Doomstalker", type: .unlockable, color: UIColor(hex: 0x40C3F1)),
+        .init(key: "player-elementalist", displayName: "Savvas Elementalist", type: .unlockable, color: UIColor(hex: 0x9F9F9F)),
+        .init(key: "player-berserker", displayName: "Inox Berserker", type: .unlockable, color: UIColor(hex: 0xD14F4F)),
+        .init(key: "player-nightshroud", displayName: "Aesther Nightshroud", type: .unlockable, color: UIColor(hex: 0x9F9FCF)),
+        .init(key: "player-plagueherald", displayName: "Harrower Plagueherald", type: .unlockable, color: UIColor(hex: 0x74C7BB)),
+        .init(key: "player-quartermaster", displayName: "Valrath Quartermaster", type: .unlockable, color: UIColor(hex: 0xD98926)),
+        .init(key: "player-sawbones", displayName: "Human Sawbones", type: .unlockable, color: UIColor(hex: 0xDFDDCB)),
+        .init(key: "player-soothsinger", displayName: "Quatryl Soothsinger", type: .unlockable, color: UIColor(hex: 0xDF7E7A)),
+        .init(key: "player-summoner", displayName: "Aesther Summoner", type: .unlockable, color: UIColor(hex: 0xEB6EA3)),
+        .init(key: "player-sunkeeper", displayName: "Valrath Sunkeeper", type: .unlockable, color: UIColor(hex: 0xF3C338)),
     ]
     
     static let lookup: [String: PlayerClassDefinition] = all.reduce(into: [:]) { dict, def in

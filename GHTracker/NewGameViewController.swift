@@ -11,7 +11,7 @@ protocol NewGameDelegate : AnyObject {
     func onNewGame(gameLevel: Int, gamePlayerClasses: [String])
 }
 
-class NewGameViewController : UIViewController, UICollectionViewDataSource, UICollectionViewDelegate {
+class NewGameViewController : UIViewController, UICollectionViewDataSource, UICollectionViewDelegate, SelectPlayerClassDelegate {
     weak var delegate: NewGameDelegate?
     var playerClasses: [PlayerClassDefinition] = []
     
@@ -30,10 +30,7 @@ class NewGameViewController : UIViewController, UICollectionViewDataSource, UICo
     }
     
     @IBAction func didPressStartGame(_ sender: Any) {
-        let playerCount = _playerCountControl.selectedSegmentIndex + 1
         let gameLevel = _gameLevelControl.selectedSegmentIndex // starts from 0
-        
-        let playerClasses = (0..<playerCount).map{ _ in PlayerClassDefinition.all.first! }
         
         delegate?.onNewGame(gameLevel: gameLevel, gamePlayerClasses: playerClasses.map{ $0.key })
         dismiss(animated: true, completion: nil)
@@ -42,7 +39,7 @@ class NewGameViewController : UIViewController, UICollectionViewDataSource, UICo
     @IBAction func playerCountChanged(_ sender: Any) {
         let playerCount = _playerCountControl.selectedSegmentIndex + 1
         while playerClasses.count < playerCount {
-            playerClasses.append(PlayerClassDefinition.all.first!)
+            playerClasses.append(PlayerClassDefinition.all[playerClasses.count])
         }
         while playerClasses.count > playerCount {
             playerClasses.removeLast()
@@ -64,13 +61,35 @@ class NewGameViewController : UIViewController, UICollectionViewDataSource, UICo
         return cell
     }
     
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        guard let cell = collectionView.cellForItem(at: indexPath) else { return }
+        performSegue(withIdentifier: "selectPlayerClass", sender: (indexPath: indexPath, cell: cell))
+    }
+    
+    // nav
+    
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        guard let args = sender as? (indexPath: IndexPath, cell: UICollectionViewCell) else { return }
+        segue.destination.popoverPresentationController?.sourceView = args.cell
+
+        if let d = segue.destination as? SelectPlayerClassTableViewController {
+            d.playerIndexPath = args.indexPath
+            d.delegate = self
+        }
+    }
+    
+    func setPlayerClass(indexPath: IndexPath, definition: PlayerClassDefinition) {
+        // update
+        playerClasses[indexPath.row] = definition
+        _playerIconCollectionView.reloadItems(at: [indexPath])
+    }
 }
 
 class NewGamePlayerClassCell : UICollectionViewCell {
     @IBOutlet private weak var _imageView: UIImageView!
     
     func setPlayerClass(_ playerClass: PlayerClassDefinition) {
-        _imageView.image = UIImage(named: playerClass.key)
+        _imageView?.image = UIImage(named: playerClass.key)
         _imageView.tintColor = playerClass.color
     }
 }
