@@ -29,6 +29,19 @@ enum CharacterRank: String, Codable {
     case normal, elite
 }
 
+// for effects such as Muddle, Immobilize
+enum BiState : String, Codable {
+    case inert, strong
+    
+    func next(stopOnInert: Bool = false) -> Self {
+        switch self {
+        case .inert: return stopOnInert ? .inert : .strong
+        case .strong: return .inert
+        }
+    }
+}
+
+// for elements
 enum TriState : String, Codable {
     case inert, waning, strong
     
@@ -227,7 +240,7 @@ struct InfusedElement : Codable {
 
 struct CharacterEffect : Codable {
     let type: MonsterDb.MonsterAttribute
-    let state: TriState
+    let state: BiState
 }
 
 // things that never change for the duration of the game

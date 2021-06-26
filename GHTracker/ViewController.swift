@@ -35,8 +35,8 @@ func rotateEffects(_ effectTypes: [MonsterDb.MonsterAttribute], inCollection: [C
             let target = newEffects[targetIdx]
                     
             var nextState = target.state.next(stopOnInert: stopOnInert)
-            if (effectType == .poison || effectType == .wound) && nextState == .waning {
-                nextState = nextState.next(stopOnInert: stopOnInert) // poison and wound don't have waning
+            if (effectType == .poison || effectType == .wound) && stopOnInert {  // poison and wound don't go away on end of turn, only when you click them
+                nextState = nextState.next(stopOnInert: stopOnInert)
             }
             
             if nextState == .inert {
@@ -447,7 +447,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
             if let item = coordinator.items.first, let sourceIndexPath = item.sourceIndexPath {
                 collectionView.performBatchUpdates({
                     let x = orderedEntities.remove(at: sourceIndexPath.row)
-                    orderedEntities.insert(x, at: destinationIndexPath.row)
+                    orderedEntities.insert(x, at: min(orderedEntities.count, destinationIndexPath.row))
                     
                     collectionView.deleteItems(at: [sourceIndexPath])
                     collectionView.insertItems(at: [destinationIndexPath])
@@ -703,14 +703,14 @@ class CharacterCell : UICollectionViewCell {
         
         _healthLabel.text = "\(character.health) / \(character.maxHealth)"
         
-        var stun = TriState.inert
-        var disarm = TriState.inert
-        var immobilize = TriState.inert
-        var poison = TriState.inert
-        var wound = TriState.inert
-        var strengthen = TriState.inert
-        var muddle = TriState.inert
-        var invisibility = TriState.inert
+        var stun = BiState.inert
+        var disarm = BiState.inert
+        var immobilize = BiState.inert
+        var poison = BiState.inert
+        var wound = BiState.inert
+        var strengthen = BiState.inert
+        var muddle = BiState.inert
+        var invisibility = BiState.inert
         
         for effect in character.effects {
             switch effect.type {
@@ -754,6 +754,15 @@ class ElementImageView : UIImageView {
             self.image = UIImage(named: "\(baseImageName)-inert")
         case .waning:
             self.image = UIImage(named: "\(baseImageName)-waning")
+        case .strong:
+            self.image = UIImage(named: "\(baseImageName)-strong")
+        }
+    }
+    
+    func setState(_ state: BiState) {
+        switch state {
+        case .inert:
+            self.image = UIImage(named: "\(baseImageName)-inert")
         case .strong:
             self.image = UIImage(named: "\(baseImageName)-strong")
         }
