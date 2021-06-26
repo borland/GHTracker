@@ -363,6 +363,28 @@
                                     <outlet property="delegate" destination="BYZ-38-t0r" id="SLO-uk-fUQ"/>
                                 </connections>
                             </collectionView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="hla-hM-u84">
+                                <rect key="frame" x="0.0" y="122" width="768" height="838"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" usesAttributedText="YES" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pg4-om-r4b">
+                                        <rect key="frame" x="236" y="404.5" width="296.5" height="29"/>
+                                        <attributedString key="attributedText">
+                                            <fragment content="Select &quot;New Game...&quot; to start">
+                                                <attributes>
+                                                    <color key="NSColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                                    <font key="NSFont" size="22" name="Futura-Medium"/>
+                                                    <paragraphStyle key="NSParagraphStyle" alignment="center" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                                </attributes>
+                                            </fragment>
+                                        </attributedString>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="pg4-om-r4b" firstAttribute="centerX" secondItem="hla-hM-u84" secondAttribute="centerX" id="Tc6-V7-hVo"/>
+                                    <constraint firstItem="pg4-om-r4b" firstAttribute="centerY" secondItem="hla-hM-u84" secondAttribute="centerY" id="XfC-s6-vBa"/>
+                                </constraints>
+                            </view>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Rfs-8u-mnJ">
                                 <rect key="frame" x="669" y="71.5" width="83" height="29"/>
                                 <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
@@ -437,14 +459,18 @@
                             <constraint firstItem="Cbv-pB-aI7" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="50" id="1qO-nR-EZg"/>
                             <constraint firstItem="He2-Gc-bWO" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="4sC-1N-AZc"/>
                             <constraint firstItem="FWj-aV-mIP" firstAttribute="bottom" secondItem="JB4-ly-2o9" secondAttribute="top" id="8xa-NM-n4t"/>
+                            <constraint firstItem="hla-hM-u84" firstAttribute="trailing" secondItem="FWj-aV-mIP" secondAttribute="trailing" id="A4b-WB-W5u"/>
                             <constraint firstItem="Rfs-8u-mnJ" firstAttribute="leading" secondItem="Cbv-pB-aI7" secondAttribute="trailing" constant="77" id="GaA-IE-VKk"/>
                             <constraint firstItem="FWj-aV-mIP" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="Hco-Ak-JWa"/>
                             <constraint firstItem="He2-Gc-bWO" firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="Cbv-pB-aI7" secondAttribute="leading" constant="16" id="KiX-f5-dRC"/>
                             <constraint firstItem="0ve-sT-ptE" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" id="Kk8-pG-1c9"/>
+                            <constraint firstItem="hla-hM-u84" firstAttribute="top" secondItem="FWj-aV-mIP" secondAttribute="top" id="Kx6-VD-jG9"/>
                             <constraint firstItem="FWj-aV-mIP" firstAttribute="top" secondItem="Cbv-pB-aI7" secondAttribute="bottom" constant="8" id="LfL-hT-l9U"/>
                             <constraint firstItem="JB4-ly-2o9" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="N2f-Ij-m0a"/>
                             <constraint firstItem="0ve-sT-ptE" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="PsD-2U-9Lq"/>
+                            <constraint firstItem="hla-hM-u84" firstAttribute="leading" secondItem="FWj-aV-mIP" secondAttribute="leading" id="QLo-N3-MEw"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="JB4-ly-2o9" secondAttribute="bottom" id="UYA-Wp-9Sn"/>
+                            <constraint firstItem="hla-hM-u84" firstAttribute="bottom" secondItem="FWj-aV-mIP" secondAttribute="bottom" id="XRq-Tc-V2K"/>
                             <constraint firstItem="0ve-sT-ptE" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="XzI-yN-YyL"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="FWj-aV-mIP" secondAttribute="trailing" id="ZUm-bS-xEK"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="JB4-ly-2o9" secondAttribute="trailing" id="ifn-bT-Zo7"/>
@@ -467,6 +493,8 @@
                         <outlet property="_entityOrderCollectionView" destination="JB4-ly-2o9" id="cCI-QV-MzS"/>
                         <outlet property="_killCountLabel" destination="He2-Gc-bWO" id="xBC-bt-ygp"/>
                         <outlet property="_navigationBar" destination="0ve-sT-ptE" id="ntn-ZB-9Uc"/>
+                        <outlet property="_scenarioLevelHint" destination="hla-hM-u84" id="TJB-yG-xeN"/>
+                        <outlet property="_scenarioLevelHintText" destination="pg4-om-r4b" id="uvl-ki-B6x"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>

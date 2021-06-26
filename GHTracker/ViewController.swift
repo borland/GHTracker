@@ -57,6 +57,8 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     
     @IBOutlet weak var _navigationBar: UINavigationBar!
     @IBOutlet weak var _collectionView: UICollectionView!
+    @IBOutlet weak var _scenarioLevelHint: UIView!
+    @IBOutlet weak var _scenarioLevelHintText: UILabel!
     @IBOutlet weak var _killCountLabel: UILabel!
     
     @IBOutlet weak var _elementAir: ElementImageView!
@@ -114,7 +116,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         
         if let restoredState = ioQueue.sync(execute: { loadGameState(monsterDb: monsterDb) }) {
             let env = restoredState.environment
-            _navigationBar.topItem?.title = "\(env.gamePlayerClasses.count) Players, Game Level \(env.gameLevel)"
+            _navigationBar.topItem?.title = "\(env.gamePlayerClasses.count) Players, Scenario Level \(env.gameLevel)"
             state = restoredState
         } else {
             state = nil
@@ -184,7 +186,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     
     func onNewGame(gameLevel: Int, gamePlayerClasses: [String]) {
         // assigning gameState will save so there's no going back
-        _navigationBar.topItem?.title = "\(gamePlayerClasses.count) Players, Game Level \(gameLevel)"
+        _navigationBar.topItem?.title = "\(gamePlayerClasses.count) Players, Scenario Level \(gameLevel)"
         activeGroups = []
         orderedEntities = []
         self.gameState = GameState(
@@ -321,6 +323,43 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
             }
         }
         _entityOrderCollectionView.reloadData()
+        
+        
+        // if we have no monsters, show the scenario level hint
+//        You are playing Scenario Level 2
+//        Monsters are level 2
+//        Each Coin gives you 2 Gold
+//        Trap Damage is 4
+//        Bonus Experience is 8
+        if activeGroups.count == 0 {
+            _scenarioLevelHint.isHidden = false
+            
+            let fontSize = _scenarioLevelHintText.font.pointSize
+            let boldDescriptor = _scenarioLevelHintText.font.fontDescriptor.withSymbolicTraits(.traitBold)!
+            let boldFont = UIFont(descriptor: boldDescriptor, size: fontSize)
+            
+            let txt = NSMutableAttributedString()
+            txt.append(NSAttributedString(string: "\nYou are playing Scenario Level "))
+            txt.append(NSAttributedString(string: "\(gameState.environment.gameLevel)", attributes: [.foregroundColor: UIColor(hex: 0x28373B), .font: boldFont]))
+            
+            txt.append(NSAttributedString(string: "\nMonsters are level "))
+            txt.append(NSAttributedString(string: "\(gameState.environment.gameLevel)", attributes: [.foregroundColor: UIColor(hex: 0x28373B), .font: boldFont]))
+            
+            txt.append(NSAttributedString(string: "\nCoins are worth "))
+            txt.append(NSAttributedString(string: "\(goldConversion(gameState.environment.gameLevel))", attributes: [.foregroundColor: UIColor(hex: 0xF3AF12), .font: boldFont]))
+            txt.append(NSAttributedString(string: " gold"))
+            
+            txt.append(NSAttributedString(string: "\nTrap Damage is "))
+            txt.append(NSAttributedString(string: "\(trapDamageConversion(gameState.environment.gameLevel))", attributes: [.foregroundColor: UIColor(hex: 0x502016), .font: boldFont]))
+            
+            txt.append(NSAttributedString(string: "\nBonus Experience is "))
+            txt.append(NSAttributedString(string: "\(bonusExpConversion(gameState.environment.gameLevel))", attributes: [.foregroundColor: UIColor(hex: 0x2A7ABF), .font: boldFont]))
+            
+            _scenarioLevelHintText.attributedText = txt
+        } else {
+            _scenarioLevelHintText.attributedText = nil
+            _scenarioLevelHint.isHidden = true
+        }
     }
     
     func clearUi() {
@@ -790,4 +829,23 @@ class EntityOrderCell : UICollectionViewCell {
         _imageView.tintColor = info.color
     }
     
+}
+
+private func goldConversion(_ scenarioLevel: Int) -> Int {
+    switch scenarioLevel {
+    case 0, 1: return 2
+    case 2, 3: return 3
+    case 4, 5: return 4
+    case 6: return 5
+    case 7: return 6
+    default: return 0
+    }
+}
+
+private func trapDamageConversion(_ scenarioLevel: Int) -> Int {
+    return scenarioLevel + 2
+}
+
+private func bonusExpConversion(_ scenarioLevel: Int) -> Int {
+    return scenarioLevel * 2
 }
