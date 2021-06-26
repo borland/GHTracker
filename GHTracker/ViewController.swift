@@ -185,6 +185,8 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     func onNewGame(gameLevel: Int, gamePlayerClasses: [String]) {
         // assigning gameState will save so there's no going back
         _navigationBar.topItem?.title = "\(gamePlayerClasses.count) Players, Game Level \(gameLevel)"
+        activeGroups = []
+        orderedEntities = []
         self.gameState = GameState(
             environment: GameEnvironment(monsterDb: monsterDb, gameLevel: gameLevel, gamePlayerClasses: gamePlayerClasses))
     }
@@ -295,7 +297,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         _killCountLabel.text = "Killed: \(gameState.killCount)"
         
         // bottom bar
-        if orderedEntities.count < gameState.environment.gamePlayerClasses.count {
+        if orderedEntities.count == 0 {
             // must be first load, ram all the player icons in
             for p in gameState.environment.gamePlayerClasses {
                 guard let def = PlayerClassDefinition.lookup[p] else { continue }
@@ -327,6 +329,8 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         }
         
         activeGroups = []
+        orderedEntities = []
+        _entityOrderCollectionView.reloadData()
         _collectionView.reloadData()
     }
     
