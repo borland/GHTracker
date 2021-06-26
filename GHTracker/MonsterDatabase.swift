@@ -221,12 +221,12 @@ struct PlayerClassDefinition {
     let color: UIColor
     
     static let all: [PlayerClassDefinition] = [
-        .init(key: "player-brute", displayName: "Inox Brute", type: .starting, color: UIColor(hex: 0x4E7EC1)),
-        .init(key: "player-cragheart", displayName: "Savvas Cragheart", type: .starting, color: UIColor(hex: 0x899538)),
-        .init(key: "player-mindthief", displayName: "Vermling Mindthief", type: .starting, color: UIColor(hex: 0x647C9D)),
         .init(key: "player-scoundrel", displayName: "Human Scoundrel", type: .starting, color: UIColor(hex: 0xA5D167)),
+        .init(key: "player-cragheart", displayName: "Savvas Cragheart", type: .starting, color: UIColor(hex: 0x899538)),
         .init(key: "player-spellweaver", displayName: "Orchid Spellweaver", type: .starting, color: UIColor(hex: 0xB578B3)),
         .init(key: "player-tinkerer", displayName: "Quatryl Tinkerer", type: .starting, color: UIColor(hex: 0xC5B58D)),
+        .init(key: "player-mindthief", displayName: "Vermling Mindthief", type: .starting, color: UIColor(hex: 0x647C9D)),
+        .init(key: "player-brute", displayName: "Inox Brute", type: .starting, color: UIColor(hex: 0x4E7EC1)),
         
         .init(key: "player-beast-tyrant", displayName: "Vermling Beast Tyrant", type: .unlockable, color: UIColor(hex: 0xAD745C)),
         .init(key: "player-doomstalker", displayName: "Orchid Doomstalker", type: .unlockable, color: UIColor(hex: 0x40C3F1)),

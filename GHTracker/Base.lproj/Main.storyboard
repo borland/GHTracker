@@ -518,7 +518,7 @@
             <objects>
                 <viewController id="bN9-hh-v9a" customClass="NewGameViewController" customModule="GHTracker" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Qqb-6b-mZl">
-                        <rect key="frame" x="0.0" y="0.0" width="768" height="1024"/>
+                        <rect key="frame" x="0.0" y="0.0" width="704" height="984"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="udE-mR-Ifl" userLabel="Wrapper View">
@@ -597,7 +597,7 @@
                                             <outlet property="delegate" destination="bN9-hh-v9a" id="7GT-By-qpF"/>
                                         </connections>
                                     </collectionView>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Game Level" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="AZo-W6-Tnu">
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Scenario Level" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="AZo-W6-Tnu">
                                         <rect key="frame" x="0.0" y="238" width="624" height="37"/>
                                         <fontDescription key="fontDescription" style="UICTFontTextStyleTitle0"/>
                                         <nil key="textColor"/>
@@ -633,11 +633,20 @@
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="53f-7e-RMr">
+                                        <rect key="frame" x="0.0" y="379" width="624" height="47"/>
+                                        <string key="text">Recommended Scenario Level: 
+Average level of all characters, divided by two then rounded up.</string>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleTitle2"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
                                 </subviews>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
                                     <constraint firstItem="lv7-xX-Ubd" firstAttribute="trailing" secondItem="AZo-W6-Tnu" secondAttribute="trailing" id="1WH-fK-BOi"/>
                                     <constraint firstItem="KPh-vG-g6V" firstAttribute="top" secondItem="jq9-sh-3Tq" secondAttribute="bottom" constant="8" id="2Zg-K3-4hd"/>
+                                    <constraint firstItem="53f-7e-RMr" firstAttribute="trailing" secondItem="lv7-xX-Ubd" secondAttribute="trailing" id="6eV-vB-Awc"/>
                                     <constraint firstItem="jq9-sh-3Tq" firstAttribute="trailing" secondItem="YKJ-p2-uHO" secondAttribute="trailing" id="Aea-j7-RMZ"/>
                                     <constraint firstAttribute="bottom" secondItem="x2x-FL-HAV" secondAttribute="bottom" constant="36.5" id="Dw1-Ye-exU"/>
                                     <constraint firstItem="jq9-sh-3Tq" firstAttribute="leading" secondItem="YKJ-p2-uHO" secondAttribute="leading" id="HFR-Su-5hK"/>
@@ -650,6 +659,7 @@
                                     <constraint firstItem="tw9-Yk-SzO" firstAttribute="leading" secondItem="YKJ-p2-uHO" secondAttribute="leading" id="UUN-1i-2cM"/>
                                     <constraint firstItem="KPh-vG-g6V" firstAttribute="trailing" secondItem="jq9-sh-3Tq" secondAttribute="trailing" id="WFT-2I-ypI"/>
                                     <constraint firstItem="2yb-u9-fJk" firstAttribute="leading" secondItem="KPh-vG-g6V" secondAttribute="leading" id="X9y-27-07P"/>
+                                    <constraint firstItem="53f-7e-RMr" firstAttribute="leading" secondItem="lv7-xX-Ubd" secondAttribute="leading" id="Xso-Fc-6zs"/>
                                     <constraint firstItem="YKJ-p2-uHO" firstAttribute="leading" secondItem="udE-mR-Ifl" secondAttribute="leading" id="YVB-51-9Gd"/>
                                     <constraint firstItem="KPh-vG-g6V" firstAttribute="leading" secondItem="jq9-sh-3Tq" secondAttribute="leading" id="bip-ry-kKv"/>
                                     <constraint firstItem="AZo-W6-Tnu" firstAttribute="leading" secondItem="YKJ-p2-uHO" secondAttribute="leading" id="gwb-iX-2e6"/>
@@ -659,6 +669,7 @@
                                     <constraint firstItem="jq9-sh-3Tq" firstAttribute="top" secondItem="YKJ-p2-uHO" secondAttribute="bottom" constant="8" id="pmi-jF-Hxu"/>
                                     <constraint firstItem="2yb-u9-fJk" firstAttribute="trailing" secondItem="KPh-vG-g6V" secondAttribute="trailing" id="qLh-LL-gNd"/>
                                     <constraint firstItem="x2x-FL-HAV" firstAttribute="top" secondItem="tw9-Yk-SzO" secondAttribute="bottom" constant="50" id="sbc-OI-zi4"/>
+                                    <constraint firstItem="53f-7e-RMr" firstAttribute="top" secondItem="lv7-xX-Ubd" secondAttribute="bottom" constant="40" id="tVy-kd-gUV"/>
                                     <constraint firstItem="lv7-xX-Ubd" firstAttribute="top" secondItem="AZo-W6-Tnu" secondAttribute="bottom" constant="20" id="wjO-ji-uJs"/>
                                 </constraints>
                             </view>
@@ -697,7 +708,7 @@
             <objects>
                 <tableViewController id="InD-pZ-PhQ" customClass="SelectPlayerClassTableViewController" customModule="GHTracker" customModuleProvider="target" sceneMemberID="viewController">
                     <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="64" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" id="fcH-71-aU5">
-                        <rect key="frame" x="0.0" y="0.0" width="768" height="1024"/>
+                        <rect key="frame" x="0.0" y="0.0" width="540" height="620"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <prototypes>
@@ -973,6 +984,7 @@
                     <value key="contentSizeForViewInPopover" type="size" width="600" height="600"/>
                     <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="FYL-Ba-1eT">
+                        <rect key="frame" x="0.0" y="13" width="600" height="50"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <nil name="viewControllers"/>
@@ -991,6 +1003,7 @@
                     <toolbarItems/>
                     <navigationItem key="navigationItem" id="Qjc-bd-9mu"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="wFu-Hc-1vh">
+                        <rect key="frame" x="0.0" y="0.0" width="704" height="56"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <nil name="viewControllers"/>
