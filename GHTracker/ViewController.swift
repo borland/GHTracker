@@ -722,9 +722,64 @@ class CharacterCell : UICollectionViewCell {
         }
     }
     
-    private var _cachedCharacterImages: [String: UIImage] = [:]
+    // Note: Images in the asset catalog must match the monster name e.g. "Bandit Guard"
+    func attach(character: CharacterState, subscriber: @escaping (GameCommand) -> ()) {
+        _character = character
+        _subscriber = subscriber
+        
+        _portraitView.image = CharacterImage.forName(character.name, resizedToFit: _portraitView.frame.size)
+        _characterNumberLabel.text = "\(character.characterNumber)"
+        switch character.rank {
+        case .normal:
+            _borderView.backgroundColor = .white
+            _characterNumberBackground.backgroundColor = .white
+        case .elite:
+            _borderView.backgroundColor = UIColor(named: "EliteColor")?.withAlphaComponent(0.5)
+            _characterNumberBackground.backgroundColor = UIColor(named: "EliteColor")
+        }
+        
+        _isSummonedLabel.isHidden = !character.isSummon
+        
+        _healthLabel.text = "\(character.health) / \(character.maxHealth)"
+        
+        var stun = BiState.inert
+        var disarm = BiState.inert
+        var immobilize = BiState.inert
+        var poison = BiState.inert
+        var wound = BiState.inert
+        var strengthen = BiState.inert
+        var muddle = BiState.inert
+        var invisibility = BiState.inert
+        
+        for effect in character.effects {
+            switch effect.type {
+            case .stun: stun = effect.state
+            case .disarm: disarm = effect.state
+            case .immobilize: immobilize = effect.state
+            case .poison: poison = effect.state
+            case .wound: wound = effect.state
+            case .strengthen: strengthen = effect.state
+            case .muddle: muddle = effect.state
+            case .invisibility: invisibility = effect.state
+            default: break // should never happen
+            }
+        }
+        
+        _stunImageView.setState(stun)
+        _disarmImageView.setState(disarm)
+        _immobilizeImageView.setState(immobilize)
+        _poisonImageView.setState(poison)
+        _woundImageView.setState(wound)
+        _strengthenImageView.setState(strengthen)
+        _muddleImageView.setState(muddle)
+        _invisibilityImageView.setState(invisibility)
+    }
+}
+
+struct CharacterImage {
+    private static var _cachedCharacterImages: [String: UIImage] = [:]
     
-    private let focusPoints: [String: String] = [
+    private static let focusPoints: [String: String] = [
         // "monster" : "focus/imagesize"
         "Ancient Artillery" : "101x148/214x300",
         "Bandit Archer" : "109x72/214x300",
@@ -778,7 +833,7 @@ class CharacterCell : UICollectionViewCell {
     
     // returns the region to crop, to produce something with an aspect ratio matching the target size.
     // relies on the focusPoints dictionary being populated and accurate.
-    private func cropRegion(focusDefinition: String, targetSize: CGSize) -> CGRect {
+    private static func cropRegion(focusDefinition: String, targetSize: CGSize) -> CGRect {
         // "146x102/214x300" gets parsed into (146,102) and (214,300).
         
         let targetAspectRatio = targetSize.width / targetSize.height
@@ -820,7 +875,7 @@ class CharacterCell : UICollectionViewCell {
         return CGRect(x: left, y: top, width: cropSize.width, height: cropSize.height)
     }
     
-    private func characterImage(name: String, resizedFor size: CGSize) -> UIImage {
+    static func forName(_ name: String, resizedToFit size: CGSize) -> UIImage {
         let cacheKey = "\(name)@\(size.width)x\(size.height)"
         if let cached = _cachedCharacterImages[cacheKey] {
             return cached
@@ -843,59 +898,6 @@ class CharacterCell : UICollectionViewCell {
             _cachedCharacterImages[cacheKey] = srcImage
             return srcImage
         }
-    }
-    
-    // Note: Images in the asset catalog must match the monster name e.g. "Bandit Guard"
-    func attach(character: CharacterState, subscriber: @escaping (GameCommand) -> ()) {
-        _character = character
-        _subscriber = subscriber
-        
-        _portraitView.image = characterImage(name: character.name, resizedFor: _portraitView.frame.size)
-        _characterNumberLabel.text = "\(character.characterNumber)"
-        switch character.rank {
-        case .normal:
-            _borderView.backgroundColor = .white
-            _characterNumberBackground.backgroundColor = .white
-        case .elite:
-            _borderView.backgroundColor = UIColor(named: "EliteColor")?.withAlphaComponent(0.5)
-            _characterNumberBackground.backgroundColor = UIColor(named: "EliteColor")
-        }
-        
-        _isSummonedLabel.isHidden = !character.isSummon
-        
-        _healthLabel.text = "\(character.health) / \(character.maxHealth)"
-        
-        var stun = BiState.inert
-        var disarm = BiState.inert
-        var immobilize = BiState.inert
-        var poison = BiState.inert
-        var wound = BiState.inert
-        var strengthen = BiState.inert
-        var muddle = BiState.inert
-        var invisibility = BiState.inert
-        
-        for effect in character.effects {
-            switch effect.type {
-            case .stun: stun = effect.state
-            case .disarm: disarm = effect.state
-            case .immobilize: immobilize = effect.state
-            case .poison: poison = effect.state
-            case .wound: wound = effect.state
-            case .strengthen: strengthen = effect.state
-            case .muddle: muddle = effect.state
-            case .invisibility: invisibility = effect.state
-            default: break // should never happen
-            }
-        }
-        
-        _stunImageView.setState(stun)
-        _disarmImageView.setState(disarm)
-        _immobilizeImageView.setState(immobilize)
-        _poisonImageView.setState(poison)
-        _woundImageView.setState(wound)
-        _strengthenImageView.setState(strengthen)
-        _muddleImageView.setState(muddle)
-        _invisibilityImageView.setState(invisibility)
     }
 }
 
@@ -948,7 +950,7 @@ class EntityOrderCell : UICollectionViewCell {
     
     func setInfo(_ info: OrderedEntityInfo) {
         self.info = info
-        _imageView.image = UIImage(named: info.imageName)
+        _imageView.image = CharacterImage.forName(info.imageName, resizedToFit: _imageView.frame.size)
         _imageView.tintColor = info.color
     }
     
