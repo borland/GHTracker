@@ -103,23 +103,23 @@
                                 </collectionViewFlowLayout>
                                 <cells>
                                     <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="CharacterCell" id="pcd-W0-7sq" customClass="CharacterCell" customModule="GHTracker" customModuleProvider="target">
-                                        <rect key="frame" x="0.0" y="88" width="200" height="400"/>
+                                        <rect key="frame" x="0.0" y="88" width="200" height="350"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="SU1-Bi-IJ8">
-                                            <rect key="frame" x="0.0" y="0.0" width="200" height="400"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="200" height="350"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="2bj-xG-Xux" customClass="RoundedCornerView" customModule="GHTracker" customModuleProvider="target">
-                                                    <rect key="frame" x="4" y="8" width="192" height="384"/>
+                                                    <rect key="frame" x="4" y="8" width="192" height="334"/>
                                                     <subviews>
                                                         <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="J1s-3h-GCm">
-                                                            <rect key="frame" x="0.0" y="0.0" width="192" height="192"/>
+                                                            <rect key="frame" x="0.0" y="0.0" width="192" height="160"/>
                                                             <constraints>
-                                                                <constraint firstAttribute="width" secondItem="J1s-3h-GCm" secondAttribute="height" id="enK-gz-gWS"/>
+                                                                <constraint firstAttribute="width" secondItem="J1s-3h-GCm" secondAttribute="height" multiplier="1.2" id="enK-gz-gWS"/>
                                                             </constraints>
                                                         </imageView>
                                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="132-SO-baO" userLabel="HealthAndStatus">
-                                                            <rect key="frame" x="8" y="192" width="176" height="184"/>
+                                                            <rect key="frame" x="8" y="160" width="176" height="166"/>
                                                             <subviews>
                                                                 <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BR7-C0-gFR">
                                                                     <rect key="frame" x="0.0" y="-8" width="46" height="49"/>
@@ -224,7 +224,7 @@
                                                             </constraints>
                                                         </view>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Summoned" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="EH4-QC-bcc">
-                                                            <rect key="frame" x="8" y="167" width="176" height="17"/>
+                                                            <rect key="frame" x="8" y="135" width="176" height="17"/>
                                                             <fontDescription key="fontDescription" name="Futura-Bold" family="Futura" pointSize="13"/>
                                                             <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <nil key="highlightedColor"/>
@@ -298,7 +298,7 @@
                                             </constraints>
                                         </collectionViewCellContentView>
                                         <gestureRecognizers/>
-                                        <size key="customSize" width="200" height="400"/>
+                                        <size key="customSize" width="200" height="350"/>
                                         <connections>
                                             <outlet property="_attributesContainer" destination="zEe-8S-92C" id="WN1-m5-Z5Q"/>
                                             <outlet property="_borderView" destination="2bj-xG-Xux" id="fCk-xG-Ydh"/>
