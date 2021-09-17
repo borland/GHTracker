@@ -273,7 +273,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     // assumes groups are sorted already
     
     func diffCharacterGroups(_ a: [CharacterGroup], _ b: [CharacterGroup]) -> DiffResult {
-        if a.count != b.count {
+        if a.count != b.count || (a.count + b.count == 0) { // if both a and b are zero this means "new game" and force reload
             return .reloadAll
         }
         var indexPaths: [IndexPath] = []
