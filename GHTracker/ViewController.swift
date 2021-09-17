@@ -451,7 +451,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
         if collectionView === _collectionView {
-            return CGSize(width: 182, height: 308)
+            return CGSize(width: 182, height: 208)
         } else if collectionView === _entityOrderCollectionView {
             return CGSize(width: 64, height: 64)
         }
@@ -658,6 +658,7 @@ class CharacterCell : UICollectionViewCell {
     @IBOutlet private weak var _characterNumberLabel: UILabel!
     @IBOutlet private weak var _characterNumberBackground: RoundedCornerView!
     @IBOutlet private weak var _healthLabel: UILabel!
+    @IBOutlet weak var _healthContainer: UIView!
     
     @IBOutlet weak var _attributesContainer: UIStackView!
     @IBOutlet weak var _stunImageView: ElementImageView!
@@ -681,8 +682,22 @@ class CharacterCell : UICollectionViewCell {
         _muddleImageView.baseImageName = "muddle"
         _invisibilityImageView.baseImageName = "invisibility"
         
+        _healthContainer.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(healthTapped(_:))))
+        
         let tap = UITapGestureRecognizer(target: self, action: #selector(onElementTapped(_:)))
         _attributesContainer.addGestureRecognizer(tap)
+    }
+    
+    @objc private func healthTapped(_ sender: UITapGestureRecognizer) {
+        let location = sender.location(in: _healthContainer)
+        let reference = _healthContainer.frame
+        
+        let increase = location.x > (reference.size.width / 2)
+        if increase {
+            plusHealth(sender)
+        } else {
+            minusHealth(sender)
+        }
     }
     
     @IBAction private func minusHealth(_ sender: Any) {

@@ -103,14 +103,14 @@
                                 </collectionViewFlowLayout>
                                 <cells>
                                     <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="CharacterCell" id="pcd-W0-7sq" customClass="CharacterCell" customModule="GHTracker" customModuleProvider="target">
-                                        <rect key="frame" x="0.0" y="88" width="200" height="350"/>
+                                        <rect key="frame" x="0.0" y="88" width="200" height="220"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="SU1-Bi-IJ8">
-                                            <rect key="frame" x="0.0" y="0.0" width="200" height="350"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="200" height="220"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="2bj-xG-Xux" customClass="RoundedCornerView" customModule="GHTracker" customModuleProvider="target">
-                                                    <rect key="frame" x="4" y="8" width="192" height="334"/>
+                                                    <rect key="frame" x="4" y="8" width="192" height="204"/>
                                                     <subviews>
                                                         <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="J1s-3h-GCm">
                                                             <rect key="frame" x="0.0" y="0.0" width="192" height="160"/>
@@ -118,8 +118,72 @@
                                                                 <constraint firstAttribute="width" secondItem="J1s-3h-GCm" secondAttribute="height" multiplier="1.2" id="enK-gz-gWS"/>
                                                             </constraints>
                                                         </imageView>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="zEe-8S-92C">
+                                                            <rect key="frame" x="0.0" y="53.5" width="184" height="98.5"/>
+                                                            <subviews>
+                                                                <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="1" translatesAutoresizingMaskIntoConstraints="NO" id="qbm-2p-RLf">
+                                                                    <rect key="frame" x="0.0" y="0.0" width="184" height="45.5"/>
+                                                                    <subviews>
+                                                                        <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="stun-strong" translatesAutoresizingMaskIntoConstraints="NO" id="DQR-Ia-OQk" customClass="ElementImageView" customModule="GHTracker" customModuleProvider="target">
+                                                                            <rect key="frame" x="0.0" y="0.0" width="45.5" height="45.5"/>
+                                                                            <constraints>
+                                                                                <constraint firstAttribute="width" secondItem="DQR-Ia-OQk" secondAttribute="height" id="ca0-6Q-yHw"/>
+                                                                            </constraints>
+                                                                        </imageView>
+                                                                        <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="disarm-strong" translatesAutoresizingMaskIntoConstraints="NO" id="WN7-sm-mdx" customClass="ElementImageView" customModule="GHTracker" customModuleProvider="target">
+                                                                            <rect key="frame" x="46.5" y="0.0" width="45" height="45.5"/>
+                                                                            <constraints>
+                                                                                <constraint firstAttribute="width" secondItem="WN7-sm-mdx" secondAttribute="height" multiplier="1:1" id="miw-w0-9OD"/>
+                                                                            </constraints>
+                                                                        </imageView>
+                                                                        <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="immobilize-strong" translatesAutoresizingMaskIntoConstraints="NO" id="PJy-Os-qmZ" customClass="ElementImageView" customModule="GHTracker" customModuleProvider="target">
+                                                                            <rect key="frame" x="92.5" y="0.0" width="45.5" height="45.5"/>
+                                                                            <constraints>
+                                                                                <constraint firstAttribute="width" secondItem="PJy-Os-qmZ" secondAttribute="height" multiplier="1:1" id="gB4-LC-YUu"/>
+                                                                            </constraints>
+                                                                        </imageView>
+                                                                        <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="poison-strong" translatesAutoresizingMaskIntoConstraints="NO" id="GDJ-UR-3RV" customClass="ElementImageView" customModule="GHTracker" customModuleProvider="target">
+                                                                            <rect key="frame" x="139" y="0.0" width="45" height="45.5"/>
+                                                                            <constraints>
+                                                                                <constraint firstAttribute="width" secondItem="GDJ-UR-3RV" secondAttribute="height" multiplier="1:1" id="BlQ-73-vBC"/>
+                                                                            </constraints>
+                                                                        </imageView>
+                                                                    </subviews>
+                                                                </stackView>
+                                                                <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="1" translatesAutoresizingMaskIntoConstraints="NO" id="8pv-9Q-AMM">
+                                                                    <rect key="frame" x="0.0" y="53.5" width="184" height="45"/>
+                                                                    <subviews>
+                                                                        <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="wound-strong" translatesAutoresizingMaskIntoConstraints="NO" id="sps-nh-Dju" customClass="ElementImageView" customModule="GHTracker" customModuleProvider="target">
+                                                                            <rect key="frame" x="0.0" y="0.0" width="45.5" height="45"/>
+                                                                            <constraints>
+                                                                                <constraint firstAttribute="width" secondItem="sps-nh-Dju" secondAttribute="height" id="6eD-Qi-A4m"/>
+                                                                            </constraints>
+                                                                        </imageView>
+                                                                        <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="strengthen-strong" translatesAutoresizingMaskIntoConstraints="NO" id="uZR-QR-cgi" customClass="ElementImageView" customModule="GHTracker" customModuleProvider="target">
+                                                                            <rect key="frame" x="46.5" y="0.0" width="45" height="45"/>
+                                                                            <constraints>
+                                                                                <constraint firstAttribute="width" secondItem="uZR-QR-cgi" secondAttribute="height" id="ld6-rJ-RCh"/>
+                                                                            </constraints>
+                                                                        </imageView>
+                                                                        <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="muddle-strong" translatesAutoresizingMaskIntoConstraints="NO" id="dem-qd-Qdv" customClass="ElementImageView" customModule="GHTracker" customModuleProvider="target">
+                                                                            <rect key="frame" x="92.5" y="0.0" width="45.5" height="45"/>
+                                                                            <constraints>
+                                                                                <constraint firstAttribute="width" secondItem="dem-qd-Qdv" secondAttribute="height" id="WAU-Ng-eHx"/>
+                                                                            </constraints>
+                                                                        </imageView>
+                                                                        <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="invisibility-strong" translatesAutoresizingMaskIntoConstraints="NO" id="34J-7u-eR5" customClass="ElementImageView" customModule="GHTracker" customModuleProvider="target">
+                                                                            <rect key="frame" x="139" y="0.0" width="45" height="45"/>
+                                                                            <constraints>
+                                                                                <constraint firstAttribute="width" secondItem="34J-7u-eR5" secondAttribute="height" id="6cN-hn-4Px"/>
+                                                                            </constraints>
+                                                                        </imageView>
+                                                                    </subviews>
+                                                                </stackView>
+                                                            </subviews>
+                                                            <gestureRecognizers/>
+                                                        </stackView>
                                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="132-SO-baO" userLabel="HealthAndStatus">
-                                                            <rect key="frame" x="8" y="160" width="176" height="166"/>
+                                                            <rect key="frame" x="8" y="160" width="176" height="44"/>
                                                             <subviews>
                                                                 <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BR7-C0-gFR">
                                                                     <rect key="frame" x="0.0" y="-8" width="46" height="49"/>
@@ -143,79 +207,12 @@
                                                                     <nil key="textColor"/>
                                                                     <nil key="highlightedColor"/>
                                                                 </label>
-                                                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="zEe-8S-92C">
-                                                                    <rect key="frame" x="-4" y="49" width="184" height="98.5"/>
-                                                                    <subviews>
-                                                                        <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="1" translatesAutoresizingMaskIntoConstraints="NO" id="qbm-2p-RLf">
-                                                                            <rect key="frame" x="0.0" y="0.0" width="184" height="45.5"/>
-                                                                            <subviews>
-                                                                                <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="stun-strong" translatesAutoresizingMaskIntoConstraints="NO" id="DQR-Ia-OQk" customClass="ElementImageView" customModule="GHTracker" customModuleProvider="target">
-                                                                                    <rect key="frame" x="0.0" y="0.0" width="45.5" height="45.5"/>
-                                                                                    <constraints>
-                                                                                        <constraint firstAttribute="width" secondItem="DQR-Ia-OQk" secondAttribute="height" id="ca0-6Q-yHw"/>
-                                                                                    </constraints>
-                                                                                </imageView>
-                                                                                <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="disarm-strong" translatesAutoresizingMaskIntoConstraints="NO" id="WN7-sm-mdx" customClass="ElementImageView" customModule="GHTracker" customModuleProvider="target">
-                                                                                    <rect key="frame" x="46.5" y="0.0" width="45" height="45.5"/>
-                                                                                    <constraints>
-                                                                                        <constraint firstAttribute="width" secondItem="WN7-sm-mdx" secondAttribute="height" multiplier="1:1" id="miw-w0-9OD"/>
-                                                                                    </constraints>
-                                                                                </imageView>
-                                                                                <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="immobilize-strong" translatesAutoresizingMaskIntoConstraints="NO" id="PJy-Os-qmZ" customClass="ElementImageView" customModule="GHTracker" customModuleProvider="target">
-                                                                                    <rect key="frame" x="92.5" y="0.0" width="45.5" height="45.5"/>
-                                                                                    <constraints>
-                                                                                        <constraint firstAttribute="width" secondItem="PJy-Os-qmZ" secondAttribute="height" multiplier="1:1" id="gB4-LC-YUu"/>
-                                                                                    </constraints>
-                                                                                </imageView>
-                                                                                <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="poison-strong" translatesAutoresizingMaskIntoConstraints="NO" id="GDJ-UR-3RV" customClass="ElementImageView" customModule="GHTracker" customModuleProvider="target">
-                                                                                    <rect key="frame" x="139" y="0.0" width="45" height="45.5"/>
-                                                                                    <constraints>
-                                                                                        <constraint firstAttribute="width" secondItem="GDJ-UR-3RV" secondAttribute="height" multiplier="1:1" id="BlQ-73-vBC"/>
-                                                                                    </constraints>
-                                                                                </imageView>
-                                                                            </subviews>
-                                                                        </stackView>
-                                                                        <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="1" translatesAutoresizingMaskIntoConstraints="NO" id="8pv-9Q-AMM">
-                                                                            <rect key="frame" x="0.0" y="53.5" width="184" height="45"/>
-                                                                            <subviews>
-                                                                                <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="wound-strong" translatesAutoresizingMaskIntoConstraints="NO" id="sps-nh-Dju" customClass="ElementImageView" customModule="GHTracker" customModuleProvider="target">
-                                                                                    <rect key="frame" x="0.0" y="0.0" width="45.5" height="45"/>
-                                                                                    <constraints>
-                                                                                        <constraint firstAttribute="width" secondItem="sps-nh-Dju" secondAttribute="height" id="6eD-Qi-A4m"/>
-                                                                                    </constraints>
-                                                                                </imageView>
-                                                                                <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="strengthen-strong" translatesAutoresizingMaskIntoConstraints="NO" id="uZR-QR-cgi" customClass="ElementImageView" customModule="GHTracker" customModuleProvider="target">
-                                                                                    <rect key="frame" x="46.5" y="0.0" width="45" height="45"/>
-                                                                                    <constraints>
-                                                                                        <constraint firstAttribute="width" secondItem="uZR-QR-cgi" secondAttribute="height" id="ld6-rJ-RCh"/>
-                                                                                    </constraints>
-                                                                                </imageView>
-                                                                                <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="muddle-strong" translatesAutoresizingMaskIntoConstraints="NO" id="dem-qd-Qdv" customClass="ElementImageView" customModule="GHTracker" customModuleProvider="target">
-                                                                                    <rect key="frame" x="92.5" y="0.0" width="45.5" height="45"/>
-                                                                                    <constraints>
-                                                                                        <constraint firstAttribute="width" secondItem="dem-qd-Qdv" secondAttribute="height" id="WAU-Ng-eHx"/>
-                                                                                    </constraints>
-                                                                                </imageView>
-                                                                                <imageView clipsSubviews="YES" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="invisibility-strong" translatesAutoresizingMaskIntoConstraints="NO" id="34J-7u-eR5" customClass="ElementImageView" customModule="GHTracker" customModuleProvider="target">
-                                                                                    <rect key="frame" x="139" y="0.0" width="45" height="45"/>
-                                                                                    <constraints>
-                                                                                        <constraint firstAttribute="width" secondItem="34J-7u-eR5" secondAttribute="height" id="6cN-hn-4Px"/>
-                                                                                    </constraints>
-                                                                                </imageView>
-                                                                            </subviews>
-                                                                        </stackView>
-                                                                    </subviews>
-                                                                    <gestureRecognizers/>
-                                                                </stackView>
                                                             </subviews>
                                                             <constraints>
                                                                 <constraint firstItem="7RQ-OA-xUM" firstAttribute="bottom" secondItem="BR7-C0-gFR" secondAttribute="bottom" id="Cyh-Ib-5bN"/>
-                                                                <constraint firstItem="zEe-8S-92C" firstAttribute="leading" secondItem="BR7-C0-gFR" secondAttribute="leading" constant="-4" id="Gym-od-PQf"/>
-                                                                <constraint firstItem="zEe-8S-92C" firstAttribute="trailing" secondItem="0yc-4h-BZe" secondAttribute="trailing" constant="4" id="Zek-uq-6nD"/>
                                                                 <constraint firstItem="BR7-C0-gFR" firstAttribute="top" secondItem="132-SO-baO" secondAttribute="top" constant="-8" id="aAE-fX-evI"/>
                                                                 <constraint firstItem="0yc-4h-BZe" firstAttribute="top" secondItem="BR7-C0-gFR" secondAttribute="top" id="bQL-Wt-f6V"/>
                                                                 <constraint firstItem="0yc-4h-BZe" firstAttribute="leading" secondItem="7RQ-OA-xUM" secondAttribute="trailing" constant="8" id="jjD-E8-Xxk"/>
-                                                                <constraint firstItem="zEe-8S-92C" firstAttribute="top" secondItem="BR7-C0-gFR" secondAttribute="bottom" constant="8" id="lit-W7-199"/>
                                                                 <constraint firstItem="7RQ-OA-xUM" firstAttribute="leading" secondItem="BR7-C0-gFR" secondAttribute="trailing" constant="8" id="oEW-8N-Trt"/>
                                                                 <constraint firstItem="BR7-C0-gFR" firstAttribute="leading" secondItem="132-SO-baO" secondAttribute="leading" id="oma-Ch-563"/>
                                                                 <constraint firstAttribute="trailing" secondItem="0yc-4h-BZe" secondAttribute="trailing" id="pm1-Fm-cGU"/>
@@ -224,7 +221,7 @@
                                                             </constraints>
                                                         </view>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Summoned" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="EH4-QC-bcc">
-                                                            <rect key="frame" x="8" y="135" width="176" height="17"/>
+                                                            <rect key="frame" x="8" y="8" width="176" height="17"/>
                                                             <fontDescription key="fontDescription" name="Futura-Bold" family="Futura" pointSize="13"/>
                                                             <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             <nil key="highlightedColor"/>
@@ -232,9 +229,12 @@
                                                     </subviews>
                                                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                     <constraints>
-                                                        <constraint firstItem="J1s-3h-GCm" firstAttribute="bottom" secondItem="EH4-QC-bcc" secondAttribute="bottom" constant="8" id="8Fa-Vs-SDs"/>
+                                                        <constraint firstItem="J1s-3h-GCm" firstAttribute="trailing" secondItem="zEe-8S-92C" secondAttribute="trailing" constant="8" id="3mE-qK-Rq4"/>
                                                         <constraint firstItem="J1s-3h-GCm" firstAttribute="top" secondItem="2bj-xG-Xux" secondAttribute="top" id="BKC-my-YMm"/>
-                                                        <constraint firstAttribute="bottom" secondItem="132-SO-baO" secondAttribute="bottom" constant="8" id="X1K-3r-0LD"/>
+                                                        <constraint firstItem="zEe-8S-92C" firstAttribute="leading" secondItem="J1s-3h-GCm" secondAttribute="leading" id="KMs-Ug-grv"/>
+                                                        <constraint firstItem="EH4-QC-bcc" firstAttribute="top" secondItem="J1s-3h-GCm" secondAttribute="top" constant="8" id="L1q-RZ-ub9"/>
+                                                        <constraint firstItem="J1s-3h-GCm" firstAttribute="bottom" secondItem="zEe-8S-92C" secondAttribute="bottom" constant="8" id="OSv-de-6Jd"/>
+                                                        <constraint firstAttribute="bottom" secondItem="132-SO-baO" secondAttribute="bottom" id="X1K-3r-0LD"/>
                                                         <constraint firstAttribute="trailing" secondItem="J1s-3h-GCm" secondAttribute="trailing" id="ZeR-aL-y8I"/>
                                                         <constraint firstAttribute="trailing" secondItem="EH4-QC-bcc" secondAttribute="trailing" constant="8" id="aId-MG-v4L"/>
                                                         <constraint firstAttribute="trailing" secondItem="132-SO-baO" secondAttribute="trailing" constant="8" id="cUI-7U-uby"/>
@@ -256,14 +256,14 @@
                                                     </userDefinedRuntimeAttributes>
                                                 </view>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ZwT-qc-8QU" customClass="RoundedCornerView" customModule="GHTracker" customModuleProvider="target">
-                                                    <rect key="frame" x="4" y="8" width="29" height="29"/>
+                                                    <rect key="frame" x="4" y="8" width="35" height="35"/>
                                                     <subviews>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="8" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Y5n-3M-jQv" userLabel="CharacterNumber">
-                                                            <rect key="frame" x="6" y="6" width="17" height="17"/>
+                                                            <rect key="frame" x="6" y="6" width="23" height="23"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="width" secondItem="Y5n-3M-jQv" secondAttribute="height" multiplier="1:1" id="7bc-56-pls"/>
                                                             </constraints>
-                                                            <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                            <fontDescription key="fontDescription" style="UICTFontTextStyleTitle2"/>
                                                             <nil key="textColor"/>
                                                             <nil key="highlightedColor"/>
                                                         </label>
@@ -277,7 +277,7 @@
                                                     </constraints>
                                                     <userDefinedRuntimeAttributes>
                                                         <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
-                                                            <real key="value" value="15"/>
+                                                            <integer key="value" value="18"/>
                                                         </userDefinedRuntimeAttribute>
                                                         <userDefinedRuntimeAttribute type="number" keyPath="borderWidth">
                                                             <real key="value" value="2"/>
@@ -298,13 +298,14 @@
                                             </constraints>
                                         </collectionViewCellContentView>
                                         <gestureRecognizers/>
-                                        <size key="customSize" width="200" height="350"/>
+                                        <size key="customSize" width="200" height="220"/>
                                         <connections>
                                             <outlet property="_attributesContainer" destination="zEe-8S-92C" id="WN1-m5-Z5Q"/>
                                             <outlet property="_borderView" destination="2bj-xG-Xux" id="fCk-xG-Ydh"/>
                                             <outlet property="_characterNumberBackground" destination="ZwT-qc-8QU" id="qNC-G7-UNf"/>
                                             <outlet property="_characterNumberLabel" destination="Y5n-3M-jQv" id="MI3-ht-hPp"/>
                                             <outlet property="_disarmImageView" destination="WN7-sm-mdx" id="SLk-yy-LoG"/>
+                                            <outlet property="_healthContainer" destination="132-SO-baO" id="Sxr-gO-JGc"/>
                                             <outlet property="_healthLabel" destination="7RQ-OA-xUM" id="5nw-I2-nTX"/>
                                             <outlet property="_immobilizeImageView" destination="PJy-Os-qmZ" id="Nd4-74-Zic"/>
                                             <outlet property="_invisibilityImageView" destination="34J-7u-eR5" id="RuK-gv-lJi"/>
