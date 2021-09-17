@@ -972,5 +972,5 @@ private func trapDamageConversion(_ scenarioLevel: Int) -> Int {
 }
 
 private func bonusExpConversion(_ scenarioLevel: Int) -> Int {
-    return scenarioLevel * 2
+    return (scenarioLevel + 2) * 2
 }
