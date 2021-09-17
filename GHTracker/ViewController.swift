@@ -569,45 +569,46 @@ class SectionHeader: UICollectionReusableView {
         currentEndOfTurnSubscriber.disposable = self.endOfTurn.subscribe(onNext: subscriber)
         self.sectionHeaderlabel.text = characterSet.name
         
-        func addViewFor(_ value: Int, imageName: String, color: UIColor = .black) {
-            if value > 0 {
-                let sub = UIStackView()
-                sub.translatesAutoresizingMaskIntoConstraints = false
-                sub.axis = .vertical
-                sub.spacing = 0
-                
-                let img = UIImageView(image: UIImage(named: imageName))
-                img.translatesAutoresizingMaskIntoConstraints = false
-                img.tintColor = color
-                sub.addArrangedSubview(img)
+        func addViewFor(_ value: String?, imageName: String, color: UIColor = .black) {
+            guard let v = value else { return }
+            let sub = UIStackView()
+            sub.translatesAutoresizingMaskIntoConstraints = false
+            sub.axis = .vertical
+            sub.spacing = 0
+            
+            let img = UIImageView(image: UIImage(named: imageName))
+            img.translatesAutoresizingMaskIntoConstraints = false
+            img.tintColor = color
+            sub.addArrangedSubview(img)
 
-                let lbl: UILabel?
-                if value != 999 { // magic for "hide the label"
-                    let l = UILabel()
-                    l.translatesAutoresizingMaskIntoConstraints = false
-                    l.text = "\(value)"
-                    l.textColor = color
-                    l.textAlignment = .center
-                    sub.addArrangedSubview(l)
-                    lbl = l
-                } else {
-                    lbl = nil
-                }
-                
-                _attributeViews.addArrangedSubview(sub)
-                
-                // image should be square, but then let the stackview do the rest
+            let lbl: UILabel?
+            if v != "" { // magic for "hide the label"
+                let l = UILabel()
+                l.translatesAutoresizingMaskIntoConstraints = false
+                l.text = "\(v)"
+                l.textColor = color
+                l.textAlignment = .center
+                l.lineBreakMode = .byWordWrapping
+                l.adjustsFontSizeToFitWidth = false
+                sub.addArrangedSubview(l)
+                lbl = l
+            } else {
+                lbl = nil
+            }
+            
+            _attributeViews.addArrangedSubview(sub)
+            
+            // image should be square, but then let the stackview do the rest
+            NSLayoutConstraint.activate([
+                NSLayoutConstraint(item: img, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .height, multiplier: 1, constant: 30),
+                NSLayoutConstraint(item: img, attribute: .width, relatedBy: .equal, toItem: img, attribute: .height, multiplier: 1, constant: 0),
+            ])
+            
+            if let lbl = lbl {
                 NSLayoutConstraint.activate([
-                    NSLayoutConstraint(item: img, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .height, multiplier: 1, constant: 30),
-                    NSLayoutConstraint(item: img, attribute: .width, relatedBy: .equal, toItem: img, attribute: .height, multiplier: 1, constant: 0),
+                    NSLayoutConstraint(item: lbl, attribute: .width, relatedBy: .equal, toItem: img, attribute: .width, multiplier: 1, constant: 0),
+                    NSLayoutConstraint(item: lbl, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .height, multiplier: 1, constant: 20)
                 ])
-                
-                if let lbl = lbl {
-                    NSLayoutConstraint.activate([
-                        NSLayoutConstraint(item: lbl, attribute: .width, relatedBy: .equal, toItem: img, attribute: .width, multiplier: 1, constant: 0),
-                        NSLayoutConstraint(item: lbl, attribute: .height, relatedBy: .equal, toItem: nil, attribute: .height, multiplier: 1, constant: 20)
-                    ])
-                }
             }
         }
         
@@ -620,22 +621,29 @@ class SectionHeader: UICollectionReusableView {
         }
         
         func addStats(_ stats: MonsterDb.CharacterTemplate.InitialStats, color: UIColor) {
-            addViewFor(stats.attack, imageName: "attack", color: color)
-            addViewFor(stats.move, imageName: "move", color: color)
-            addViewFor(stats.range, imageName: "range", color: color)
+            addViewFor("\(stats.attack)", imageName: "attack", color: color)
+            addViewFor("\(stats.move)", imageName: "move", color: color)
+            if stats.range > 1 {
+                addViewFor("\(stats.range)", imageName: "range", color: color)
+            }
             for attr in stats.attributes .sorted(by: attributeSorter) {
                 switch attr {
-                case .target(let n): addViewFor(n, imageName: "target", color: color)
-                case .pierce(let n): addViewFor(n, imageName: "pierce", color: color)
-                case .shield(let n): addViewFor(n, imageName: "shield", color: color)
-                case .retaliate(let n, _): addViewFor(n, imageName: "retaliate", color: color)
+                case .target(let n): addViewFor("\(n)", imageName: "target", color: color)
+                case .pierce(let n): addViewFor("\(n)", imageName: "pierce", color: color)
+                case .shield(let n): addViewFor("\(n)", imageName: "shield", color: color)
+                case .retaliate(let n, let range):
+                    let msg = range > 1 ?
+                        "\(n) r\(range)" :
+                        "\(n)"
+                    addViewFor(msg, imageName: "retaliate", color: color)
                     
-                case .disarm: addViewFor(999, imageName: "disarm-strong")
-                case .immobilize: addViewFor(999, imageName: "immobilize-strong")
+                case .disarm: addViewFor("", imageName: "disarm-strong")
+                case .immobilize: addViewFor("", imageName: "immobilize-strong")
+                case .flying: addViewFor("", imageName: "fly", color: color)
+                case .attackersGainDisadvantage: addViewFor("", imageName: "muddle-strong", color: color)
                 default: break
                 }
             }
-            // TODO flying and attackers gain disadvantage don't have icons
         }
         
         // draw the info icons (move/range/etc)
