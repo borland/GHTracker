@@ -54,6 +54,12 @@ enum TriState : String, Codable {
     }
 }
 
+// wrapper for passing data between views, can either be BiState or TriState
+enum MultiState {
+    case biState(BiState)
+    case triState(TriState)
+}
+
 fileprivate let hxcRegex = try! NSRegularExpression(pattern: "(\\d+)xC", options: [])
 
 extension MonsterDb.CharacterTemplate {
@@ -215,9 +221,7 @@ class CharacterState {
             attributes: attributes,
             immunities: immunities)
     }
-    
-    
-        
+            
 
 //    let baseHealth: Int
 //    let move: Int
@@ -238,7 +242,7 @@ struct InfusedElement : Codable {
     let state: TriState
 }
 
-struct CharacterEffect : Codable {
+struct CharacterEffect : Codable, Equatable {
     let type: MonsterDb.MonsterAttribute
     let state: BiState
 }

@@ -264,6 +264,43 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         self.gameState = state
     }
     
+    enum DiffResult {
+        case reloadAll
+        case reloadCells([IndexPath])
+    }
+    
+    // returns true if the group count, or character-within-group-count has changed
+    // assumes groups are sorted already
+    
+    func diffCharacterGroups(_ a: [CharacterGroup], _ b: [CharacterGroup]) -> DiffResult {
+        if a.count != b.count {
+            return .reloadAll
+        }
+        var indexPaths: [IndexPath] = []
+        
+        for groupIdx in 0..<a.count {
+            if a[groupIdx].name != b[groupIdx].name {
+                return .reloadAll
+            }
+            let aChars = a[groupIdx].characters
+            let bChars = b[groupIdx].characters
+            if aChars.count != bChars.count {
+                return .reloadAll
+            }
+            
+            for charIdx in 0..<aChars.count {
+                let aC = aChars[charIdx]
+                let bC = bChars[charIdx]
+                
+                if aC.health != bC.health || aC.effects != bC.effects {
+                    indexPaths.append(IndexPath(row: charIdx, section: groupIdx))
+                }
+            }
+        }
+        
+        return .reloadCells(indexPaths)
+    }
+    
     // diffs what we have in the UI against the gamestate, and adds/removes collection view cells as needed
     func updateUi(gameState: GameState) {
         // currently just crappily does reloadData
@@ -280,19 +317,34 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         }
         
         groups.sort { (a, b) in a.name < b.name }
+
+        // only do reload if we've added or removed a monster. No need if attributes are just changing
+        let diffResult = diffCharacterGroups(activeGroups, groups)
         
         activeGroups = groups
         
-        _collectionView.reloadData()
+        switch diffResult {
+        case .reloadAll:
+            _collectionView.reloadData()
+        case .reloadCells(let indexPaths):
+            // these aren't reloads but rather in-place redraws of the content
+            for ip in indexPaths {
+                guard let cell = _collectionView.cellForItem(at: ip) as? CharacterCell else {
+                    continue
+                }
+                let character = groups[ip.section].characters[ip.row]
+                cell.reBind(character: character)
+            }
+        }
         
         for es in gameState.elements {
             switch es.type {
-            case .wind: _elementAir.setState(es.state)
-            case .ice: _elementIce.setState(es.state)
-            case .fire: _elementFire.setState(es.state)
-            case .light: _elementLight.setState(es.state)
-            case .dark: _elementDark.setState(es.state)
-            case .earth: _elementEarth.setState(es.state)
+            case .wind: _elementAir.state = .triState(es.state)
+            case .ice: _elementIce.state = .triState(es.state)
+            case .fire: _elementFire.state = .triState(es.state)
+            case .light: _elementLight.state = .triState(es.state)
+            case .dark: _elementDark.state = .triState(es.state)
+            case .earth: _elementEarth.state = .triState(es.state)
             }
         }
         
@@ -435,6 +487,9 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
                 guard let gs = self.gameState else { return }
                 self.gameState = gs.apply(command)
             }
+            setAttributesWrapper: { characterCell in
+                self.performSegue(withIdentifier: "SetAttributesSegue", sender: characterCell)
+            }
             
             return cell
         } else if collectionView === _entityOrderCollectionView {
@@ -514,6 +569,14 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         
         if let targetNav = segue.destination as? UINavigationController, let target = targetNav.children.first as? NewGameViewController {
             target.delegate = self
+        }
+        
+        if let target = segue.destination as? SetAttributesViewController, let characterCell = sender as? CharacterCell {
+            target.preferredContentSize = CGSize(width: 300, height: 220)
+            let controller = target.popoverPresentationController
+            controller?.sourceView = characterCell._healthLabel
+            
+            target.wrappedCell = characterCell
         }
     }
 }
@@ -659,13 +722,14 @@ class SectionHeader: UICollectionReusableView {
 class CharacterCell : UICollectionViewCell {
     private var _character: CharacterState? = nil
     private var _subscriber: ((GameCommand) -> ())? = nil
+    private var _setAttributesWrapper: ((CharacterCell) -> ())? = nil
     
     @IBOutlet private weak var _borderView: RoundedCornerView!
     @IBOutlet private weak var _isSummonedLabel: UILabel!
     @IBOutlet private weak var _portraitView: UIImageView!
     @IBOutlet private weak var _characterNumberLabel: UILabel!
     @IBOutlet private weak var _characterNumberBackground: RoundedCornerView!
-    @IBOutlet private weak var _healthLabel: UILabel!
+    @IBOutlet weak var _healthLabel: UILabel!
     @IBOutlet weak var _healthContainer: UIView!
     
     @IBOutlet weak var _attributesContainer: UIStackView!
@@ -690,10 +754,23 @@ class CharacterCell : UICollectionViewCell {
         _muddleImageView.baseImageName = "muddle"
         _invisibilityImageView.baseImageName = "invisibility"
         
-        _healthContainer.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(healthTapped(_:))))
+        _stunImageView.hideInert = true
+        _disarmImageView.hideInert = true
+        _immobilizeImageView.hideInert = true
+        _poisonImageView.hideInert = true
+        _woundImageView.hideInert = true
+        _strengthenImageView.hideInert = true
+        _muddleImageView.hideInert = true
+        _invisibilityImageView.hideInert = true
         
-        let tap = UITapGestureRecognizer(target: self, action: #selector(onElementTapped(_:)))
-        _attributesContainer.addGestureRecognizer(tap)
+        _portraitView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(portraitTapped(_:))))
+        _healthContainer.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(healthTapped(_:))))
+        _attributesContainer.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(onElementTapped(_:))))
+    }
+    
+    @objc private func portraitTapped(_ sender: UITapGestureRecognizer) {
+        // we don't know how to do segues or present popovers or anything like that, so fire the callback and let the ViewController do it
+        _setAttributesWrapper?(self)
     }
     
     @objc private func healthTapped(_ sender: UITapGestureRecognizer) {
@@ -719,13 +796,15 @@ class CharacterCell : UICollectionViewCell {
         let newHealth = min(character.maxHealth, character.health + 1)
         _subscriber?(.modifyCharacter(name: character.name, characterNumber: character.characterNumber, health: newHealth, effects: character.effects))
     }
-        
-    func rotateState(effectType: MonsterDb.MonsterAttribute) {
-        guard let character = _character else { return }
+    
+    @discardableResult
+    func rotateState(effectType: MonsterDb.MonsterAttribute) -> [CharacterEffect] {
+        guard let character = _character else { return [] }
         
         let newEffects = rotateEffects([effectType], inCollection: character.effects)
         
         _subscriber?(.modifyCharacter(name: character.name, characterNumber: character.characterNumber, health: character.health, effects: newEffects))
+        return newEffects
     }
     
     @objc func onElementTapped(_ sender: UITapGestureRecognizer) {
@@ -741,27 +820,19 @@ class CharacterCell : UICollectionViewCell {
         case _strengthenImageView: rotateState(effectType: .strengthen)
         case _muddleImageView: rotateState(effectType: .muddle)
         case _invisibilityImageView: rotateState(effectType: .invisibility)
-        default: break // tapped in the whitespace, do nothing
+        default:
+            // tapped in the whitespace, pass through
+            portraitTapped(sender)
         }
     }
-    
-    // Note: Images in the asset catalog must match the monster name e.g. "Bandit Guard"
-    func attach(character: CharacterState, subscriber: @escaping (GameCommand) -> ()) {
-        _character = character
-        _subscriber = subscriber
-        
-        _portraitView.image = CharacterImage.forName(character.name, resizedToFit: _portraitView.frame.size)
-        _characterNumberLabel.text = "\(character.characterNumber)"
-        switch character.rank {
-        case .normal:
-            _borderView.backgroundColor = .white
-            _characterNumberBackground.backgroundColor = .white
-        case .elite:
-            _borderView.backgroundColor = UIColor(named: "EliteColor")?.withAlphaComponent(0.5)
-            _characterNumberBackground.backgroundColor = UIColor(named: "EliteColor")
+
+    // updates UI for mutable items. Doesn't bother with things like portrait, character number, that can't change
+    // NOTE: This happens after a state change has applied, and the incoming character won't be the same in-memory object as the previous one
+    func reBind(character: CharacterState) {
+        if let existing = _character, (existing.name != character.name || existing.characterNumber != character.characterNumber) {
+            fatalError("redraw on the wrong character! IndexPath calculation went wrong")
         }
-        
-        _isSummonedLabel.isHidden = !character.isSummon
+        _character = character
         
         _healthLabel.text = "\(character.health) / \(character.maxHealth)"
         
@@ -788,14 +859,35 @@ class CharacterCell : UICollectionViewCell {
             }
         }
         
-        _stunImageView.setState(stun)
-        _disarmImageView.setState(disarm)
-        _immobilizeImageView.setState(immobilize)
-        _poisonImageView.setState(poison)
-        _woundImageView.setState(wound)
-        _strengthenImageView.setState(strengthen)
-        _muddleImageView.setState(muddle)
-        _invisibilityImageView.setState(invisibility)
+        _stunImageView.state = .biState(stun)
+        _disarmImageView.state = .biState(disarm)
+        _immobilizeImageView.state = .biState(immobilize)
+        _poisonImageView.state = .biState(poison)
+        _woundImageView.state = .biState(wound)
+        _strengthenImageView.state = .biState(strengthen)
+        _muddleImageView.state = .biState(muddle)
+        _invisibilityImageView.state = .biState(invisibility)
+    }
+    
+    // Note: Images in the asset catalog must match the monster name e.g. "Bandit Guard"
+    func attach(character: CharacterState, subscriber: @escaping (GameCommand) -> (), setAttributesWrapper: @escaping (CharacterCell) -> ()) {
+        _character = character
+        _subscriber = subscriber
+        _setAttributesWrapper = setAttributesWrapper
+        
+        _portraitView.image = CharacterImage.forName(character.name, resizedToFit: _portraitView.frame.size)
+        _characterNumberLabel.text = "\(character.characterNumber)"
+        switch character.rank {
+        case .normal:
+            _borderView.backgroundColor = .white
+            _characterNumberBackground.backgroundColor = .white
+        case .elite:
+            _borderView.backgroundColor = UIColor(named: "EliteColor")?.withAlphaComponent(0.5)
+            _characterNumberBackground.backgroundColor = UIColor(named: "EliteColor")
+        }
+        
+        _isSummonedLabel.isHidden = !character.isSummon
+        reBind(character: character)
     }
 }
 
@@ -925,34 +1017,49 @@ struct CharacterImage {
 }
 
 class ElementImageView : UIImageView {
-    private var _originalImage: UIImage!
-    private var _filteredImage: UIImage!
+    var hideInert = false
+    
+    var state: MultiState? = nil {
+        didSet {
+            switch state {
+            case .none:
+                self.image = UIImage(named: "\(baseImageName)-inert")
+                self.alpha = hideInert ? 0.0 : 1.0
+            case .biState(let b):
+                switch b {
+                case .inert:
+                    self.image = UIImage(named: "\(baseImageName)-inert")
+                    self.alpha = hideInert ? 0.0 : 1.0
+                    self.isUserInteractionEnabled = !hideInert
+                case .strong:
+                    self.image = UIImage(named: "\(baseImageName)-strong")
+                    self.alpha = 1.0
+                    self.isUserInteractionEnabled = true
+                }
+            case .triState(let t):
+                switch t {
+                case .inert:
+                    self.image = UIImage(named: "\(baseImageName)-inert")
+                    self.alpha = hideInert ? 0.0 : 1.0
+                    self.isUserInteractionEnabled = !hideInert
+                case .waning:
+                    self.image = UIImage(named: "\(baseImageName)-waning")
+                    self.alpha = 1.0
+                    self.isUserInteractionEnabled = true
+                case .strong:
+                    self.image = UIImage(named: "\(baseImageName)-strong")
+                    self.alpha = 1.0
+                    self.isUserInteractionEnabled = true
+                }
+            }
+        }
+    }
     
     var baseImageName: String = "";
     
     override func awakeFromNib() {
         super.awakeFromNib()
         
-    }
-    
-    func setState(_ state: TriState) {
-        switch state {
-        case .inert:
-            self.image = UIImage(named: "\(baseImageName)-inert")
-        case .waning:
-            self.image = UIImage(named: "\(baseImageName)-waning")
-        case .strong:
-            self.image = UIImage(named: "\(baseImageName)-strong")
-        }
-    }
-    
-    func setState(_ state: BiState) {
-        switch state {
-        case .inert:
-            self.image = UIImage(named: "\(baseImageName)-inert")
-        case .strong:
-            self.image = UIImage(named: "\(baseImageName)-strong")
-        }
     }
 }
 
@@ -996,4 +1103,83 @@ private func trapDamageConversion(_ scenarioLevel: Int) -> Int {
 
 private func bonusExpConversion(_ scenarioLevel: Int) -> Int {
     return (scenarioLevel + 2) * 2
+}
+
+class SetAttributesViewController : UIViewController {
+    var wrappedCell: CharacterCell? = nil
+    
+    @IBOutlet weak var _stunImageView: ElementImageView!
+    @IBOutlet weak var _disarmImageView: ElementImageView!
+    @IBOutlet weak var _immobilizeImageView: ElementImageView!
+    @IBOutlet weak var _poisonImageView: ElementImageView!
+    @IBOutlet weak var _woundImageView: ElementImageView!
+    @IBOutlet weak var _strengthenImageView: ElementImageView!
+    @IBOutlet weak var _muddleImageView: ElementImageView!
+    @IBOutlet weak var _invisibilityImageView: ElementImageView!
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        guard let wrapped = wrappedCell else { return }
+        
+        view.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(onElementTapped(_:))))
+        
+        _stunImageView.baseImageName = "stun"
+        _disarmImageView.baseImageName = "disarm"
+        _immobilizeImageView.baseImageName = "immobilize"
+        _poisonImageView.baseImageName = "poison"
+        _woundImageView.baseImageName = "wound"
+        _strengthenImageView.baseImageName = "strengthen"
+        _muddleImageView.baseImageName = "muddle"
+        _invisibilityImageView.baseImageName = "invisibility"
+        
+        reBind(source: wrapped)
+    }
+    
+    @IBAction func onDoneTapped(_ sender: Any) {
+        dismiss(animated: true, completion: nil)
+    }
+    
+    func reBind(source: CharacterCell) {
+        _stunImageView.state = source._stunImageView.state
+        _disarmImageView.state = source._disarmImageView.state
+        _immobilizeImageView.state = source._immobilizeImageView.state
+        _poisonImageView.state = source._poisonImageView.state
+        _woundImageView.state = source._woundImageView.state
+        _strengthenImageView.state = source._strengthenImageView.state
+        _muddleImageView.state = source._muddleImageView.state
+        _invisibilityImageView.state = source._invisibilityImageView.state
+    }
+    
+    @objc func onElementTapped(_ sender: UITapGestureRecognizer) {
+        let point = sender.location(in: sender.view!)
+        let tappedView = sender.view!.hitTest(point, with: nil)
+        guard let wrapped = wrappedCell else { return }
+        
+        func rotateWrappedItem(effectType: MonsterDb.MonsterAttribute) -> MultiState {
+            let effects = wrapped.rotateState(effectType: effectType)
+            let x = effects.first(where: { e in e.type == effectType })
+            return .biState(x?.state ?? .inert)
+        }
+        
+        switch tappedView {
+        case _stunImageView:
+            _stunImageView.state = rotateWrappedItem(effectType: .stun)
+        case _disarmImageView:
+            _disarmImageView.state = rotateWrappedItem(effectType: .disarm)
+        case _immobilizeImageView:
+            _immobilizeImageView.state = rotateWrappedItem(effectType: .immobilize)
+        case _poisonImageView:
+            _poisonImageView.state = rotateWrappedItem(effectType: .poison)
+        case _woundImageView:
+            _woundImageView.state = rotateWrappedItem(effectType: .wound)
+        case _strengthenImageView:
+            _strengthenImageView.state = rotateWrappedItem(effectType: .strengthen)
+        case _muddleImageView:
+            _muddleImageView.state = rotateWrappedItem(effectType: .muddle)
+        case _invisibilityImageView:
+            _invisibilityImageView.state = rotateWrappedItem(effectType: .invisibility)
+        default: break // tapped in the whitespace, do nothing
+        }
+    }
+    
 }
