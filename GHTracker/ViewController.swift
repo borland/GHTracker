@@ -425,8 +425,9 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         _collectionView.reloadData()
     }
     
-    private func doEndOfTurn(characterSet: CharacterGroup) {
+    private func doEndOfTurn(characterGroupName: String) {
         guard let gs = gameState else { return }
+        guard let characterSet = activeGroups.first(where: {g in g.name == characterGroupName }) else { return }
         
         var modified = [(characterNumber: Int, health: Int, effects: [CharacterEffect])]()
         
@@ -582,15 +583,17 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
 }
 
 class SectionHeader: UICollectionReusableView {
+    // the characterSet is used to fetch metadata (attack values etc), but the actual individual
+    // character items move underneath it, so it is not safe to reference those externally
     private var characterSet: CharacterGroup? = nil
     private let currentEndOfTurnSubscriber = SerialDisposable()
-    private let endOfTurn = PublishSubject<CharacterGroup>()
+    private let endOfTurn = PublishSubject<String>()
     
     @IBOutlet weak var _attributeViews: UIStackView!
     @IBOutlet private weak var sectionHeaderlabel: UILabel!
     @IBAction private func doEndOfTurn(_ sender: Any) {
         if let cs = characterSet {
-            endOfTurn.onNext(cs)
+            endOfTurn.onNext(cs.name)
         }
     }
     
@@ -627,7 +630,7 @@ class SectionHeader: UICollectionReusableView {
         self.layer.insertSublayer(gradientLayer, at:0)
     }
     
-    func attach(characterSet: CharacterGroup, environment: GameEnvironment, subscriber: @escaping (CharacterGroup) -> ()) {
+    func attach(characterSet: CharacterGroup, environment: GameEnvironment, subscriber: @escaping (String) -> ()) {
         self.characterSet = characterSet
         currentEndOfTurnSubscriber.disposable = self.endOfTurn.subscribe(onNext: subscriber)
         self.sectionHeaderlabel.text = characterSet.name
