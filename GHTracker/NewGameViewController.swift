@@ -19,8 +19,77 @@ class NewGameViewController : UIViewController, UICollectionViewDataSource, UICo
     @IBOutlet weak var _gameLevelControl: UISegmentedControl!
     @IBOutlet weak var _playerIconCollectionView: UICollectionView!
     
+    struct NewGameSettings : Codable {
+        let scenarioLevel: Int
+        // numPlayers is derived as the count of this collection
+        let playerCharacters: [String]
+        
+        static let `default` = NewGameSettings(scenarioLevel: 0, playerCharacters: ["player-brute"])
+    }
+    
+    var targetFile: URL {
+        let docsDir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
+        return docsDir.appendingPathComponent("newGameSettings.json", isDirectory: false)
+    }
+    
+    // fixes up any issues that might occur with an invalid gameSettings (e.g. zero characters or out-of-range scenario level)
+    func validateSettings(_ settings: NewGameSettings) -> NewGameSettings {
+        if settings.playerCharacters.count > 0 && settings.playerCharacters.count < 5 &&
+            settings.scenarioLevel > 0 && settings.scenarioLevel < 8 {
+            return settings
+        } else {
+            return NewGameSettings.default
+        }
+    }
+    
+    
+    func loadSettings() -> NewGameSettings? {
+        let jf = targetFile
+        do {
+            let data = try Data(contentsOf: jf)
+            return try JSONDecoder().decode(NewGameSettings.self, from: data)
+        } catch let err {
+            print(err)
+            return nil
+        }
+    }
+    
+    func saveSettings(_ settings: NewGameSettings?) {
+        let data: Data?
+        if let s = settings {
+            do {
+                data = try JSONEncoder().encode(s)
+            } catch let err {
+                print(err)
+                data = nil
+            }
+        } else {
+            data = nil
+        }
+        
+        do {
+            let jf = targetFile
+            if let d = data {
+                try d.write(to: jf)
+            } else { // nil means clear the data
+                try FileManager.default.removeItem(at: jf)
+            }
+        } catch let err {
+            print(err)
+        }
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        let settings = validateSettings(loadSettings() ?? NewGameSettings.default)
+        
+        _playerCountControl.selectedSegmentIndex = settings.playerCharacters.count - 1
+        _gameLevelControl.selectedSegmentIndex = settings.scenarioLevel
+        playerClasses = settings.playerCharacters.compactMap { pc in
+            PlayerClassDefinition.all.first { def in def.key == pc }
+        }
+        
         // init the view
         playerCountChanged(self)
     }
@@ -32,7 +101,12 @@ class NewGameViewController : UIViewController, UICollectionViewDataSource, UICo
     @IBAction func didPressStartGame(_ sender: Any) {
         let gameLevel = _gameLevelControl.selectedSegmentIndex // starts from 0
         
-        delegate?.onNewGame(gameLevel: gameLevel, gamePlayerClasses: playerClasses.map{ $0.key })
+        // save for next time
+        let playerClassKeys = playerClasses.map{ $0.key }
+        let settings = NewGameSettings(scenarioLevel: gameLevel, playerCharacters: playerClassKeys)
+        saveSettings(settings)
+        
+        delegate?.onNewGame(gameLevel: gameLevel, gamePlayerClasses: playerClassKeys)
         dismiss(animated: true, completion: nil)
     }
     
