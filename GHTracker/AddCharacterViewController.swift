@@ -8,11 +8,9 @@
 import UIKit
 import MiniRxSwift
 
-class AddCharacterTableViewController : UITableViewController, UISearchControllerDelegate, UISearchBarDelegate, UISearchResultsUpdating {
+class AddCharacterTableViewController : UITableViewController {
     var gameState: GameState! = nil // assigned in prepareForSegue by parent
     weak var delegate: AddCharacterDelegate? = nil
-    
-    var searchController: UISearchController!
     
     private var resultsTableController: AddCharacterResultsTableController!
     
@@ -23,16 +21,6 @@ class AddCharacterTableViewController : UITableViewController, UISearchControlle
         super.viewDidLoad()
         
         resultsTableController = self.storyboard?.instantiateViewController(withIdentifier: "AddCharacterResultsTableController") as? AddCharacterResultsTableController
-        
-        searchController = UISearchController(searchResultsController: resultsTableController)
-        searchController.delegate = self
-        searchController.searchResultsUpdater = self
-        searchController.searchBar.autocapitalizationType = .none
-        searchController.obscuresBackgroundDuringPresentation = false
-        searchController.searchBar.delegate = self
-        
-        navigationItem.searchController = searchController
-        navigationItem.hidesSearchBarWhenScrolling = false
         
         definesPresentationContext = true
         
@@ -97,22 +85,6 @@ class AddCharacterTableViewController : UITableViewController, UISearchControlle
             dismiss(animated: true, completion: nil)
         default: fatalError("Only two sections")
         }
-        
-    }
-    
-    // MARK: - UISearchBarDelegate
-    
-    func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
-        searchBar.resignFirstResponder()
-    }
-    
-    func searchBar(_ searchBar: UISearchBar, selectedScopeButtonIndexDidChange selectedScope: Int) {
-        updateSearchResults(for: searchController)
-    }
-    
-    // MARK: - UISearchResultsUpdating
-    
-    func updateSearchResults(for searchController: UISearchController) {
         
     }
     

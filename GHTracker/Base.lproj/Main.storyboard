@@ -896,7 +896,7 @@ Average level of all characters, divided by two then rounded up.</string>
             </objects>
             <point key="canvasLocation" x="1567" y="830"/>
         </scene>
-        <!--Add Character Table View Controller-->
+        <!--Select Monster Type-->
         <scene sceneID="3sS-u4-vNt">
             <objects>
                 <tableViewController id="Fge-eC-vYE" customClass="AddCharacterTableViewController" customModule="GHTracker" customModuleProvider="target" sceneMemberID="viewController">
@@ -952,7 +952,9 @@ Average level of all characters, divided by two then rounded up.</string>
                             <outlet property="delegate" destination="Fge-eC-vYE" id="wLx-b3-Dml"/>
                         </connections>
                     </tableView>
-                    <navigationItem key="navigationItem" id="AUZ-VN-9Nf"/>
+                    <navigationItem key="navigationItem" title="Select Monster Type" largeTitleDisplayMode="never" id="AUZ-VN-9Nf">
+                        <barButtonItem key="backBarButtonItem" title="Monster Type" id="tzg-PK-56U"/>
+                    </navigationItem>
                     <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
                     <connections>
                         <segue destination="A2u-DO-hrs" kind="show" identifier="SelectMonsterNumbersSegue" id="Se3-Nh-kdz"/>
