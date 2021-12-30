@@ -49,7 +49,7 @@ class MonsterDb: Decodable {
     struct MonsterStats : Decodable {
         let health: Int
         let move: Int
-        let attack: Int
+        let attack: AttackValue
         let range: Int
         let attributes: [MonsterAttribute] // e.g. Flying, Disarm, Shield 3
     }
@@ -173,7 +173,7 @@ class MonsterDb: Decodable {
         }
     }
 
-    enum BossAttack : Decodable {
+    enum AttackValue : Decodable {
         case simple(Int)
         case complex(String)
         
@@ -185,7 +185,7 @@ class MonsterDb: Decodable {
                 do {
                     self = try .complex(container.decode(String.self))
                 } catch DecodingError.typeMismatch {
-                    throw DecodingError.typeMismatch(BossAttack.self, DecodingError.Context(codingPath: decoder.codingPath, debugDescription: "Attack value must be int or string"))
+                    throw DecodingError.typeMismatch(AttackValue.self, DecodingError.Context(codingPath: decoder.codingPath, debugDescription: "Attack value must be int or string"))
                 }
             }
         }
@@ -193,9 +193,9 @@ class MonsterDb: Decodable {
 
     struct BossLevelStats : Decodable {
         let level: Int
-        let health: String // for some reason the json file says "8xC"
+        let health: String // The json file says things like "8xC" which means 8 x the number of player characters
         let move: Int
-        let attack: BossAttack
+        let attack: AttackValue
         let range: Int
         let special1: [String]
         let special2: [String]

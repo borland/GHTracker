@@ -66,7 +66,7 @@ extension MonsterDb.CharacterTemplate {
     struct InitialStats {
         let health: Int
         let move: Int
-        let attack: Int
+        let attack: MonsterDb.AttackValue
         let range: Int
         let attributes: [MonsterDb.MonsterAttribute]
         let immunities: [MonsterDb.MonsterAttribute]
@@ -75,7 +75,7 @@ extension MonsterDb.CharacterTemplate {
     func initialStats(rank: CharacterRank, gameLevel: Int, gamePlayerCount: Int) -> InitialStats? {
         let health: Int
         let move: Int
-        let attack: Int
+        let attack: MonsterDb.AttackValue
         let range: Int
         let attributes: [MonsterDb.MonsterAttribute]
         let immunities: [MonsterDb.MonsterAttribute]
@@ -96,19 +96,9 @@ extension MonsterDb.CharacterTemplate {
             } else {
                 fatalError("Unexpected boss health value string \"\(str)\"")
             }
-
-            // some bosses have ordinary attack integers
-            // others have strings like "3+X" where
-            switch data.attack {
-            case .simple(let i):
-                attack = i
-            case .complex(_):
-                // TODO: This is only the Dark Rider, which has "3+X" where X is "hexes moved".
-                // I'm not entirely sure what that means, but we won't play that level until like 2023 so can leave it for now
-                attack = 999
-            }
             
             move = data.move
+            attack = data.attack
             range = data.range
             attributes = [] // bosses don't have attributes
             immunities = data.immunities

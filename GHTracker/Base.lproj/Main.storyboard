@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="19529" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
     <device id="ipad9_7" orientation="portrait" layout="fullscreen" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19519"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="collection view cell content view" minToolsVersion="11.0"/>
@@ -422,6 +422,38 @@
                                             <outlet property="_strengthenImageView" destination="uZR-QR-cgi" id="9nc-2m-OsL"/>
                                             <outlet property="_stunImageView" destination="DQR-Ia-OQk" id="k5L-ZF-UlO"/>
                                             <outlet property="_woundImageView" destination="sps-nh-Dju" id="uU7-zz-8UJ"/>
+                                        </connections>
+                                    </collectionViewCell>
+                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" reuseIdentifier="BossInfoCell" id="Gk3-vX-f6e" customClass="BossInfoCell" customModule="GHTracker" customModuleProvider="target">
+                                        <rect key="frame" x="210" y="88" width="300" height="220"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="nSu-Db-Np9">
+                                            <rect key="frame" x="0.0" y="0.0" width="300" height="220"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" usesAttributedText="YES" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5Sz-N7-pB6">
+                                                    <rect key="frame" x="8" y="8" width="284" height="20.5"/>
+                                                    <attributedString key="attributedText">
+                                                        <fragment content="Label">
+                                                            <attributes>
+                                                                <font key="NSFont" metaFont="system" size="17"/>
+                                                                <paragraphStyle key="NSParagraphStyle" alignment="left" lineBreakMode="wordWrapping" baseWritingDirection="natural" tighteningFactorForTruncation="0.0"/>
+                                                            </attributes>
+                                                        </fragment>
+                                                    </attributedString>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="5Sz-N7-pB6" firstAttribute="top" secondItem="nSu-Db-Np9" secondAttribute="topMargin" id="E9F-t9-gJv"/>
+                                                <constraint firstAttribute="bottomMargin" relation="greaterThanOrEqual" secondItem="5Sz-N7-pB6" secondAttribute="bottom" id="Smj-ud-4ys"/>
+                                                <constraint firstAttribute="trailingMargin" secondItem="5Sz-N7-pB6" secondAttribute="trailing" id="edE-KG-jHs"/>
+                                                <constraint firstItem="5Sz-N7-pB6" firstAttribute="leading" secondItem="nSu-Db-Np9" secondAttribute="leadingMargin" id="z35-m1-lR3"/>
+                                            </constraints>
+                                        </collectionViewCellContentView>
+                                        <size key="customSize" width="300" height="220"/>
+                                        <connections>
+                                            <outlet property="_label" destination="5Sz-N7-pB6" id="u56-AH-mEl"/>
                                         </connections>
                                     </collectionViewCell>
                                 </cells>

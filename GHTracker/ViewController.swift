@@ -457,6 +457,20 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         }
     }
     
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, referenceSizeForHeaderInSection section: Int) -> CGSize {
+        if collectionView === _collectionView {
+            let cs = activeGroups[section]
+            if case MonsterDb.CharacterTemplate.boss(_) = cs.template {
+                return CGSize(width: collectionView.bounds.size.width, height: 33)
+            } else {
+                return CGSize(width: collectionView.bounds.size.width, height: 88)
+            }
+            
+        } else { // it's the player re-ordering CV, it doesn't have headers anyway
+            return CGSize(width: 0, height: 0)
+        }
+    }
+    
     func numberOfSections(in collectionView: UICollectionView) -> Int {
         if collectionView === _collectionView {
             return activeGroups.count
@@ -468,7 +482,13 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         if collectionView === _collectionView {
-            return activeGroups[section].characters.count
+            let cs = activeGroups[section]
+            let characterCount = cs.characters.count
+            if case MonsterDb.CharacterTemplate.boss(_) = cs.template {
+                return characterCount == 0 ? 0 : characterCount + 1 // add the extra info card on the end
+            } else {
+                return characterCount
+            }
         } else if collectionView === _entityOrderCollectionView {
             return orderedEntities.count
        }
@@ -477,22 +497,44 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         if collectionView === _collectionView {
-            guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "CharacterCell", for: indexPath) as? CharacterCell else {
-                fatalError("wrong type for CharacterCell")
+            
+            let cs = activeGroups[indexPath.section]
+            if case let MonsterDb.CharacterTemplate.boss(bossTemplate) = cs.template, indexPath.row == cs.characters.count {
+                // it's a boss character and this is the fake extra cell; show the info card
+                guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "BossInfoCell", for: indexPath) as? BossInfoCell else {
+                    fatalError("wrong type for BossInfoCell")
+                }
+                guard let gs = gameState else {
+                    return cell // this should never happen so a wonky looking cell is appropriate
+                }
+                
+                let gameLevel = gs.environment.gameLevel
+                let template = bossTemplate.level.first(where: { stats in stats.level == gameLevel })!
+                guard let initialStats = cs.template.initialStats(rank: .normal, gameLevel: gameLevel, gamePlayerCount: gs.environment.gamePlayerClasses.count) else {
+                    return cell
+                }
+                
+                cell.attach(template: template, initialStats: initialStats)
+                
+                return cell
+                
+            } else {
+                guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "CharacterCell", for: indexPath) as? CharacterCell else {
+                    fatalError("wrong type for CharacterCell")
+                }
+                let character = cs.characters[indexPath.row]
+                
+                cell.attach(character: character) { command in
+                    guard let gs = self.gameState else { return }
+                    self.gameState = gs.apply(command)
+                }
+                setAttributesWrapper: { characterCell in
+                    self.performSegue(withIdentifier: "SetAttributesSegue", sender: characterCell)
+                }
+                return cell
             }
             
-            let acs = activeGroups[indexPath.section]
-            let c = acs.characters[indexPath.row]
             
-            cell.attach(character: c) { command in
-                guard let gs = self.gameState else { return }
-                self.gameState = gs.apply(command)
-            }
-            setAttributesWrapper: { characterCell in
-                self.performSegue(withIdentifier: "SetAttributesSegue", sender: characterCell)
-            }
-            
-            return cell
         } else if collectionView === _entityOrderCollectionView {
             guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "EntityOrderCell", for: indexPath) as? EntityOrderCell else {
                 fatalError("wrong type for EntityOrderCell")
@@ -507,7 +549,14 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
         if collectionView === _collectionView {
-            return CGSize(width: 182, height: 208)
+            let cs = activeGroups[indexPath.section]
+            if case MonsterDb.CharacterTemplate.boss(_) = cs.template, indexPath.row == cs.characters.count {
+                // it's a boss character and this is the extra info card
+                return CGSize(width: 400, height: 208)
+            } else {
+                // normal monster cell
+                return CGSize(width: 182, height: 208)
+            }
         } else if collectionView === _entityOrderCollectionView {
             return CGSize(width: 64, height: 64)
         }
@@ -687,7 +736,11 @@ class SectionHeader: UICollectionReusableView {
         }
         
         func addStats(_ stats: MonsterDb.CharacterTemplate.InitialStats, color: UIColor) {
-            addViewFor("\(stats.attack)", imageName: "attack", color: color)
+            switch stats.attack {
+            case .simple(let i): addViewFor("\(i)", imageName: "attack", color: color)
+            case .complex(let str): addViewFor(str, imageName: "attack", color: color)
+            }
+            
             addViewFor("\(stats.move)", imageName: "move", color: color)
             if stats.range > 1 {
                 addViewFor("\(stats.range)", imageName: "range", color: color)
@@ -712,14 +765,136 @@ class SectionHeader: UICollectionReusableView {
             }
         }
         
-        // draw the info icons (move/range/etc)
-        if let stats = characterSet.template.initialStats(rank: .normal, gameLevel: environment.gameLevel, gamePlayerCount: environment.gamePlayerClasses.count) {
-            addStats(stats, color: .black)
-        }
-        if let stats = characterSet.template.initialStats(rank: .elite, gameLevel: environment.gameLevel, gamePlayerCount: environment.gamePlayerClasses.count) {
-            addStats(stats, color: UIColor(named: "EliteColor")!)
+
+        // if it's a boss, hide the attack/move icons as there will be a special boss-info card instead
+        if case MonsterDb.CharacterTemplate.boss(_) = characterSet.template {
+            _attributeViews.isHidden = true
+        } else {
+            _attributeViews.isHidden = false
+            // draw the info icons (move/range/etc)
+            if let stats = characterSet.template.initialStats(rank: .normal, gameLevel: environment.gameLevel, gamePlayerCount: environment.gamePlayerClasses.count) {
+                addStats(stats, color: .black)
+            }
+            if let stats = characterSet.template.initialStats(rank: .elite, gameLevel: environment.gameLevel, gamePlayerCount: environment.gamePlayerClasses.count) {
+                addStats(stats, color: UIColor(named: "EliteColor")!)
+            }
+            
         }
     }
+}
+
+class BossInfoCell : UICollectionViewCell {
+    func attach(template: MonsterDb.BossLevelStats, initialStats: MonsterDb.CharacterTemplate.InitialStats) {
+        let fontSize = _label.font.pointSize
+        let boldDescriptor = _label.font.fontDescriptor.withSymbolicTraits(.traitBold)!
+        let boldFont = UIFont(descriptor: boldDescriptor, size: fontSize)
+        
+        let titleAttrs: [NSAttributedString.Key : Any] = [.foregroundColor: UIColor(hex: 0x000000), .font: boldFont]
+        
+        let attackText = NSMutableAttributedString(string: "Attack ", attributes: [.foregroundColor: UIColor(hex: 0xB40007), .font: boldFont])
+        switch initialStats.attack {
+        case .simple(let i): attackText.append(NSAttributedString(string: "\(i)"))
+        case .complex(let str): attackText.append(NSAttributedString(string: str, attributes: titleAttrs))
+        }
+        
+        if(initialStats.range > 1) {
+            attackText.append(NSAttributedString(string: ", "))
+            attackText.append(NSAttributedString(string: "Range ", attributes: [.foregroundColor: UIColor(hex: 0xB40007), .font: boldFont]))
+            attackText.append(NSAttributedString(string: "\(initialStats.range)"))
+        }
+        
+        let moveText = NSMutableAttributedString(string: "Move ", attributes: [.foregroundColor: UIColor(hex: 0x945200), .font: boldFont])
+        moveText.append(NSAttributedString(string: "\(initialStats.move)"))
+        
+        var lines = [NSAttributedString]()
+        
+        for attr in initialStats.attributes {
+            switch attr {
+            case .flying:
+                attackText.append(NSAttributedString(string: ", "))
+                attackText.append(NSAttributedString(string: "Flying ", attributes: [.foregroundColor: UIColor(hex: 0xFF9300), .font: boldFont]))
+            case .attackersGainDisadvantage:
+                lines.append(NSAttributedString(string: "Attackers Gain Disadvantage"))
+            case .target(let targetNum):
+                attackText.append(NSAttributedString(string: ", "))
+                attackText.append(NSAttributedString(string: "Target ", attributes: [.foregroundColor: UIColor(hex: 0xB40007), .font: boldFont]))
+                attackText.append(NSAttributedString(string: "\(targetNum)"))
+            case .shield(let shieldNum):
+                let shieldText = NSMutableAttributedString(string: "Shield ", attributes: titleAttrs)
+                shieldText.append(NSAttributedString(string: "\(shieldNum)"))
+                lines.append(shieldText)
+            case .pierce(let pierceNum):
+                attackText.append(NSAttributedString(string: ", "))
+                attackText.append(NSAttributedString(string: "Pierce ", attributes: titleAttrs))
+                attackText.append(NSAttributedString(string: "\(pierceNum)"))
+                
+            case .retaliate(let retaliateDamage, range: let retaliateRange):
+                let retaliateText = NSMutableAttributedString(string: "Retaliate ", attributes: titleAttrs)
+                retaliateText.append(NSAttributedString(string: "\(retaliateDamage)"))
+                if(retaliateRange > 1) {
+                    retaliateText.append(NSAttributedString(string: ", "))
+                    retaliateText.append(NSAttributedString(string: "Range ", attributes: titleAttrs))
+                    retaliateText.append(NSAttributedString(string: "\(retaliateRange)"))
+                }
+                lines.append(retaliateText)
+            default:
+                lines.append(NSAttributedString(string: "?:\(attr)"))
+            }
+        }
+        
+        lines.insert(attackText, at: 0)
+        lines.insert(moveText, at: 1)
+        
+        // now immunities
+        var immunities = [String]()
+        for attr in initialStats.immunities {
+            switch attr {
+            case .wound: immunities.append("Wound")
+            case .poison: immunities.append("Poison")
+            case .immobilize: immunities.append("Immobilize")
+            case .disarm: immunities.append("Disarm")
+            case .curse: immunities.append("Curse")
+            case .stun: immunities.append("Stun")
+            case .muddle: immunities.append("Muddle")
+            default: immunities.append("??\(attr)")
+            }
+        }
+        if !immunities.isEmpty {
+            let immuneText = NSMutableAttributedString(string: "Immune: ", attributes: [.foregroundColor: UIColor(hex: 0x942193), .font: boldFont])
+            immuneText.append(NSAttributedString(string: immunities.joined(separator: ", ")))
+            lines.append(immuneText)
+        }
+        if !template.special1.isEmpty {
+            let specialText = NSMutableAttributedString(string: "Special 1: ", attributes: titleAttrs)
+            specialText.append(NSAttributedString(string: template.special1.joined(separator: "; ")))
+            lines.append(specialText)
+        }
+        if !template.special2.isEmpty {
+            let specialText = NSMutableAttributedString(string: "Special 2: ", attributes: titleAttrs)
+            specialText.append(NSAttributedString(string: template.special2.joined(separator: "; ")))
+            lines.append(specialText)
+        }
+        
+        if !template.notes.isEmpty {
+            let notesText = NSMutableAttributedString(string: "Notes: ", attributes: titleAttrs)
+            notesText.append(NSAttributedString(string: template.notes))
+            lines.append(notesText)
+        }
+        
+        let finalText = NSMutableAttributedString()
+        var prependNewLine = false
+        for line in lines {
+            if prependNewLine {
+                finalText.append(NSAttributedString(string: "\n"))
+            } else {
+                prependNewLine = true
+            }
+            finalText.append(line)
+        }
+        
+        _label.attributedText = finalText
+    }
+    @IBOutlet private weak var _label: UILabel!
 }
 
 class CharacterCell : UICollectionViewCell {
