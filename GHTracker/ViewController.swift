@@ -349,7 +349,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         }
         
         let trapDamage = trapDamageConversion(gameState.environment.gameLevel)
-        _gameMetaInfoLabel.text = "Round: \(gameState.roundCount)\nTrap Damage: \(trapDamage)\nKilled: \(gameState.killCount)"
+        _gameMetaInfoLabel.text = "Round: \(gameState.roundCount + 1)\nTrap Damage: \(trapDamage)\nKilled: \(gameState.killCount)"
         
         // bottom bar
         if orderedEntities.count == 0 {
