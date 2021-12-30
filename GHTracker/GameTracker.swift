@@ -266,20 +266,23 @@ struct GameState {
             InfusedElement(type: .dark, state: .inert),
             InfusedElement(type: .earth, state: .inert)
         ]
+        self.roundCount = 0
         self.killCount = 0
         self.history = []
     }
     
     // copy to make a new gamestate; used by Apply
-    private init(environment: GameEnvironment, characters: [CharacterState], elements: [InfusedElement], killCount: Int, history: [GameCommand]) {
+    private init(environment: GameEnvironment, characters: [CharacterState], elements: [InfusedElement], roundCount: Int, killCount: Int, history: [GameCommand]) {
         self.environment = environment
         self.characters = characters
         self.elements = elements
+        self.roundCount = roundCount
         self.killCount = killCount
         self.history = history
     }
     
-    let killCount: Int
+    let roundCount: Int // pressing "end round" increments this
+    let killCount: Int // killing a monster by reducing it's health to 0 increments this
     let characters: [CharacterState]
     let elements: [InfusedElement]
     
@@ -289,12 +292,19 @@ struct GameState {
     // creates a new gamestate by copying the current one. The UI layer can then diff the gamestates and redraw
     func apply(_ command: GameCommand) -> GameState {
         switch command {
-        
+        case .incrementRoundCount(let newElements):
+            var elementsCopy = elements
+            for ne in newElements {
+                let targetIdx: Int = elementsCopy.firstIndex(where: { $0.type == ne.type })!
+                elementsCopy[targetIdx] = ne
+            }
+            return GameState(environment: environment, characters: characters, elements: elementsCopy, roundCount: roundCount + 1, killCount: killCount, history: history.appending(command))
+            
         case .setElement(let type, let state):
             var elementsCopy = elements
             let targetIdx: Int = elementsCopy.firstIndex(where: { $0.type == type })!
             elementsCopy[targetIdx] = InfusedElement(type: type, state: state)
-            return GameState(environment: environment, characters: characters, elements: elementsCopy, killCount: killCount, history: history.appending(command))
+            return GameState(environment: environment, characters: characters, elements: elementsCopy, roundCount: roundCount, killCount: killCount, history: history.appending(command))
         
         case .setElements(let newElements):
             var elementsCopy = elements
@@ -302,7 +312,7 @@ struct GameState {
                 let targetIdx: Int = elementsCopy.firstIndex(where: { $0.type == ne.type })!
                 elementsCopy[targetIdx] = ne
             }
-            return GameState(environment: environment, characters: characters, elements: elementsCopy, killCount: killCount, history: history.appending(command))
+            return GameState(environment: environment, characters: characters, elements: elementsCopy, roundCount: roundCount,killCount: killCount, history: history.appending(command))
             
         case .addCharacters(let name, let characterInfo):
             var charactersCopy = characters
@@ -313,7 +323,7 @@ struct GameState {
                     charactersCopy.append(CharacterState(name: name, characterNumber: aci.characterNumber, rank: aci.rank, isSummon: aci.isSummon, environment: environment))
                 }
             }
-            return GameState(environment: environment, characters: charactersCopy, elements: elements,killCount: killCount, history: history.appending(command))
+            return GameState(environment: environment, characters: charactersCopy, elements: elements, roundCount: roundCount, killCount: killCount, history: history.appending(command))
             
         case .modifyCharacter(let name, let characterNumber, let health, let effects):
             var charactersCopy = characters
@@ -328,7 +338,7 @@ struct GameState {
             } else {
                 charactersCopy[targetIdx] = charactersCopy[targetIdx].apply(health: health, effects: effects)
             }
-            return GameState(environment: environment, characters: charactersCopy, elements: elements, killCount: newKillCount, history: history.appending(command))
+            return GameState(environment: environment, characters: charactersCopy, elements: elements, roundCount: roundCount, killCount: newKillCount, history: history.appending(command))
             
         case .modifyCharacters(let name, let modifiedCharacters):
             var charactersCopy = characters
@@ -346,7 +356,7 @@ struct GameState {
                     charactersCopy[targetIdx] = charactersCopy[targetIdx].apply(health: mod.health, effects: mod.effects)
                 }
             }
-            return GameState(environment: environment, characters: charactersCopy, elements: elements, killCount: newKillCount, history: history.appending(command))
+            return GameState(environment: environment, characters: charactersCopy, elements: elements, roundCount: roundCount, killCount: newKillCount, history: history.appending(command))
             
         }
     }
@@ -359,6 +369,9 @@ struct AddCharacterInfo : Codable {
 }
 
 enum GameCommand : Codable {
+    // adds 1 to the current round count and updates the infused element state
+    case incrementRoundCount([InfusedElement])
+    
     // character mutations use name+characterNumber as the primary identifier
     case modifyCharacter(name: String, characterNumber: Int, health: Int, effects: [CharacterEffect])
     
@@ -392,12 +405,17 @@ enum GameCommand : Codable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let type = try container.decode(String.self, forKey: .type)
         switch type {
+        case "incrementRoundCount":
+            self = .incrementRoundCount(
+                try container.decode([InfusedElement].self, forKey: .elements))
+            
         case "modifyCharacter":
             self = .modifyCharacter(
                 name: try container.decode(String.self, forKey: .name),
                 characterNumber: try container.decode(Int.self, forKey: .characterNumber),
                 health: try container.decode(Int.self, forKey: .health),
                 effects: try container.decode([CharacterEffect].self, forKey: .effects))
+            
         case "modifyCharacters":
             var ary = try container.nestedUnkeyedContainer(forKey: .characters)
             var characters = [(characterNumber: Int, health: Int, effects: [CharacterEffect])]()
@@ -409,10 +427,12 @@ enum GameCommand : Codable {
                     effects: try el.decode([CharacterEffect].self, forKey: .effects)))
             }
             self = .modifyCharacters(name: try container.decode(String.self, forKey: .name), characters)
+            
         case "addCharacters":
             self = .addCharacters(
                 name: try container.decode(String.self, forKey: .name),
                 try container.decode([AddCharacterInfo].self, forKey: .characters))
+            
         case "setElement":
             self = .setElement(
                 type: try container.decode(InfusedElementType.self, forKey: .elementType),
@@ -429,6 +449,10 @@ enum GameCommand : Codable {
     func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         switch self {
+        case .incrementRoundCount(let elements):
+            try container.encode("incrementRoundCount", forKey: .type)
+            try container.encode(elements, forKey: .elements)
+            
         case .modifyCharacter(let name, let characterNumber, let health, let effects):
             try container.encode("modifyCharacter", forKey: .type)
             try container.encode(name, forKey: .name)

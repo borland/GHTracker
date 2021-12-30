@@ -59,7 +59,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     @IBOutlet weak var _collectionView: UICollectionView!
     @IBOutlet weak var _scenarioLevelHint: UIView!
     @IBOutlet weak var _scenarioLevelHintText: UILabel!
-    @IBOutlet weak var _killCountLabel: UILabel!
+    @IBOutlet weak var _gameMetaInfoLabel: UILabel! // trap damage, round count, kill count
     
     @IBOutlet weak var _elementAir: ElementImageView!
     @IBOutlet weak var _elementIce: ElementImageView!
@@ -163,7 +163,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
             nextElementStates.append(InfusedElement(type: t.type, state: t.state.next(stopOnInert: true)))
         }
         
-        gameState = gs.apply(.setElements(nextElementStates))
+        gameState = gs.apply(.incrementRoundCount(nextElementStates))
     }
     
     @IBAction func onUndo(_ sender: Any) {
@@ -348,7 +348,8 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
             }
         }
         
-        _killCountLabel.text = "Killed: \(gameState.killCount)"
+        let trapDamage = trapDamageConversion(gameState.environment.gameLevel)
+        _gameMetaInfoLabel.text = "Round: \(gameState.roundCount)\nTrap Damage: \(trapDamage)\nKilled: \(gameState.killCount)"
         
         // bottom bar
         if orderedEntities.count == 0 {
