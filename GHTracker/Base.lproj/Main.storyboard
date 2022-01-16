@@ -189,7 +189,7 @@
                                                     </segue>
                                                 </connections>
                                             </barButtonItem>
-                                            <barButtonItem title="   New Game...   " id="AXK-Nu-GbQ">
+                                            <barButtonItem title="   New Game...   " id="AXK-Nu-GbQ" userLabel="New Game...">
                                                 <connections>
                                                     <segue destination="yFc-G4-O2J" kind="show" identifier="NewGameSegue" id="VqS-Lz-y3s"/>
                                                 </connections>
@@ -1033,6 +1033,11 @@ Average level of all characters, divided by two then rounded up.</string>
                                 <action selector="didPressCancel:" destination="bN9-hh-v9a" id="nns-pc-kyj"/>
                             </connections>
                         </barButtonItem>
+                        <barButtonItem key="rightBarButtonItem" title="Act as Remote Display..." id="cta-ns-7VS">
+                            <connections>
+                                <segue destination="ed2-cu-Yfr" kind="show" id="B4K-f5-vYt"/>
+                            </connections>
+                        </barButtonItem>
                     </navigationItem>
                     <connections>
                         <outlet property="_gameLevelControl" destination="lv7-xX-Ubd" id="KSa-RB-VhI"/>
@@ -1046,6 +1051,90 @@ Average level of all characters, divided by two then rounded up.</string>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="hBg-tX-Zdb" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="892.96875" y="815.625"/>
+        </scene>
+        <!--Act as Remote Display-->
+        <scene sceneID="CT4-B3-iF5">
+            <objects>
+                <viewController id="ed2-cu-Yfr" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Ek0-Jo-CAs">
+                        <rect key="frame" x="0.0" y="0.0" width="704" height="984"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="C65-Np-ewS" userLabel="Wrapper View">
+                                <rect key="frame" x="40" y="96" width="624" height="848"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="1000" text="Visible Games" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yJj-GH-LKr">
+                                        <rect key="frame" x="20" y="20" width="584" height="37"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleTitle0"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="8dd-1T-EbY">
+                                        <rect key="frame" x="20" y="65" width="584" height="300"/>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="300" id="Srw-f2-3Gh"/>
+                                        </constraints>
+                                        <prototypes>
+                                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" id="FJC-MU-B8E">
+                                                <rect key="frame" x="0.0" y="44.5" width="584" height="47.5"/>
+                                                <autoresizingMask key="autoresizingMask"/>
+                                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="FJC-MU-B8E" id="kt7-RY-X5D">
+                                                    <rect key="frame" x="0.0" y="0.0" width="584" height="47.5"/>
+                                                    <autoresizingMask key="autoresizingMask"/>
+                                                    <subviews>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Server Name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="jzA-11-zow">
+                                                            <rect key="frame" x="20" y="8" width="84" height="31.5"/>
+                                                            <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                            <nil key="textColor"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="EuZ-0c-xha">
+                                                            <rect key="frame" x="485" y="8" width="79" height="31.5"/>
+                                                            <state key="normal" title="Button"/>
+                                                            <buttonConfiguration key="configuration" style="plain" title="Connect"/>
+                                                        </button>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstItem="jzA-11-zow" firstAttribute="top" secondItem="kt7-RY-X5D" secondAttribute="top" constant="8" id="Abo-1i-f3C"/>
+                                                        <constraint firstItem="EuZ-0c-xha" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="jzA-11-zow" secondAttribute="trailing" constant="8" id="IS9-P0-dG2"/>
+                                                        <constraint firstAttribute="trailing" secondItem="EuZ-0c-xha" secondAttribute="trailing" constant="20" symbolic="YES" id="O6p-Aq-Lxk"/>
+                                                        <constraint firstAttribute="bottom" secondItem="jzA-11-zow" secondAttribute="bottom" constant="8" id="PLD-RO-F9v"/>
+                                                        <constraint firstAttribute="bottom" secondItem="EuZ-0c-xha" secondAttribute="bottom" constant="8" id="dFU-7W-igh"/>
+                                                        <constraint firstItem="jzA-11-zow" firstAttribute="leading" secondItem="kt7-RY-X5D" secondAttribute="leading" constant="20" symbolic="YES" id="j3W-Bp-eQD"/>
+                                                        <constraint firstItem="EuZ-0c-xha" firstAttribute="top" secondItem="kt7-RY-X5D" secondAttribute="top" constant="8" id="qqU-Hu-GNc"/>
+                                                    </constraints>
+                                                </tableViewCellContentView>
+                                            </tableViewCell>
+                                        </prototypes>
+                                        <sections/>
+                                    </tableView>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstItem="8dd-1T-EbY" firstAttribute="top" secondItem="yJj-GH-LKr" secondAttribute="bottom" constant="8" symbolic="YES" id="8q5-jW-WL7"/>
+                                    <constraint firstItem="yJj-GH-LKr" firstAttribute="leading" secondItem="C65-Np-ewS" secondAttribute="leading" constant="20" symbolic="YES" id="CgK-K1-NBc"/>
+                                    <constraint firstAttribute="trailing" secondItem="yJj-GH-LKr" secondAttribute="trailing" constant="20" symbolic="YES" id="KjD-kc-vaW"/>
+                                    <constraint firstItem="8dd-1T-EbY" firstAttribute="leading" secondItem="yJj-GH-LKr" secondAttribute="leading" id="X5v-h4-eb0"/>
+                                    <constraint firstItem="8dd-1T-EbY" firstAttribute="trailing" secondItem="yJj-GH-LKr" secondAttribute="trailing" id="i6Y-fb-sKs"/>
+                                    <constraint firstItem="yJj-GH-LKr" firstAttribute="top" secondItem="C65-Np-ewS" secondAttribute="top" constant="20" symbolic="YES" id="wct-iO-Ra5"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="kh0-1O-dxB"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="kh0-1O-dxB" firstAttribute="bottom" secondItem="C65-Np-ewS" secondAttribute="bottom" constant="40" id="OKo-W4-NTf"/>
+                            <constraint firstItem="C65-Np-ewS" firstAttribute="top" secondItem="kh0-1O-dxB" secondAttribute="top" constant="40" id="R7K-us-NgL"/>
+                            <constraint firstItem="C65-Np-ewS" firstAttribute="leading" secondItem="kh0-1O-dxB" secondAttribute="leading" constant="40" id="iZR-L7-Mba"/>
+                            <constraint firstItem="kh0-1O-dxB" firstAttribute="trailing" secondItem="C65-Np-ewS" secondAttribute="trailing" constant="40" id="th1-Y4-U6Y"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Act as Remote Display" id="EsT-3w-F9Q"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="r2p-Ig-gEa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="894.53125" y="1489.453125"/>
         </scene>
         <!--Select Player Class Table View Controller-->
         <scene sceneID="zkD-Zc-0eR">
