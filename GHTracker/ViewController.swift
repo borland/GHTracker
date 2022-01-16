@@ -72,6 +72,8 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     
     let ioQueue = DispatchQueue(label: "ioQueue")
     
+    var networkMode: GameMode? = nil
+    
     var gameState: GameState? = nil {
         didSet {
             let newState = gameState

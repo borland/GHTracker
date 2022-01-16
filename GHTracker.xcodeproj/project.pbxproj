@@ -24,6 +24,7 @@
 		D3B361E725F7764F0039DBAB /* GameTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3B361E625F7764F0039DBAB /* GameTracker.swift */; };
 		D3F0322125EB17A5002479D5 /* MiniRxSwift in Frameworks */ = {isa = PBXBuildFile; productRef = D3F0322025EB17A5002479D5 /* MiniRxSwift */; };
 		DB8A97A42793AC48008833F4 /* CharacterCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8A97A32793AC48008833F4 /* CharacterCell.swift */; };
+		DB8A97A62793B17D008833F4 /* NetworkService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8A97A52793B17D008833F4 /* NetworkService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -45,6 +46,7 @@
 		D395C23025E1E65D00ED97EB /* monster_stats.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = monster_stats.json; sourceTree = "<group>"; };
 		D3B361E625F7764F0039DBAB /* GameTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameTracker.swift; sourceTree = "<group>"; };
 		DB8A97A32793AC48008833F4 /* CharacterCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterCell.swift; sourceTree = "<group>"; };
+		DB8A97A52793B17D008833F4 /* NetworkService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkService.swift; sourceTree = "<group>"; };
 		DBFA5B2D27806167003940B9 /* GHTracker.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GHTracker.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -97,6 +99,7 @@
 				D3538E3025F8D7D300C1717F /* NewGameViewController.swift */,
 				D34EDA3F267308D2000C90EC /* SelectPlayerClassTableViewController.swift */,
 				DB8A97A32793AC48008833F4 /* CharacterCell.swift */,
+				DB8A97A52793B17D008833F4 /* NetworkService.swift */,
 			);
 			path = GHTracker;
 			sourceTree = "<group>";
@@ -180,6 +183,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DB8A97A62793B17D008833F4 /* NetworkService.swift in Sources */,
 				D37CC7CB25F4511000385A75 /* AddCharacterViewController.swift in Sources */,
 				D3538E3125F8D7D300C1717F /* NewGameViewController.swift in Sources */,
 				D34EDA40267308D2000C90EC /* SelectPlayerClassTableViewController.swift in Sources */,
