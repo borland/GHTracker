@@ -23,6 +23,7 @@
 		D395C23125E1E65D00ED97EB /* monster_stats.json in Resources */ = {isa = PBXBuildFile; fileRef = D395C23025E1E65D00ED97EB /* monster_stats.json */; };
 		D3B361E725F7764F0039DBAB /* GameTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3B361E625F7764F0039DBAB /* GameTracker.swift */; };
 		D3F0322125EB17A5002479D5 /* MiniRxSwift in Frameworks */ = {isa = PBXBuildFile; productRef = D3F0322025EB17A5002479D5 /* MiniRxSwift */; };
+		DB8A97A42793AC48008833F4 /* CharacterCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8A97A32793AC48008833F4 /* CharacterCell.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -43,6 +44,7 @@
 		D395C22D25E1E4E000ED97EB /* MonsterDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonsterDatabase.swift; sourceTree = "<group>"; };
 		D395C23025E1E65D00ED97EB /* monster_stats.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = monster_stats.json; sourceTree = "<group>"; };
 		D3B361E625F7764F0039DBAB /* GameTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameTracker.swift; sourceTree = "<group>"; };
+		DB8A97A32793AC48008833F4 /* CharacterCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterCell.swift; sourceTree = "<group>"; };
 		DBFA5B2D27806167003940B9 /* GHTracker.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GHTracker.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -94,6 +96,7 @@
 				D3B361E625F7764F0039DBAB /* GameTracker.swift */,
 				D3538E3025F8D7D300C1717F /* NewGameViewController.swift */,
 				D34EDA3F267308D2000C90EC /* SelectPlayerClassTableViewController.swift */,
+				DB8A97A32793AC48008833F4 /* CharacterCell.swift */,
 			);
 			path = GHTracker;
 			sourceTree = "<group>";
@@ -182,6 +185,7 @@
 				D34EDA40267308D2000C90EC /* SelectPlayerClassTableViewController.swift in Sources */,
 				D395C22E25E1E4E000ED97EB /* MonsterDatabase.swift in Sources */,
 				D33ECAB225E08C6C004FDDEE /* ViewController.swift in Sources */,
+				DB8A97A42793AC48008833F4 /* CharacterCell.swift in Sources */,
 				D33ECAAE25E08C6C004FDDEE /* AppDelegate.swift in Sources */,
 				D33ECACC25E0911D004FDDEE /* CharacterView.swift in Sources */,
 				D33ECAC725E08E03004FDDEE /* RoundedCornerView.swift in Sources */,
