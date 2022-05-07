@@ -72,7 +72,12 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     
     let ioQueue = DispatchQueue(label: "ioQueue")
     
-    var networkMode: GameMode? = nil
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        
+        // drag-drop crash fixing
+        _entityOrderCollectionView.endInteractiveMovement()
+    }
     
     var gameState: GameState? = nil {
         didSet {
@@ -109,8 +114,9 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         _entityOrderCollectionView.dropDelegate = self
         
         _entityOrderCollectionView.gestureRecognizers?.forEach { (recognizer) in
+            recognizer.delaysTouchesBegan = false
             if let longPressRecognizer = recognizer as? UILongPressGestureRecognizer {
-                longPressRecognizer.minimumPressDuration = 0.05
+                longPressRecognizer.minimumPressDuration = 0.01
             }
         }
         
@@ -569,7 +575,12 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     // MARK: - CollectionView drag drop (for ordered entities only)
     
     func collectionView(_ collectionView: UICollectionView, itemsForBeginning session: UIDragSession, at indexPath: IndexPath) -> [UIDragItem] {
-        guard collectionView === _entityOrderCollectionView else { return [] }
+        guard collectionView === _entityOrderCollectionView, indexPath.row < orderedEntities.count else {
+            return []
+        }
+        // cancel any previous drag event to prevent a crash
+        _entityOrderCollectionView.endInteractiveMovement()
+        
         let item = orderedEntities[indexPath.row]
         let itemProvider = NSItemProvider(object: item.imageName as NSString)
         let dragItem = UIDragItem(itemProvider: itemProvider)
@@ -591,7 +602,11 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         }
         
         if coordinator.proposal.operation == .move {
-            if let item = coordinator.items.first, let sourceIndexPath = item.sourceIndexPath {
+            if let item = coordinator.items.first,
+                let sourceIndexPath = item.sourceIndexPath,
+               sourceIndexPath.row < orderedEntities.count,
+               destinationIndexPath.row < orderedEntities.count
+            {
                 collectionView.performBatchUpdates({
                     let x = orderedEntities.remove(at: sourceIndexPath.row)
                     orderedEntities.insert(x, at: min(orderedEntities.count, destinationIndexPath.row))
