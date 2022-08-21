@@ -173,6 +173,9 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         }
         
         gameState = gs.apply(.incrementRoundCount(nextElementStates))
+        
+        \// if this comes up when you don't want it, you can always cancel
+        setupNextTurn()
     }
     
     @IBAction func onUndo(_ sender: Any) {
@@ -466,9 +469,6 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         }
         
         gameState = gs.apply(.modifyCharacters(name: characterSet.name, modified))
-        
-        // if this comes up when you don't want it, you can always cancel
-        setupNextTurn()
     }
             
     // MARK: - CollectionView processing
