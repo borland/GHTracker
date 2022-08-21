@@ -8,6 +8,7 @@
 import UIKit
 
 protocol NewGameDelegate : AnyObject {
+    // tells the subscriber to reset the game state and create a new game at the given level with the given characters
     func onNewGame(gameLevel: Int, gamePlayerClasses: [String])
 }
 
@@ -105,9 +106,9 @@ class NewGameViewController : UIViewController, UICollectionViewDataSource, UICo
         let playerClassKeys = playerClasses.map{ $0.key }
         let settings = NewGameSettings(scenarioLevel: gameLevel, playerCharacters: playerClassKeys)
         saveSettings(settings)
-        
+                
         delegate?.onNewGame(gameLevel: gameLevel, gamePlayerClasses: playerClassKeys)
-        dismiss(animated: true, completion: nil)
+        dismiss(animated: true)
     }
     
     @IBAction func playerCountChanged(_ sender: Any) {

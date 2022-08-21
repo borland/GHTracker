@@ -25,6 +25,8 @@
 		D3F0322125EB17A5002479D5 /* MiniRxSwift in Frameworks */ = {isa = PBXBuildFile; productRef = D3F0322025EB17A5002479D5 /* MiniRxSwift */; };
 		DB8A97A42793AC48008833F4 /* CharacterCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8A97A32793AC48008833F4 /* CharacterCell.swift */; };
 		DB8A97A62793B17D008833F4 /* NetworkService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8A97A52793B17D008833F4 /* NetworkService.swift */; };
+		DBFC94DE28B0F5F0006A8185 /* SetupTurnViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBFC94DD28B0F5F0006A8185 /* SetupTurnViewController.swift */; };
+		DBFC94E028B10279006A8185 /* CharacterImageLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBFC94DF28B10279006A8185 /* CharacterImageLoader.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -48,6 +50,8 @@
 		DB8A97A32793AC48008833F4 /* CharacterCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterCell.swift; sourceTree = "<group>"; };
 		DB8A97A52793B17D008833F4 /* NetworkService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkService.swift; sourceTree = "<group>"; };
 		DBFA5B2D27806167003940B9 /* GHTracker.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GHTracker.entitlements; sourceTree = "<group>"; };
+		DBFC94DD28B0F5F0006A8185 /* SetupTurnViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupTurnViewController.swift; sourceTree = "<group>"; };
+		DBFC94DF28B10279006A8185 /* CharacterImageLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterImageLoader.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -86,6 +90,7 @@
 				D33ECAAD25E08C6C004FDDEE /* AppDelegate.swift */,
 				D33ECAB125E08C6C004FDDEE /* ViewController.swift */,
 				D33ECAB325E08C6C004FDDEE /* Main.storyboard */,
+				DBFC94DD28B0F5F0006A8185 /* SetupTurnViewController.swift */,
 				D33ECAB625E08C6F004FDDEE /* Assets.xcassets */,
 				D33ECAB825E08C6F004FDDEE /* LaunchScreen.storyboard */,
 				D33ECABB25E08C6F004FDDEE /* Info.plist */,
@@ -100,6 +105,7 @@
 				D34EDA3F267308D2000C90EC /* SelectPlayerClassTableViewController.swift */,
 				DB8A97A32793AC48008833F4 /* CharacterCell.swift */,
 				DB8A97A52793B17D008833F4 /* NetworkService.swift */,
+				DBFC94DF28B10279006A8185 /* CharacterImageLoader.swift */,
 			);
 			path = GHTracker;
 			sourceTree = "<group>";
@@ -184,6 +190,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				DB8A97A62793B17D008833F4 /* NetworkService.swift in Sources */,
+				DBFC94DE28B0F5F0006A8185 /* SetupTurnViewController.swift in Sources */,
 				D37CC7CB25F4511000385A75 /* AddCharacterViewController.swift in Sources */,
 				D3538E3125F8D7D300C1717F /* NewGameViewController.swift in Sources */,
 				D34EDA40267308D2000C90EC /* SelectPlayerClassTableViewController.swift in Sources */,
@@ -191,6 +198,7 @@
 				D33ECAB225E08C6C004FDDEE /* ViewController.swift in Sources */,
 				DB8A97A42793AC48008833F4 /* CharacterCell.swift in Sources */,
 				D33ECAAE25E08C6C004FDDEE /* AppDelegate.swift in Sources */,
+				DBFC94E028B10279006A8185 /* CharacterImageLoader.swift in Sources */,
 				D33ECACC25E0911D004FDDEE /* CharacterView.swift in Sources */,
 				D33ECAC725E08E03004FDDEE /* RoundedCornerView.swift in Sources */,
 				D3B361E725F7764F0039DBAB /* GameTracker.swift in Sources */,
@@ -341,8 +349,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = GHTracker/GHTracker.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = BSE77454YY;
+				DEVELOPMENT_TEAM = 27PRAM6SD4;
 				INFOPLIST_FILE = GHTracker/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.3;
 				"IPHONEOS_DEPLOYMENT_TARGET[sdk=macosx*]" = 14.2;
@@ -350,7 +359,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.orionedwards.GHTracker;
+				PRODUCT_BUNDLE_IDENTIFIER = com.orionedwards.GHTracker2;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTS_MACCATALYST = YES;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -365,8 +374,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = GHTracker/GHTracker.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = BSE77454YY;
+				DEVELOPMENT_TEAM = 27PRAM6SD4;
 				INFOPLIST_FILE = GHTracker/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.3;
 				"IPHONEOS_DEPLOYMENT_TARGET[sdk=macosx*]" = 14.2;
@@ -374,7 +384,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.orionedwards.GHTracker;
+				PRODUCT_BUNDLE_IDENTIFIER = com.orionedwards.GHTracker2;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTS_MACCATALYST = YES;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
