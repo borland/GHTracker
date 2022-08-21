@@ -1,16 +1,14 @@
 {
-  "object": {
-    "pins": [
-      {
-        "package": "MiniRxSwift",
-        "repositoryURL": "https://github.com/borland/MiniRxSwift.git",
-        "state": {
-          "branch": "main",
-          "revision": "9819ceb65f8218455cdc9b041a34f5545c73b82d",
-          "version": null
-        }
+  "pins" : [
+    {
+      "identity" : "minirxswift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/borland/MiniRxSwift.git",
+      "state" : {
+        "branch" : "main",
+        "revision" : "9819ceb65f8218455cdc9b041a34f5545c73b82d"
       }
-    ]
-  },
-  "version": 1
+    }
+  ],
+  "version" : 2
 }
