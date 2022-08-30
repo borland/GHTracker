@@ -138,9 +138,11 @@ class SetupTurnCharacterCell : UICollectionViewCell {
         super.awakeFromNib()
         
         _characterImageView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(portraitTapped(_:))))
-        
+        _characterImageView.backgroundColor = UIColor(hex: 0x3f3f44)
+                
         for lbl in [_nameLabel!, _initiativeLabel!] {
-            lbl.layer.shadowColor = UIColor.white.cgColor
+            lbl.textColor = UIColor.white
+            lbl.layer.shadowColor = UIColor.black.cgColor
             lbl.layer.shadowOffset = CGSize(width: 0, height: 0)
             lbl.layer.shadowRadius = 3
             lbl.layer.shadowOpacity = 1.0
