@@ -174,7 +174,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         
         gameState = gs.apply(.incrementRoundCount(nextElementStates))
         
-        \// if this comes up when you don't want it, you can always cancel
+        // if this comes up when you don't want it, you can always cancel
         setupNextTurn()
     }
     
