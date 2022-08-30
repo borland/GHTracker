@@ -14,7 +14,9 @@ class AddCharacterTableViewController : UITableViewController {
     
     private var resultsTableController: AddCharacterResultsTableController!
     
+    private var recentMonsters: [String] = []
     private var availableMonsters: [String] = []
+    // no point having recentBosses because you only add one per level for the most part
     private var availableBosses: [String] = []
     
     override func viewDidLoad() {
@@ -28,24 +30,43 @@ class AddCharacterTableViewController : UITableViewController {
         
         availableMonsters = monsterDb.monsters.keys.sorted()
         availableBosses = monsterDb.bosses.keys.sorted()
+        
+        // run through the game history, and shift any monsters we've added out of availableMonsters into recentMonsters
+        for cmd in gameState.history {
+            switch cmd {
+            case GameCommand.addCharacters(name: let charName, _) where availableMonsters.contains(charName):
+                availableMonsters.removeAll { $0 == charName }
+                recentMonsters.append(charName)
+            default:
+                break
+            }
+        }
+        recentMonsters.sort()
     }
     
     // MARK: - UITableViewController
     
     override func numberOfSections(in tableView: UITableView) -> Int {
-        2 // monsters and bosses
+        (recentMonsters.count > 0 ? 1 : 0) // conditionally recent monsters if it's not empty
+        + 2 // monsters and bosses
     }
     
     override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
-        switch section {
+        let sectionOffset = (recentMonsters.count > 0 ? 1 : 0)
+        
+        switch section - sectionOffset {
+        case -1: return "Recent"
         case 0: return "Monsters"
         case 1: return "Bosses"
-        default: fatalError("Only two sections")
+        default: fatalError("Only 2 or 3 sections")
         }
     }
     
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        switch section {
+        let sectionOffset = (recentMonsters.count > 0 ? 1 : 0)
+        
+        switch section - sectionOffset {
+        case -1: return recentMonsters.count
         case 0: return availableMonsters.count
         case 1: return availableBosses.count
         default: fatalError("Only two sections")
@@ -56,9 +77,13 @@ class AddCharacterTableViewController : UITableViewController {
         guard let cell = tableView.dequeueReusableCell(withIdentifier: "AddCharacterCell") as? AddCharacterCell else {
             fatalError("Wrong cell type")
         }
+        let sectionOffset = (recentMonsters.count > 0 ? 1 : 0)
         
         let targetCharacter: String
-        switch indexPath.section {
+        switch indexPath.section - sectionOffset {
+        case -1:
+            cell.type = .monster
+            targetCharacter = recentMonsters[indexPath.row]
         case 0:
             cell.type = .monster
             targetCharacter = availableMonsters[indexPath.row]
@@ -75,8 +100,9 @@ class AddCharacterTableViewController : UITableViewController {
     }
     
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        switch indexPath.section {
-        case 0: // monsters, go and select how many
+        let sectionOffset = (recentMonsters.count > 0 ? 1 : 0)
+        switch indexPath.section - sectionOffset {
+        case -1, 0: // monsters, go and select how many
             let senderCell = tableView.cellForRow(at: indexPath)
             performSegue(withIdentifier: "SelectMonsterNumbersSegue", sender: senderCell)
         case 1: // boss: just add one
