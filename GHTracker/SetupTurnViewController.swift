@@ -172,7 +172,7 @@ class SetupTurnCharacterCell : UICollectionViewCell {
             self.entity.initiative = initiative
         } else {
             _initiativeLabel.text = ""
-            self.entity.initiative = 99
+            self.entity.initiative = nil
         }
         _nameLabel.text = entity.displayName
     }

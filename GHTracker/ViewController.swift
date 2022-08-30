@@ -71,6 +71,8 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
     @IBOutlet weak var _setupNextTurnButton: UIButton!
     @IBOutlet weak var _entityOrderCollectionView: UICollectionView!
     
+    private var _resetInitiativesOnRoundSetup = false
+    
     let ioQueue = DispatchQueue(label: "ioQueue")
     
     override func viewWillDisappear(_ animated: Bool) {
@@ -163,7 +165,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         }
     }
     
-    @IBAction func onElementEndTurn(_ sender: Any) {
+    @IBAction func doGlobalEndOfRound(_ sender: Any) {
         guard let gs = gameState else { return }
         
         var nextElementStates: [InfusedElement] = []
@@ -175,7 +177,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         gameState = gs.apply(.incrementRoundCount(nextElementStates))
         
         // if this comes up when you don't want it, you can always cancel
-        setupNextTurn()
+        setupNextRound(resetInitiatives: true)
     }
     
     @IBAction func onUndo(_ sender: Any) {
@@ -438,16 +440,26 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
 
     // MARK: - end of turn / setup next turn
     @IBAction func setupNextTurnPressed(_ sender: Any) {
-        setupNextTurn()
+        setupNextRound(resetInitiatives: false)
     }
     
-    func setupNextTurn() {
+    func setupNextRound(resetInitiatives: Bool) {
         // shows the screen which lets you type in all the initiative numbers to set the player order
+        _resetInitiativesOnRoundSetup = resetInitiatives
         performSegue(withIdentifier: "SetupNextTurnSegue", sender: self)
     }
     
     // child VC calls this to get the list of characters in whatever order they were in
     func getEntityOrder() -> [OrderedEntityInfo] {
+        // one-shot; we were told to reset the initiatives because we're starting a new round
+        if _resetInitiativesOnRoundSetup {
+            _resetInitiativesOnRoundSetup = false
+            
+            // don't actually modify orderedEntities so we don't lose data if the child screen cancels
+            return orderedEntities.map { e in
+                OrderedEntityInfo(imageName: e.imageName, color: e.color, kind: e.kind, displayName: e.displayName, initiative: nil)
+            }
+        }
         return orderedEntities
     }
     
@@ -456,7 +468,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
         _entityOrderCollectionView.reloadData()
     }
     
-    private func doEndOfTurn(characterGroupName: String) {
+    private func doCharacterGroupEndOfTurn(characterGroupName: String) {
         guard let gs = gameState else { return }
         guard let characterSet = activeGroups.first(where: {g in g.name == characterGroupName }) else { return }
         
@@ -481,7 +493,7 @@ class ViewController: UIViewController, UICollectionViewDataSource, UICollection
             guard let environment = gameState?.environment else { fatalError("how are we rendering anything with no current gamestate?" ) }
             
             let cs = activeGroups[indexPath.section]
-            sectionHeader.attach(characterSet: cs, environment: environment, subscriber: doEndOfTurn)
+            sectionHeader.attach(characterSet: cs, environment: environment, subscriber: doCharacterGroupEndOfTurn)
             return sectionHeader
         } else {
             return UICollectionReusableView()

@@ -699,7 +699,7 @@
                                 <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
                                 <state key="normal" title="End Round"/>
                                 <connections>
-                                    <action selector="onElementEndTurn:" destination="BYZ-38-t0r" eventType="touchUpInside" id="MF9-bv-Nio"/>
+                                    <action selector="doGlobalEndOfRound:" destination="BYZ-38-t0r" eventType="touchUpInside" id="jb4-iS-Hby"/>
                                 </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="He2-Gc-bWO">
