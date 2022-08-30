@@ -137,7 +137,7 @@ class MonsterDb: Decodable {
             case .invisibility: try container.encode("Invisibility")
             case .muddle: try container.encode("Muddle")
             case .pierce(let n): try container.encode("Pierce \(n)")
-            case .poison: try container.encode("Advantage")
+            case .poison: try container.encode("Poison")
             case .retaliate(let n, range: let r): try container.encode("Retaliate \(n), Range \(r)") // always serialize range even if it's 1
             case .shield(let n): try container.encode("Shield \(n)")
             case .strengthen: try container.encode("Strengthen")
